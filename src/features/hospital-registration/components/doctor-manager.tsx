@@ -24,7 +24,9 @@ function getTodayInChina() {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-export function DoctorManager() {
+type DoctorManagerProps = { initialCreate?: boolean; initialWatchFilter?: string };
+
+export function DoctorManager({ initialCreate = false, initialWatchFilter = "all" }: DoctorManagerProps) {
   const client = useMemo(() => createSupabaseBrowserClient(), []);
   const [session, setSession] = useState<Session | null>(null);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -34,8 +36,8 @@ export function DoctorManager() {
   const [search, setSearch] = useState("");
   const [hospitalId, setHospitalId] = useState("all");
   const [departmentId, setDepartmentId] = useState("all");
-  const [watchFilter, setWatchFilter] = useState("all");
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [watchFilter, setWatchFilter] = useState(initialWatchFilter);
+  const [isFormOpen, setIsFormOpen] = useState(initialCreate);
   const [notice, setNotice] = useState("");
   const [editingDoctor, setEditingDoctor] = useState<DoctorDirectoryItem | null>(null);
   const [deletingDoctorId, setDeletingDoctorId] = useState<string | null>(null);
