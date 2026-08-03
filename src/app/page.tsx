@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { WatchedDoctorsPreview } from "@/features/hospital-registration/components/watched-doctors-preview";
 import { modules } from "@/modules/registry";
 
 export default function Home() {
@@ -16,6 +17,8 @@ export default function Home() {
           <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">AI 创作与生活工作台</h1>
           <p className="mt-5 text-base leading-7 text-zinc-400">将创作、生活与常用工具集中在一个属于你的空间中。</p>
         </div>
+
+        <WatchedDoctorsPreview />
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {modules.map((module) => (

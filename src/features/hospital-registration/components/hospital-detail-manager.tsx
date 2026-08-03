@@ -67,7 +67,7 @@ export function HospitalDetailManager({ hospitalId }: HospitalDetailManagerProps
     <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-10">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <Link className="text-sm text-zinc-500 transition hover:text-cyan-300" href="/hospital-registration">← 返回医院列表</Link>
-        <button className="text-left text-xs text-zinc-500 transition hover:text-white" onClick={() => void client.auth.signOut()} type="button">退出 {session.user.email ?? "当前账户"}</button>
+        <div className="flex items-center gap-4"><Link className="text-sm text-cyan-300 hover:text-cyan-200" href="/hospital-registration/doctors">专家管理</Link><button className="text-left text-xs text-zinc-500 transition hover:text-white" onClick={() => void client.auth.signOut()} type="button">退出 {session.user.email ?? "当前账户"}</button></div>
       </div>
 
       <header className="mt-7 rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-300/[0.08] to-white/[0.03] p-6 sm:p-8">

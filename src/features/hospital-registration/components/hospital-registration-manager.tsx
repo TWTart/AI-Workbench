@@ -142,7 +142,10 @@ export function HospitalRegistrationManager() {
           <p className="mt-3 text-sm leading-6 text-zinc-400">集中维护医院资料，并为后续专家与挂号信息建立清晰归属。</p>
         </div>
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <button className="h-11 rounded-xl bg-cyan-300 px-5 text-sm font-medium text-zinc-950 transition hover:bg-cyan-200" onClick={() => setIsHospitalFormOpen(true)} type="button">＋ 新增医院</button>
+          <div className="flex flex-wrap gap-3">
+            <Link className="grid h-11 place-items-center rounded-xl border border-cyan-300/20 px-5 text-sm text-cyan-200 transition hover:bg-cyan-300/10" href="/hospital-registration/doctors">专家管理</Link>
+            <button className="h-11 rounded-xl bg-cyan-300 px-5 text-sm font-medium text-zinc-950 transition hover:bg-cyan-200" onClick={() => setIsHospitalFormOpen(true)} type="button">＋ 新增医院</button>
+          </div>
           <button className="text-left text-xs text-zinc-500 transition hover:text-white" onClick={() => void client.auth.signOut()} type="button">退出 {session.user.email ?? "当前账户"}</button>
         </div>
       </header>
