@@ -21,6 +21,16 @@ export async function listHospitals(client: SupabaseClient<Database>): Promise<H
   return data;
 }
 
+export async function getHospital(client: SupabaseClient<Database>, hospitalId: string): Promise<HospitalRow> {
+  const { data, error } = await client
+    .from("hospitals")
+    .select("id,owner_id,name,city,address,website_url,registration_url,notes,created_at,updated_at")
+    .eq("id", hospitalId)
+    .single();
+  if (error) throw new Error(error.message);
+  return data;
+}
+
 export async function createHospital(client: SupabaseClient<Database>, input: HospitalInput): Promise<HospitalRow> {
   const { data, error } = await client.from("hospitals").insert(input).select().single();
   if (error) throw new Error(error.message);

@@ -1,6 +1,7 @@
 "use client";
 
 import type { Session } from "@supabase/supabase-js";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { AuthPanel } from "@/features/hospital-registration/components/auth-panel";
@@ -199,6 +200,7 @@ export function HospitalRegistrationManager() {
               {hospital.registration_url ? <a className="rounded-lg bg-cyan-300/10 px-3 py-2 text-cyan-200 hover:bg-cyan-300/15" href={hospital.registration_url} target="_blank" rel="noreferrer">官方挂号 ↗</a> : null}
             </div>
             <div className="mt-5 flex gap-2 border-t border-white/5 pt-4">
+              <Link className="rounded-lg bg-cyan-300/10 px-3 py-2 text-xs text-cyan-200 transition hover:bg-cyan-300/15" href={`/hospital-registration/${hospital.id}`}>详情与科室</Link>
               <button className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 transition hover:bg-white/5" onClick={() => setEditingHospital(hospital)} type="button">编辑</button>
               <button className="rounded-lg border border-rose-300/15 px-3 py-2 text-xs text-rose-300 transition hover:bg-rose-300/10 disabled:opacity-50" disabled={deletingHospitalId === hospital.id} onClick={() => void handleDeleteHospital(hospital)} type="button">{deletingHospitalId === hospital.id ? "检查关联…" : "删除"}</button>
             </div>
