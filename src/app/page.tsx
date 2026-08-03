@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { modules } from "@/modules/registry";
 
 export default function Home() {
@@ -17,7 +19,8 @@ export default function Home() {
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {modules.map((module) => (
-            <article className="group min-h-48 rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/10 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[0.07]" key={module.id}>
+            <Link className={module.status === "active" ? "block" : "pointer-events-none block"} href={module.status === "active" ? module.href : "#"} key={module.id} aria-disabled={module.status !== "active"}>
+            <article className="group min-h-48 rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/10 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[0.07]">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-zinc-800 px-2.5 py-1 text-xs text-zinc-300">{module.status === "active" ? "可使用" : "开发中"}</span>
                 <span className="text-zinc-600 transition group-hover:text-cyan-300">→</span>
@@ -25,6 +28,7 @@ export default function Home() {
               <h2 className="mt-9 text-xl font-medium text-zinc-100">{module.name}</h2>
               <p className="mt-3 text-sm leading-6 text-zinc-500">{module.description}</p>
             </article>
+            </Link>
           ))}
         </div>
       </section>

@@ -10,7 +10,7 @@ export const modules: readonly ModuleManifest[] = [
     name: "医院挂号",
     description: "管理医院、科室、专家与预约状态",
     href: "/hospital-registration",
-    status: "coming-soon",
+    status: "active",
   },
   {
     id: "reserved-1",
