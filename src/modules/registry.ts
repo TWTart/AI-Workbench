@@ -13,11 +13,11 @@ export const modules: readonly ModuleManifest[] = [
     status: "active",
   },
   {
-    id: "reserved-1",
-    name: "模块预留",
-    description: "为未来的工作台能力预留",
-    href: "#",
-    status: "coming-soon",
+    id: "finance-center",
+    name: "金融中心",
+    description: "查看常用金融参考数据与换算信息",
+    href: "/finance-center",
+    status: "active",
   },
   {
     id: "reserved-2",
