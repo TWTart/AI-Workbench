@@ -16,6 +16,21 @@ Tag：`hospital-v1.0`
 
 Tag：`finance-v1.0`
 
+### 3. AI Discovery Center
+
+状态：Module 03 v1 开发完成，待验收
+
+首个 Widget：每日 GitHub AI 项目 Top 10（AI Discovery Ranking）
+
+当前范围：
+
+- GitHub AI 相关公开项目多维度发现
+- 每日候选池快照与 Star 增长
+- 统一排名算法与 Top 10 展示
+- Vercel Cron 每日 UTC 00:00 更新
+
+Tag：未创建
+
 ## 未来规划 Center
 
 ### 1. AI Center
@@ -113,8 +128,6 @@ Tag：`finance-v1.0`
 
 ## 当前下一阶段
 
-等待规划。
+完成 AI Discovery Center v1 验收与封板。
 
-不自动开始新的 Module。
-
-等待确认后进入下一阶段开发。
+后续可在 AI Discovery Center 中规划 Hugging Face 热门模型、AI 工具网站、Skills、MCP Servers、Agent 工具和开源项目收藏；这些能力不属于 Module 03 v1 范围。

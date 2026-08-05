@@ -69,6 +69,22 @@ export type WatchlistRow = OwnedColumns & {
   created_at: string;
 };
 
+export type AiDiscoverySnapshotRow = {
+  id: string;
+  snapshot_date: string;
+  repository_id: number;
+  name: string;
+  url: string;
+  stars: number;
+  forks: number;
+  language: string | null;
+  description: string | null;
+  pushed_at: string;
+  score: number;
+  rank: number;
+  created_at: string;
+};
+
 type TableDefinition<Row, Insert, Update> = {
   Row: Row;
   Insert: Insert;
@@ -87,6 +103,8 @@ type AppointmentInsert = Pick<AppointmentRow, "doctor_id"> &
   Partial<Omit<AppointmentRow, "doctor_id">>;
 type WatchlistInsert = Pick<WatchlistRow, "doctor_id"> &
   Partial<Omit<WatchlistRow, "doctor_id">>;
+type AiDiscoverySnapshotInsert = Omit<AiDiscoverySnapshotRow, "id" | "created_at"> &
+  Partial<Pick<AiDiscoverySnapshotRow, "id" | "created_at">>;
 
 export type Database = {
   public: {
@@ -120,6 +138,11 @@ export type Database = {
         WatchlistRow,
         WatchlistInsert,
         Partial<Omit<WatchlistRow, "id" | "owner_id" | "created_at">>
+      >;
+      ai_discovery_snapshots: TableDefinition<
+        AiDiscoverySnapshotRow,
+        AiDiscoverySnapshotInsert,
+        Partial<Omit<AiDiscoverySnapshotRow, "id" | "created_at">>
       >;
     };
     Views: Record<string, never>;
