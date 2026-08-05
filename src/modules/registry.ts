@@ -20,11 +20,11 @@ export const modules: readonly ModuleManifest[] = [
     status: "active",
   },
   {
-    id: "reserved-2",
-    name: "模块预留",
-    description: "为未来的工作台能力预留",
-    href: "#",
-    status: "coming-soon",
+    id: "ai-discovery",
+    name: "AI 发现中心",
+    description: "每日发现值得关注的 GitHub AI 开源项目",
+    href: "/ai-discovery",
+    status: "active",
   },
   {
     id: "reserved-3",
