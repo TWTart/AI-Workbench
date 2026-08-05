@@ -1,5 +1,23 @@
 # AI Workbench Development Rules
 
+## 项目启动初始化规则（Project Initialization Rule）
+
+任何 AI Agent 进入项目后，必须先按顺序读取：
+
+1. `DEVELOPMENT_RULES.md`
+2. `ARCHITECTURE.md`
+3. `PROJECT_STATUS.md`
+4. `ROADMAP.md`
+
+读取完成后，必须确认：
+
+- 当前项目状态
+- 当前模块状态
+- 当前版本状态
+- Git 状态
+
+未经初始化，不得开始开发。
+
 ## 一、项目架构原则
 
 AI Workbench 采用 Center 模块化架构。
