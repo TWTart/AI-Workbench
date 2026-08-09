@@ -377,7 +377,25 @@ export type Database = {
       >;
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      replace_github_ai_repository_categories: {
+        Args: {
+          p_owner_id: string;
+          p_repository_id: string;
+          p_categories: Json;
+        };
+        Returns: number;
+      };
+      publish_github_ai_rankings: {
+        Args: {
+          p_owner_id: string;
+          p_ranking_date: string;
+          p_category: string;
+          p_rankings: Json;
+        };
+        Returns: number;
+      };
+    };
     Enums: {
       availability_status: AvailabilityStatus;
       appointment_status: AppointmentStatus;

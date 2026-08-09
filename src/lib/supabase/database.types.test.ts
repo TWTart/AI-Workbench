@@ -1,8 +1,10 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { describe, expect, expectTypeOf, it } from "vitest";
 
 import type { Database, Json } from "@/lib/supabase/database.types";
 
 type Tables = Database["public"]["Tables"];
+type Functions = Database["public"]["Functions"];
 
 type ExpectedInsert<Row, Required extends keyof Row> = Pick<Row, Required> &
   Partial<Omit<Row, Required>>;
@@ -90,6 +92,37 @@ type ExpectedIngestionRunRow = {
   failure_summary: string | null;
   created_at: string;
 };
+
+type ExpectedReplaceCategoriesArgs = {
+  p_owner_id: string;
+  p_repository_id: string;
+  p_categories: Json;
+};
+
+type ExpectedPublishRankingsArgs = {
+  p_owner_id: string;
+  p_ranking_date: string;
+  p_category: string;
+  p_rankings: Json;
+};
+
+function verifyRpcCalls(
+  client: SupabaseClient<Database>,
+  categories: Json,
+  rankings: Json,
+) {
+  client.rpc("replace_github_ai_repository_categories", {
+    p_owner_id: "11111111-1111-4111-8111-111111111111",
+    p_repository_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+    p_categories: categories,
+  });
+  client.rpc("publish_github_ai_rankings", {
+    p_owner_id: "11111111-1111-4111-8111-111111111111",
+    p_ranking_date: "2026-08-10",
+    p_category: "ai-coding",
+    p_rankings: rankings,
+  });
+}
 
 describe("AI Intelligence Supabase database types", () => {
   it("exposes all five new tables with exact Row shapes", () => {
@@ -245,5 +278,32 @@ describe("AI Intelligence Supabase database types", () => {
       | ExpectedCategoryRow["classified_at"]
       | ExpectedIngestionRunRow["scheduled_for" | "started_at" | "created_at"]
     >().toEqualTypeOf<string>();
+  });
+
+  it("maps the atomic category replacement RPC from the migration", () => {
+    type Function = Functions["replace_github_ai_repository_categories"];
+
+    expectTypeOf<Function["Args"]>().toEqualTypeOf<ExpectedReplaceCategoriesArgs>();
+    expectTypeOf<Function["Returns"]>().toEqualTypeOf<number>();
+    expectTypeOf<Function["Args"]["p_owner_id"]>().toEqualTypeOf<string>();
+    expectTypeOf<Function["Args"]["p_repository_id"]>().toEqualTypeOf<string>();
+    expectTypeOf<Function["Args"]["p_categories"]>().toEqualTypeOf<Json>();
+    expectTypeOf<IsAny<Function["Args"]["p_categories"]>>().toEqualTypeOf<false>();
+  });
+
+  it("maps the atomic ranking publication RPC from the migration", () => {
+    type Function = Functions["publish_github_ai_rankings"];
+
+    expectTypeOf<Function["Args"]>().toEqualTypeOf<ExpectedPublishRankingsArgs>();
+    expectTypeOf<Function["Returns"]>().toEqualTypeOf<number>();
+    expectTypeOf<Function["Args"]["p_owner_id"]>().toEqualTypeOf<string>();
+    expectTypeOf<Function["Args"]["p_ranking_date"]>().toEqualTypeOf<string>();
+    expectTypeOf<Function["Args"]["p_category"]>().toEqualTypeOf<string>();
+    expectTypeOf<Function["Args"]["p_rankings"]>().toEqualTypeOf<Json>();
+    expectTypeOf<IsAny<Function["Args"]["p_rankings"]>>().toEqualTypeOf<false>();
+  });
+
+  it("allows both RPC names and argument objects through the typed Supabase client", () => {
+    expectTypeOf(verifyRpcCalls).toBeFunction();
   });
 });
