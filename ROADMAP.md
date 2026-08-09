@@ -34,13 +34,14 @@
 
 已完成统一认证客户端、Single-Owner 身份校验、登录和密码恢复基础流程，并完成 Preview 与 Production 验证。
 
-### Phase 2：等待规划
+### Phase 2.1：AI Intelligence Center v1.0
 
-状态：尚未开始。
+状态：Ready for Implementation。
 
-候选范围包括全站页面与 API 的 Owner 访问保护、Session 刷新与早期导航控制。具体范围和验收标准必须在开始开发前单独确认。
-
-Hospital 独立登录清理、数据库与 RLS、安全测试、部署验证等后续工作仍按独立阶段规划，不在 Phase 1 文档同步范围内。
+- 架构已确认。
+- 开发任务已拆分。
+- 尚未进入代码实现。
+- 实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md` 与 `AI_INTELLIGENCE_CENTER_V1_DEVELOPMENT_TASK_BREAKDOWN.md`。
 
 ## AI Discovery 后续规划
 

@@ -28,6 +28,7 @@ AI Workbench 采用 Center 模块化架构。
 
 - Hospital Center
 - Finance Center
+- AI Discovery Center
 
 未来：
 
@@ -41,7 +42,7 @@ AI Workbench 采用 Center 模块化架构。
 
 ## 二、版本管理规则
 
-采用：总版本 + Center 子版本。
+采用：总版本 + Center 子版本 + Platform 基础设施子版本。
 
 Center 版本格式：
 
@@ -53,13 +54,20 @@ Center 版本格式：
 - `ai-center-v1.0`
 - `art-center-v1.0`
 
+Platform 基础设施版本格式：
+
+- `platform-auth-v1.0`
+
 总版本格式：
 
 - `ai-workbench-v1.0`
 
 规则：
 
-总版本暂不创建，等待多个核心 Center 完成后再创建。
+- `ai-workbench-v1.0` 已正式创建，是 Phase 1 的整体稳定基线。
+- Center 与 Platform 基础设施在各自验收后使用独立 Tag 封板。
+- 总版本 Tag 只在多个已验收模块组成明确的整体稳定基线后创建。
+- 后续总版本必须使用新的递增版本号，不得移动、覆盖或复用 `ai-workbench-v1.0`。
 
 禁止：
 
