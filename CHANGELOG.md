@@ -2,6 +2,37 @@
 
 本文件记录 AI 创作与生活工作台的重要版本变更。
 
+## platform-auth-v1.0 — 2026-08-09
+
+Platform Auth Foundation Release。
+
+### 统一认证基础
+
+- 使用 Supabase Auth 的 Email + Password 登录方式。
+- 建立基于 Cookie Session 的 Supabase Browser Client 与 Server Client。
+- 建立独立的 server-only Admin Client，隔离 Service Role 使用范围。
+- 使用 server-only `OWNER_USER_ID` 校验唯一 Workbench Owner，不以邮箱或客户端输入作为最终授权依据。
+- 建立统一登录和退出流程，登录失败使用不泄露账户状态的通用错误。
+- 网站不提供 Signup 或 Create Account 入口。
+
+### 密码恢复
+
+- 建立 `/forgot-password`、`/auth/callback` 与 `/reset-password` 完整恢复流程。
+- Recovery Session 与普通登录状态分离。
+- 完成恢复邮件、Callback、密码更新和新密码重新登录验证。
+
+### 部署与安全验证
+
+- 完成 Vercel Preview 与 Production Auth 验证。
+- 验证 Cookie Session、Owner 判断、退出和密码恢复流程。
+- 保持 `OWNER_USER_ID` 和 Service Role 为 server-only 配置，不提交真实配置或 Secret。
+- Phase 1 未修改数据库结构或 RLS Policy。
+
+### 范围说明
+
+- 本版本封板统一认证基础设施。
+- 全站页面、API、Server Action 与 Cron 的完整 Owner 保护留待 Phase 2 及后续阶段实施。
+
 ## hospital-v1.0 — 2026-08-03
 
 医院挂号管理模块首个稳定版本。

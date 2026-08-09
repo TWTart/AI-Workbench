@@ -1,43 +1,56 @@
 # AI Workbench Roadmap
 
-## 当前状态
+更新时间：2026-08-09
 
-当前已有 Center：
+## 当前稳定版本
 
 ### 1. Hospital Center
 
-状态：v1.0 已封板
-
-Tag：`hospital-v1.0`
+- 状态：v1.0 已封板
+- Tag：`hospital-v1.0`
 
 ### 2. Finance Center
 
-状态：v1.0 已封板
-
-Tag：`finance-v1.0`
+- 状态：v1.0 已封板
+- Tag：`finance-v1.0`
 
 ### 3. AI Discovery Center
 
-状态：Module 03 v1 开发完成，待验收
+- 状态：v1.0 已封板
+- Tag：`ai-discovery-v1.0`
+- 当前能力：GitHub AI 项目发现、每日候选池快照、Star 增长、统一排名算法、Top 10 展示和 Vercel Cron 更新
 
-首个 Widget：每日 GitHub AI 项目 Top 10（AI Discovery Ranking）
+### 4. Platform Auth Foundation
 
-当前范围：
+- 状态：Phase 1 Completed
+- Tag：`platform-auth-v1.0`
+- 当前能力：Supabase Auth、Cookie Session、Single-Owner `OWNER_USER_ID` 校验、登录、退出、密码找回与重设
 
-- GitHub AI 相关公开项目多维度发现
-- 每日候选池快照与 Star 增长
-- 统一排名算法与 Top 10 展示
-- Vercel Cron 每日 UTC 00:00 更新
+## Unified Auth 实施路线
 
-Tag：未创建
+### Phase 1：Auth 基础设施
+
+状态：Completed。
+
+已完成统一认证客户端、Single-Owner 身份校验、登录和密码恢复基础流程，并完成 Preview 与 Production 验证。
+
+### Phase 2：等待规划
+
+状态：尚未开始。
+
+候选范围包括全站页面与 API 的 Owner 访问保护、Session 刷新与早期导航控制。具体范围和验收标准必须在开始开发前单独确认。
+
+Hospital 独立登录清理、数据库与 RLS、安全测试、部署验证等后续工作仍按独立阶段规划，不在 Phase 1 文档同步范围内。
+
+## AI Discovery 后续规划
+
+后续可规划 Hugging Face 热门模型、AI 工具网站、Skills、MCP Servers、Agent 工具和开源项目收藏；这些能力不属于当前 v1.0 范围，尚未进入开发。
 
 ## 未来规划 Center
 
 ### 1. AI Center
 
-目标：
-
-作为 AI 能力管理中心。
+目标：作为 AI 能力管理中心。
 
 未来可能包含：
 
@@ -52,9 +65,7 @@ Tag：未创建
 
 ### 2. Art Center
 
-目标：
-
-作为个人创作中心。
+目标：作为个人创作中心。
 
 未来可能包含：
 
@@ -69,9 +80,7 @@ Tag：未创建
 
 ### 3. Blender Center
 
-目标：
-
-作为 3D 场景与模型管理中心。
+目标：作为 3D 场景与模型管理中心。
 
 未来可能包含：
 
@@ -85,9 +94,7 @@ Tag：未创建
 
 ### 4. Video Center
 
-目标：
-
-作为视频生产中心。
+目标：作为视频生产中心。
 
 未来可能包含：
 
@@ -101,9 +108,7 @@ Tag：未创建
 
 ### 5. Settings Center
 
-目标：
-
-作为系统配置中心。
+目标：作为系统配置中心。
 
 未来可能包含：
 
@@ -125,9 +130,3 @@ Tag：未创建
 4. 不影响已有 Center。
 5. UI 与业务逻辑解耦。
 6. 支持未来扩展。
-
-## 当前下一阶段
-
-完成 AI Discovery Center v1 验收与封板。
-
-后续可在 AI Discovery Center 中规划 Hugging Face 热门模型、AI 工具网站、Skills、MCP Servers、Agent 工具和开源项目收藏；这些能力不属于 Module 03 v1 范围。
