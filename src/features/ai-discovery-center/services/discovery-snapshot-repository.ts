@@ -1,5 +1,6 @@
 import type { AiDiscoverySnapshotRow } from "@/lib/supabase/database.types";
-import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type {
   AiDiscoveryRankingData,
   GitHubProjectListItem,
@@ -34,7 +35,9 @@ function toListItem(
 }
 
 async function readStarsForDate(snapshotDate: string, useAdminClient: boolean) {
-  const client = useAdminClient ? createSupabaseAdminClient() : createSupabaseServerClient();
+  const client = useAdminClient
+    ? createSupabaseAdminClient()
+    : await createSupabaseServerClient();
   const { data, error } = await client
     .from("ai_discovery_snapshots")
     .select("repository_id, stars")
@@ -52,7 +55,7 @@ export async function getPreviousSnapshotStars(snapshotDate: string) {
 }
 
 export async function getLatestDiscoveryRanking(): Promise<AiDiscoveryRankingData> {
-  const client = createSupabaseServerClient();
+  const client = await createSupabaseServerClient();
   const { data: latestRows, error: latestError } = await client
     .from("ai_discovery_snapshots")
     .select("snapshot_date")
