@@ -1,4 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
+import "server-only";
+
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
 
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -12,34 +15,31 @@ function getSupabaseUrl() {
   return url;
 }
 
-const serverAuthOptions = {
-  persistSession: false,
-  autoRefreshToken: false,
-  detectSessionInUrl: false,
-};
-
-/** Read-only server client. RLS still applies to this anonymous client. */
-export function createSupabaseServerClient() {
+/** Creates a request-scoped server client whose session is stored in cookies. */
+export async function createSupabaseServerClient() {
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!anonKey) {
     throw new Error("NEXT_PUBLIC_SUPABASE_ANON_KEY is not configured.");
   }
 
-  return createClient<Database>(getSupabaseUrl(), anonKey, {
-    auth: serverAuthOptions,
-  });
-}
+  const cookieStore = await cookies();
 
-/** Privileged client for trusted server jobs only. Never import this in client components. */
-export function createSupabaseAdminClient() {
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!serviceRoleKey) {
-    throw new Error("SUPABASE_SERVICE_ROLE_KEY is not configured.");
-  }
-
-  return createClient<Database>(getSupabaseUrl(), serviceRoleKey, {
-    auth: serverAuthOptions,
+  return createServerClient<Database>(getSupabaseUrl(), anonKey, {
+    cookies: {
+      getAll() {
+        return cookieStore.getAll();
+      },
+      setAll(cookiesToSet) {
+        try {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            cookieStore.set(name, value, options);
+          });
+        } catch {
+          // Server Components cannot write cookies. Phase 2's proxy will
+          // refresh sessions before rendering protected pages.
+        }
+      },
+    },
   });
 }

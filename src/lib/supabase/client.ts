@@ -1,8 +1,8 @@
-import { createClient } from "@supabase/supabase-js";
+import { createBrowserClient } from "@supabase/ssr";
 
 import type { Database } from "@/lib/supabase/database.types";
 
-/** Creates a browser client only when a real Supabase project is configured. */
+/** Creates the browser-side Supabase client backed by SSR-compatible cookies. */
 export function createSupabaseBrowserClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -13,11 +13,11 @@ export function createSupabaseBrowserClient() {
     );
   }
 
-  return createClient<Database>(url, anonKey, {
+  return createBrowserClient<Database>(url, anonKey, {
     auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
+      experimental: {
+        appendPkceFlowIdToRedirects: true,
+      },
     },
   });
 }
