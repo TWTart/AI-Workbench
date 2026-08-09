@@ -7,6 +7,14 @@ export type AvailabilityStatus =
 
 export type AppointmentStatus = "scheduled" | "completed" | "cancelled";
 
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
 type TimestampColumns = {
   created_at: string;
   updated_at: string;
@@ -85,11 +93,102 @@ export type AiDiscoverySnapshotRow = {
   created_at: string;
 };
 
-type TableDefinition<Row, Insert, Update> = {
+export type GithubAiRepositoryRow = {
+  id: string;
+  owner_id: string;
+  github_repository_id: number;
+  owner_login: string;
+  repository_name: string;
+  full_name: string;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  github_topics: string[];
+  license_spdx: string | null;
+  is_archived: boolean;
+  is_fork: boolean;
+  github_created_at: string;
+  github_updated_at: string;
+  github_pushed_at: string | null;
+  first_seen_at: string;
+  last_seen_at: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type GithubAiRepositoryMetricRow = {
+  id: string;
+  owner_id: string;
+  repository_id: string;
+  observation_date: string;
+  stars: number;
+  forks: number;
+  open_issues: number;
+  observed_at: string;
+};
+
+export type GithubAiRepositoryCategoryRow = {
+  id: string;
+  owner_id: string;
+  repository_id: string;
+  category: string;
+  is_primary: boolean;
+  confidence: number;
+  matched_signals: Json;
+  taxonomy_version: string;
+  classified_at: string;
+};
+
+export type GithubAiRankingRow = {
+  id: string;
+  owner_id: string;
+  ranking_date: string;
+  category: string;
+  repository_id: string;
+  rank: number;
+  score: number;
+  score_breakdown: Json;
+  algorithm_version: string;
+  created_at: string;
+};
+
+export type GithubAiIngestionRunRow = {
+  id: string;
+  owner_id: string;
+  scheduled_for: string;
+  status: string;
+  started_at: string;
+  finished_at: string | null;
+  requests_count: number;
+  candidates_count: number;
+  unique_repositories_count: number;
+  updated_repositories_count: number;
+  ranked_repositories_count: number;
+  rate_limit_remaining: number | null;
+  rate_limit_reset_at: string | null;
+  failure_code: string | null;
+  failure_summary: string | null;
+  created_at: string;
+};
+
+type Relationship = {
+  foreignKeyName: string;
+  columns: string[];
+  isOneToOne: boolean;
+  referencedRelation: string;
+  referencedColumns: string[];
+};
+
+type TableDefinition<
+  Row,
+  Insert,
+  Update,
+  Relationships extends Relationship[] = [],
+> = {
   Row: Row;
   Insert: Insert;
   Update: Update;
-  Relationships: [];
+  Relationships: Relationships;
 };
 
 type HospitalInsert = Pick<HospitalRow, "name"> & Partial<Omit<HospitalRow, "name">>;
@@ -105,6 +204,110 @@ type WatchlistInsert = Pick<WatchlistRow, "doctor_id"> &
   Partial<Omit<WatchlistRow, "doctor_id">>;
 type AiDiscoverySnapshotInsert = Omit<AiDiscoverySnapshotRow, "id" | "created_at"> &
   Partial<Pick<AiDiscoverySnapshotRow, "id" | "created_at">>;
+
+type GithubAiRepositoryInsert = Pick<
+  GithubAiRepositoryRow,
+  | "github_repository_id"
+  | "owner_login"
+  | "repository_name"
+  | "full_name"
+  | "html_url"
+  | "github_created_at"
+  | "github_updated_at"
+> &
+  Partial<
+    Omit<
+      GithubAiRepositoryRow,
+      | "github_repository_id"
+      | "owner_login"
+      | "repository_name"
+      | "full_name"
+      | "html_url"
+      | "github_created_at"
+      | "github_updated_at"
+    >
+  >;
+
+type GithubAiRepositoryMetricInsert = Pick<
+  GithubAiRepositoryMetricRow,
+  "repository_id" | "stars" | "forks" | "open_issues"
+> &
+  Partial<
+    Omit<
+      GithubAiRepositoryMetricRow,
+      "repository_id" | "stars" | "forks" | "open_issues"
+    >
+  >;
+
+type GithubAiRepositoryCategoryInsert = Pick<
+  GithubAiRepositoryCategoryRow,
+  "repository_id" | "category" | "confidence" | "taxonomy_version"
+> &
+  Partial<
+    Omit<
+      GithubAiRepositoryCategoryRow,
+      "repository_id" | "category" | "confidence" | "taxonomy_version"
+    >
+  >;
+
+type GithubAiRankingInsert = Pick<
+  GithubAiRankingRow,
+  | "ranking_date"
+  | "category"
+  | "repository_id"
+  | "rank"
+  | "score"
+  | "algorithm_version"
+> &
+  Partial<
+    Omit<
+      GithubAiRankingRow,
+      | "ranking_date"
+      | "category"
+      | "repository_id"
+      | "rank"
+      | "score"
+      | "algorithm_version"
+    >
+  >;
+
+type GithubAiIngestionRunInsert = Pick<
+  GithubAiIngestionRunRow,
+  "scheduled_for" | "status" | "started_at"
+> &
+  Partial<
+    Omit<GithubAiIngestionRunRow, "scheduled_for" | "status" | "started_at">
+  >;
+
+type GithubAiRepositoryRelationships = [
+  {
+    foreignKeyName: "github_ai_repository_metrics_repository_owner_fk";
+    columns: ["repository_id", "owner_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_repositories";
+    referencedColumns: ["id", "owner_id"];
+  },
+];
+
+type GithubAiRepositoryCategoryRelationships = [
+  {
+    foreignKeyName: "github_ai_repository_categories_repository_owner_fk";
+    columns: ["repository_id", "owner_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_repositories";
+    referencedColumns: ["id", "owner_id"];
+  },
+];
+
+type GithubAiRankingRelationships = [
+  {
+    foreignKeyName: "github_ai_rankings_repository_owner_fk";
+    columns: ["repository_id", "owner_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_repositories";
+    referencedColumns: ["id", "owner_id"];
+  },
+];
 
 export type Database = {
   public: {
@@ -143,6 +346,34 @@ export type Database = {
         AiDiscoverySnapshotRow,
         AiDiscoverySnapshotInsert,
         Partial<Omit<AiDiscoverySnapshotRow, "id" | "created_at">>
+      >;
+      github_ai_repositories: TableDefinition<
+        GithubAiRepositoryRow,
+        GithubAiRepositoryInsert,
+        Partial<GithubAiRepositoryRow>
+      >;
+      github_ai_repository_metrics: TableDefinition<
+        GithubAiRepositoryMetricRow,
+        GithubAiRepositoryMetricInsert,
+        Partial<GithubAiRepositoryMetricRow>,
+        GithubAiRepositoryRelationships
+      >;
+      github_ai_repository_categories: TableDefinition<
+        GithubAiRepositoryCategoryRow,
+        GithubAiRepositoryCategoryInsert,
+        Partial<GithubAiRepositoryCategoryRow>,
+        GithubAiRepositoryCategoryRelationships
+      >;
+      github_ai_rankings: TableDefinition<
+        GithubAiRankingRow,
+        GithubAiRankingInsert,
+        Partial<GithubAiRankingRow>,
+        GithubAiRankingRelationships
+      >;
+      github_ai_ingestion_runs: TableDefinition<
+        GithubAiIngestionRunRow,
+        GithubAiIngestionRunInsert,
+        Partial<GithubAiIngestionRunRow>
       >;
     };
     Views: Record<string, never>;
