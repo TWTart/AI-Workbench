@@ -1,6 +1,10 @@
 import "server-only";
 
-import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  isAuthError,
+  isAuthRetryableFetchError,
+  type SupabaseClient,
+} from "@supabase/supabase-js";
 
 import { getOwnerUserId } from "@/lib/auth/config";
 import type { Database } from "@/lib/supabase/database.types";
@@ -21,6 +25,21 @@ export class OwnerAccessError extends Error {
   }
 }
 
+export class OwnerAuthUnavailableError extends Error {
+  constructor() {
+    super("Owner authentication is temporarily unavailable.");
+    this.name = "OwnerAuthUnavailableError";
+  }
+}
+
+function isUnavailableAuthError(error: unknown) {
+  if (!isAuthError(error)) {
+    return true;
+  }
+
+  return isAuthRetryableFetchError(error) || (error.status ?? 0) >= 500;
+}
+
 /** Verifies the Supabase JWT and classifies it against the server-only owner ID. */
 export async function getOwnerAuthState(
   client?: SupabaseClient<Database>,
@@ -29,7 +48,15 @@ export async function getOwnerAuthState(
   const { data, error } = await supabase.auth.getClaims();
   const subject = data?.claims.sub;
 
-  if (error || typeof subject !== "string") {
+  if (error) {
+    if (isUnavailableAuthError(error)) {
+      throw new OwnerAuthUnavailableError();
+    }
+
+    return { status: "unauthenticated" };
+  }
+
+  if (typeof subject !== "string") {
     return { status: "unauthenticated" };
   }
 
