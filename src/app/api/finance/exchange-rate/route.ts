@@ -2,12 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { getLatestExchangeRate } from "@/features/finance-center/services/exchange-rate-service";
 import type { ExchangeRateApiResponse } from "@/features/finance-center/types/exchange-rate";
+import { authorizeOwnerApi } from "@/lib/auth/api";
 
 export const dynamic = "force-dynamic";
 
 const currencyCodePattern = /^[A-Z]{3}$/;
 
 export async function GET(request: NextRequest) {
+  const authorization = await authorizeOwnerApi();
+
+  if (!authorization.ok) {
+    return authorization.response;
+  }
+
   const baseCurrency = (request.nextUrl.searchParams.get("base") ?? "USD").toUpperCase();
   const quoteCurrency = (request.nextUrl.searchParams.get("quote") ?? "CNY").toUpperCase();
 

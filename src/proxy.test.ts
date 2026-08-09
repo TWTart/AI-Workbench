@@ -39,7 +39,7 @@ describe("proxy matcher", () => {
   it.each([
     "/api/finance/exchange-rate",
     "/api/ai-discovery/github-trending",
-    "/api/internal/ai-intelligence/github-refresh",
+    "/api/internal/ai-discovery/github-refresh",
   ])("does not intercept API or Cron routes: %s", (url) => {
     expect(doesProxyMatch(url)).toBe(false);
   });
