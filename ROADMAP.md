@@ -36,7 +36,7 @@
 
 ### Phase 2.1：AI Intelligence Center v1.0
 
-状态：Active，Task 2.1.2-B Frozen；Task 2.1.3-A～F Completed / Accepted。
+状态：Active，Task 2.1.2-B Frozen；Task 2.1.3-A～F Completed / Accepted；Task 2.1.3-G Completed / Accepted / Frozen。
 
 - Current Phase：Phase 2.1 AI Intelligence Center
 - Completed：
@@ -44,18 +44,18 @@
   - `ai-intelligence-ingestion-engine-v2.1.2`
   - Task 2.1.2-B GitHub Ingestion Coverage & Orchestration（已冻结）
   - Task 2.1.3-A～F Repository Intelligence Contracts and Engines（已完成并通过人工确认）
+  - Task 2.1.3-G Manifest / Publication Layer（Completed / Accepted / Frozen）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～F Completed / Accepted
-- Next Authorized Task：Task 2.1.3-G Manifest / Publication Layer
+- Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～F Completed / Accepted；Task 2.1.3-G Completed / Accepted / Frozen
+- Next Authorized Task：Task 2.1.3-H Persistence Integration
 - Not Started：
-  - Manifest / Publication Layer implementation
   - Persistence Integration
   - Scheduler
   - UI
 
-已冻结的 Foundation、Database、Persistence、Owner Isolation、Service Role、Token Security、Ingestion Lifecycle 与 Recovery Contract 必须继续保持不变。Task 2.1.2-B 已完成并冻结；Task 2.1.3-A～F 已完成 Semantic Contract、Taxonomy Registry、Classifier、Growth Calculator、Ranking Engine 与 Snapshot / Publication Contract。下一项已授权任务为 Task 2.1.3-G Manifest / Publication Layer。
+已冻结的 Foundation、Database、Persistence、Owner Isolation、Service Role、Token Security、Ingestion Lifecycle 与 Recovery Contract 必须继续保持不变。Task 2.1.2-B 已完成并冻结；Task 2.1.3-A～F 已完成 Semantic Contract、Taxonomy Registry、Classifier、Growth Calculator、Ranking Engine 与 Snapshot / Publication Contract；Task 2.1.3-G Manifest / Publication Layer 已完成、验收并冻结。下一项已授权任务为 Task 2.1.3-H Persistence Integration。
 
-Task 2.1.3-A～F 未修改 Database Schema、Database Types、RPC、Migration、Persistence API、Owner Isolation 或 Service Role Boundary。后续实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md`、`docs/AI_INTELLIGENCE_PHASE_2_DEVELOPMENT_RULES.md`、`docs/DEVELOPMENT_CHANGE_TRACKING_RULES.md` 与 `docs/AI_INTELLIGENCE_MILESTONE_2_1_3_SEMANTIC_CONTRACT.md`。
+Task 2.1.3-A～G 未修改 Database Schema、Database Types、RPC、Migration、Persistence API、Owner Isolation 或 Service Role Boundary。Foundation Tag、Ingestion Tag、B-1～B-6、Classifier、Growth、Ranking、Snapshot 与 Manifest 保持不变。后续实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md`、`docs/AI_INTELLIGENCE_PHASE_2_DEVELOPMENT_RULES.md`、`docs/DEVELOPMENT_CHANGE_TRACKING_RULES.md` 与 `docs/AI_INTELLIGENCE_MILESTONE_2_1_3_SEMANTIC_CONTRACT.md`。
 
 ## AI Discovery 后续规划
 
