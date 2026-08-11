@@ -171,6 +171,62 @@ export type GithubAiIngestionRunRow = {
   created_at: string;
 };
 
+export type GithubAiRankingSnapshotRow = {
+  id: string;
+  owner_id: string;
+  source_ingestion_run_id: string;
+  snapshot_version: string;
+  semantic_contract_version: string;
+  search_profile_registry_version: string;
+  classifier_version: string;
+  taxonomy_version: string;
+  algorithm_version: string;
+  ranking_version: string;
+  weight_version: string;
+  score_breakdown_version: string;
+  input_digest: string;
+  snapshot_digest: string;
+  analysis_at: string;
+  analysis_date: string;
+  coverage_status: string;
+  publication_status: string;
+  candidate_count: number;
+  snapshot_payload: Json;
+  created_at: string;
+};
+
+export type GithubAiAnalysisManifestRow = {
+  id: string;
+  owner_id: string;
+  source_ingestion_run_id: string;
+  snapshot_id: string | null;
+  mode: string;
+  lifecycle_status: string;
+  manifest_version: string;
+  semantic_contract_version: string;
+  search_profile_registry_version: string;
+  snapshot_version: string;
+  classifier_version: string;
+  taxonomy_version: string;
+  algorithm_version: string;
+  ranking_version: string;
+  weight_version: string;
+  score_breakdown_version: string;
+  input_digest: string | null;
+  snapshot_digest: string | null;
+  analysis_at: string;
+  analysis_date: string;
+  coverage_status: string | null;
+  publication_status: string | null;
+  manifest_payload: Json | null;
+  started_at: string;
+  finished_at: string | null;
+  published_at: string | null;
+  failure_code: string | null;
+  failure_summary: string | null;
+  created_at: string;
+};
+
 type Relationship = {
   foreignKeyName: string;
   columns: string[];
@@ -279,6 +335,92 @@ type GithubAiIngestionRunInsert = Pick<
     Omit<GithubAiIngestionRunRow, "scheduled_for" | "status" | "started_at">
   >;
 
+type GithubAiRankingSnapshotInsert = Pick<
+  GithubAiRankingSnapshotRow,
+  | "source_ingestion_run_id"
+  | "snapshot_version"
+  | "semantic_contract_version"
+  | "search_profile_registry_version"
+  | "classifier_version"
+  | "taxonomy_version"
+  | "algorithm_version"
+  | "ranking_version"
+  | "weight_version"
+  | "score_breakdown_version"
+  | "input_digest"
+  | "snapshot_digest"
+  | "analysis_at"
+  | "analysis_date"
+  | "coverage_status"
+  | "publication_status"
+  | "candidate_count"
+  | "snapshot_payload"
+> &
+  Partial<
+    Omit<
+      GithubAiRankingSnapshotRow,
+      | "source_ingestion_run_id"
+      | "snapshot_version"
+      | "semantic_contract_version"
+      | "search_profile_registry_version"
+      | "classifier_version"
+      | "taxonomy_version"
+      | "algorithm_version"
+      | "ranking_version"
+      | "weight_version"
+      | "score_breakdown_version"
+      | "input_digest"
+      | "snapshot_digest"
+      | "analysis_at"
+      | "analysis_date"
+      | "coverage_status"
+      | "publication_status"
+      | "candidate_count"
+      | "snapshot_payload"
+    >
+  >;
+
+type GithubAiAnalysisManifestInsert = Pick<
+  GithubAiAnalysisManifestRow,
+  | "source_ingestion_run_id"
+  | "mode"
+  | "lifecycle_status"
+  | "manifest_version"
+  | "semantic_contract_version"
+  | "search_profile_registry_version"
+  | "snapshot_version"
+  | "classifier_version"
+  | "taxonomy_version"
+  | "algorithm_version"
+  | "ranking_version"
+  | "weight_version"
+  | "score_breakdown_version"
+  | "analysis_at"
+  | "analysis_date"
+  | "started_at"
+> &
+  Partial<
+    Omit<
+      GithubAiAnalysisManifestRow,
+      | "source_ingestion_run_id"
+      | "mode"
+      | "lifecycle_status"
+      | "manifest_version"
+      | "semantic_contract_version"
+      | "search_profile_registry_version"
+      | "snapshot_version"
+      | "classifier_version"
+      | "taxonomy_version"
+      | "algorithm_version"
+      | "ranking_version"
+      | "weight_version"
+      | "score_breakdown_version"
+      | "analysis_at"
+      | "analysis_date"
+      | "started_at"
+    >
+  >;
+
 type GithubAiRepositoryRelationships = [
   {
     foreignKeyName: "github_ai_repository_metrics_repository_owner_fk";
@@ -306,6 +448,33 @@ type GithubAiRankingRelationships = [
     isOneToOne: false;
     referencedRelation: "github_ai_repositories";
     referencedColumns: ["id", "owner_id"];
+  },
+];
+
+type GithubAiRankingSnapshotRelationships = [
+  {
+    foreignKeyName: "github_ai_ranking_snapshots_source_ingestion_run_id_fkey";
+    columns: ["source_ingestion_run_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_ingestion_runs";
+    referencedColumns: ["id"];
+  },
+];
+
+type GithubAiAnalysisManifestRelationships = [
+  {
+    foreignKeyName: "github_ai_analysis_manifests_snapshot_owner_fk";
+    columns: ["snapshot_id", "owner_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_ranking_snapshots";
+    referencedColumns: ["id", "owner_id"];
+  },
+  {
+    foreignKeyName: "github_ai_analysis_manifests_source_ingestion_run_id_fkey";
+    columns: ["source_ingestion_run_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_ingestion_runs";
+    referencedColumns: ["id"];
   },
 ];
 
@@ -374,6 +543,18 @@ export type Database = {
         GithubAiIngestionRunRow,
         GithubAiIngestionRunInsert,
         Partial<GithubAiIngestionRunRow>
+      >;
+      github_ai_ranking_snapshots: TableDefinition<
+        GithubAiRankingSnapshotRow,
+        GithubAiRankingSnapshotInsert,
+        Partial<GithubAiRankingSnapshotRow>,
+        GithubAiRankingSnapshotRelationships
+      >;
+      github_ai_analysis_manifests: TableDefinition<
+        GithubAiAnalysisManifestRow,
+        GithubAiAnalysisManifestInsert,
+        Partial<GithubAiAnalysisManifestRow>,
+        GithubAiAnalysisManifestRelationships
       >;
     };
     Views: Record<string, never>;
