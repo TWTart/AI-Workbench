@@ -214,7 +214,7 @@ No Production database write test was performed.
 
 ## Known Limitations
 
-- H-5 orchestration/integration has not started; lifecycle commands require an explicit trusted server-side caller.
+- At H-4 completion time, H-5 orchestration/integration had not started. H-5 has since completed and been accepted; H-4 lifecycle commands remain restricted to an explicit trusted server-side caller.
 - Recovery is explicit and has no Cron, Scheduler, Queue, or Worker.
 - A completely unavailable database cannot be changed until it recovers; the application returns Recovery Required rather than claiming success.
 - Same-day supersession is intentionally unsupported and rejected.

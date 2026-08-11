@@ -1,12 +1,12 @@
 # Task 2.1.3-H Snapshot / Manifest Persistence Boundary Extension Design
 
-Status: Implementation Authorized Through H-4 — H-0 through H-4 Completed / Accepted; H-5 Pending Human Authorization
+Status: Implementation Complete — H-0 through H-5 Completed / Accepted; Final Audit Pending; Freeze Pending
 
 Date: 2026-08-11
 
-Scope: Governing design for Task 2.1.3-H; implementation status recorded through H-4
+Scope: Governing design for Task 2.1.3-H; implementation status recorded through H-5
 
-This document defines the minimum additive Persistence Boundary extension needed to persist the frozen Task 2.1.3-F Ranking Snapshot and Task 2.1.3-G Publication Manifest. H-0 through H-4 were separately authorized, implemented, and accepted; H-5 remains pending human authorization. This design document does not independently authorize H-5, publication orchestration, Scheduler, API, or UI work.
+This document defines the minimum additive Persistence Boundary extension needed to persist the frozen Task 2.1.3-F Ranking Snapshot and Task 2.1.3-G Publication Manifest. H-0 through H-5 were separately authorized, implemented, and accepted. Technical Final Audit and Freeze remain pending; this design document does not independently authorize Freeze, Scheduler, API, or UI work.
 
 Authoritative frozen inputs:
 
@@ -510,9 +510,20 @@ Governance implementation status as of 2026-08-11:
 | H-2 Migration / Database Types | Completed / Accepted |
 | H-3 Base Persistence Repository | Completed / Accepted |
 | H-4 Lifecycle / Transaction / Recovery | Completed / Accepted |
-| H-5 End-to-End Intelligence Persistence Integration | Pending Human Authorization / Not Started |
+| H-5 End-to-End Intelligence Persistence Integration | Completed / Accepted |
+| Task 2.1.3-H Technical Final Audit | Pending / Next Authorized Activity |
+| Task 2.1.3-H Freeze | Pending / Not Authorized |
 
-This status ledger records separate human authorizations and does not alter the architectural acceptance criteria below. H-5 must not begin without explicit human authorization.
+Implementation is complete. This status ledger records separate human authorizations and does not alter the architectural acceptance criteria below. Task H is not Frozen until Technical Final Audit passes and Freeze receives separate authorization.
+
+### H-1 / H-2 Git Traceability
+
+Git history confirms that H-1 and H-2 were implemented together by the existing Persistence Foundation Commit `9291ce0b7a3c7187a9cb50eff4976c1af5cb2ecf` (`chore(ai-intelligence): add snapshot manifest persistence foundation`). No standalone H-1 or H-2 Change Record was created at implementation time, and this ledger does not retroactively fabricate separate historical records.
+
+- H-1 Schema Implementation source: `supabase/migrations/202608110002_github_ai_snapshot_manifest_persistence_schema.sql`, added by `9291ce0b7a3c7187a9cb50eff4976c1af5cb2ecf`.
+- H-2 Migration / Database Types source: the same Migration plus `src/lib/supabase/database.types.ts`, added/updated by `9291ce0b7a3c7187a9cb50eff4976c1af5cb2ecf`.
+- Persistence design source: this document, first added by the same Persistence Foundation Commit.
+- H-3 and H-4 Change Records both reference this combined H-1/H-2 Persistence Foundation Commit as their prerequisite traceability source.
 
 ### Gate H-1 — Schema and Ownership
 
