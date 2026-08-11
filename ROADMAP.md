@@ -1,6 +1,6 @@
 # AI Workbench Roadmap
 
-更新时间：2026-08-09
+更新时间：2026-08-11
 
 ## 当前稳定版本
 
@@ -36,12 +36,26 @@
 
 ### Phase 2.1：AI Intelligence Center v1.0
 
-状态：Ready for Implementation。
+状态：Active，Task 2.1.2-A Frozen。
 
-- 架构已确认。
-- 开发任务已拆分。
-- 尚未进入代码实现。
-- 实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md` 与 `AI_INTELLIGENCE_CENTER_V1_DEVELOPMENT_TASK_BREAKDOWN.md`。
+- Current Phase：Phase 2.1 AI Intelligence Center
+- Completed：
+  - `ai-intelligence-foundation-v2.1.1`
+  - `ai-intelligence-ingestion-engine-v2.1.2`
+- Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
+- Current Status：Task 2.1.2-A Frozen
+- Next Authorized Task：Task 2.1.2-B-1 Search Profile Registry
+- Not Started：
+  - Pagination
+  - Dedup
+  - Retry
+  - Concurrency
+  - Ranking
+  - Category
+  - Growth
+  - UI
+
+已冻结的 Foundation、Database、Persistence、Owner Isolation、Service Role、Token Security、Ingestion Lifecycle 与 Recovery Contract 必须继续保持不变。实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md`、`docs/AI_INTELLIGENCE_PHASE_2_DEVELOPMENT_RULES.md` 与 `docs/DEVELOPMENT_CHANGE_TRACKING_RULES.md`。
 
 ## AI Discovery 后续规划
 

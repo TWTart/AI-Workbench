@@ -1,6 +1,6 @@
 # AI 工作台项目状态
 
-更新时间：2026-08-09
+更新时间：2026-08-11
 
 ## 当前稳定基线
 
@@ -9,7 +9,26 @@
 - 稳定 Tag：`ai-workbench-v1.0`（Phase 1 整体稳定基线）
 - Production：`https://ai-workbench-sooty.vercel.app`
 - Phase 1（Unified Auth Foundation）：已完成、已合并、已部署并封板
-- Phase 2.1（AI Intelligence Center v1.0）：Architecture Confirmed，Implementation 尚未开始
+- Phase 2.1（AI Intelligence Center）：Active，Task 2.1.2-A 已完成并封板
+
+## 当前 Phase 2.1 开发状态
+
+- Current Phase：Phase 2.1 AI Intelligence Center
+- Completed：
+  - `ai-intelligence-foundation-v2.1.1`
+  - `ai-intelligence-ingestion-engine-v2.1.2`
+- Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
+- Current Status：Task 2.1.2-A Frozen
+- Next Authorized Task：Task 2.1.2-B-1 Search Profile Registry
+- Not Started：
+  - Pagination
+  - Dedup
+  - Retry
+  - Concurrency
+  - Ranking
+  - Category
+  - Growth
+  - UI
 
 ## 已封板模块
 
@@ -20,6 +39,8 @@
 | AI Discovery Center（AI 发现中心） | v1.0 | `ai-discovery-v1.0` | `45a81249739e4d9565fc75fb89d72843121b7193` | 已封板 |
 | Platform Auth Foundation（统一认证基础） | v1.0 | `platform-auth-v1.0` | `d39f623a3ec7343223bca09c2960c82f7e4ddac4` | 已封板，Production 已验证 |
 | Phase 1 整体稳定基线 | v1.0 | `ai-workbench-v1.0` | `82919c26939866ea1d79321bf8f7fd2bf282a135` | 已封板 |
+| AI Intelligence Foundation | v2.1.1 | `ai-intelligence-foundation-v2.1.1` | `83a2b9213fb91db6f501b6ab5bf0daf7a060036d` | 已封板 |
+| GitHub Ingestion Engine | v2.1.2 | `ai-intelligence-ingestion-engine-v2.1.2` | `35e14967f7872d95a38b199b9fcba2d7bb24e898` | Task 2.1.2-A 已封板 |
 
 ## Phase 1：Unified Auth Foundation
 
@@ -45,10 +66,13 @@ Phase 1 只完成统一认证基础设施。全站页面、API、Server Action�
 
 ### Phase 2.1：AI Intelligence Center v1.0
 
-状态：Architecture Confirmed，Implementation 尚未开始。
+状态：Active。Foundation 与 Task 2.1.2-A GitHub API Ingestion Engine 已完成并封板。
 
 - Phase 1 已完成并封板。
-- Phase 2 架构规划已完成。
+- Phase 2 架构规划与治理规则已完成。
 - `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md` 已确认为 AI Intelligence Center v1.0 权威架构规格。
 - `AI_INTELLIGENCE_CENTER_V1_DEVELOPMENT_TASK_BREAKDOWN.md` 已确认开发任务拆分与执行顺序。
-- 当前等待 Implementation 开始；未经逐项授权，不进入代码实现。
+- `ai-intelligence-foundation-v2.1.1` 已冻结 Database、Types、RPC、Persistence、Owner Isolation 与 Security Boundary。
+- `ai-intelligence-ingestion-engine-v2.1.2` 已冻结 Task 2.1.2-A GitHub API Client、Acquisition、Persistence Integration、Ingestion Lifecycle 与 Explicit Recovery Path。
+- 下一项已授权任务为 Task 2.1.2-B-1 Search Profile Registry。
+- Pagination、Dedup、Retry、Concurrency、Ranking、Category、Growth 与 UI 尚未开始。
