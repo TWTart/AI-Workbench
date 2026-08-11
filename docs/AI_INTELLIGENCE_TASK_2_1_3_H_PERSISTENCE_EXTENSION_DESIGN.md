@@ -1,12 +1,12 @@
 # Task 2.1.3-H Snapshot / Manifest Persistence Boundary Extension Design
 
-Status: Implementation Complete — H-0 through H-5 Completed / Accepted; Final Audit Pending; Freeze Pending
+Status: Implementation Complete — H-0 through H-5 Completed / Accepted; Final Audit Completed / NOT PASS; Remediation Round 1 Authorized; Freeze Blocked
 
 Date: 2026-08-11
 
 Scope: Governing design for Task 2.1.3-H; implementation status recorded through H-5
 
-This document defines the minimum additive Persistence Boundary extension needed to persist the frozen Task 2.1.3-F Ranking Snapshot and Task 2.1.3-G Publication Manifest. H-0 through H-5 were separately authorized, implemented, and accepted. Technical Final Audit and Freeze remain pending; this design document does not independently authorize Freeze, Scheduler, API, or UI work.
+This document defines the minimum additive Persistence Boundary extension needed to persist the frozen Task 2.1.3-F Ranking Snapshot and Task 2.1.3-G Publication Manifest. H-0 through H-5 were separately authorized, implemented, and accepted. Technical Final Audit completed with result NOT PASS due to P1-1 Owner-consistent source Run references and P1-2 transaction-owned Snapshot persistence. Remediation Round 1 is authorized only for those blockers; this design document does not independently authorize Freeze, Scheduler, API, or UI work.
 
 Authoritative frozen inputs:
 
@@ -511,10 +511,11 @@ Governance implementation status as of 2026-08-11:
 | H-3 Base Persistence Repository | Completed / Accepted |
 | H-4 Lifecycle / Transaction / Recovery | Completed / Accepted |
 | H-5 End-to-End Intelligence Persistence Integration | Completed / Accepted |
-| Task 2.1.3-H Technical Final Audit | Pending / Next Authorized Activity |
-| Task 2.1.3-H Freeze | Pending / Not Authorized |
+| Task 2.1.3-H Technical Final Audit | Completed / NOT PASS |
+| Task 2.1.3-H Final Audit Remediation Round 1 | Authorized / Current Activity; P1-1 and P1-2 only |
+| Task 2.1.3-H Freeze | Blocked / Not Authorized |
 
-Implementation is complete. This status ledger records separate human authorizations and does not alter the architectural acceptance criteria below. Task H is not Frozen until Technical Final Audit passes and Freeze receives separate authorization.
+Implementation is complete, but Final Audit identified P1-1 and P1-2 as Release Blockers. This status ledger records separate human authorizations and does not alter the architectural acceptance criteria below. Task H is not Frozen until remediation passes a separately authorized Final Audit and Freeze receives separate authorization. The next Milestone is not authorized.
 
 ### H-1 / H-2 Git Traceability
 
