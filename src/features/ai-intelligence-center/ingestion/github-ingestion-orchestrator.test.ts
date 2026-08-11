@@ -103,6 +103,7 @@ function dependencies() {
         finished_at: input.finished_at,
       }),
     ),
+    findRun: vi.fn().mockResolvedValue(null),
     fetchService: {
       fetchRepositories: vi.fn().mockResolvedValue(fetchedResult()),
     },
@@ -228,6 +229,8 @@ describe("GithubIngestionOrchestrator", () => {
         failure_summary: "GitHub repository fetch rate limit was reached.",
       }),
     );
+    expect(lifecycle.markRunFailed).toHaveBeenCalledOnce();
+    expect(lifecycle.findRun).not.toHaveBeenCalled();
   });
 
   it("marks the run failed with classified progress when persistence fails", async () => {
@@ -318,6 +321,76 @@ describe("GithubIngestionOrchestrator", () => {
     );
   });
 
+  it("recovers when the first failed terminal transition is rejected", async () => {
+    const lifecycle = dependencies();
+    lifecycle.fetchService.fetchRepositories.mockRejectedValue(
+      new GithubRepositoryFetchError(
+        "GITHUB_REPOSITORY_FETCH_REQUEST_ERROR",
+      ),
+    );
+    lifecycle.markRunFailed
+      .mockRejectedValueOnce(new Error("transient finalization failure"))
+      .mockImplementationOnce((_runId, input) =>
+        Promise.resolve({
+          id: runId,
+          status: "failed" as const,
+          finished_at: input.finished_at,
+        }),
+      );
+    lifecycle.findRun.mockResolvedValueOnce({
+      id: runId,
+      status: "running",
+      finished_at: null,
+    });
+    const orchestrator = new GithubIngestionOrchestrator(lifecycle);
+
+    await expectIngestionError(
+      orchestrator.ingest({
+        scheduledFor,
+        repositorySearch: { query: "ai" },
+      }),
+      "GITHUB_INGESTION_FETCH_FAILED",
+    );
+
+    expect(lifecycle.markRunFailed).toHaveBeenCalledTimes(2);
+    expect(lifecycle.findRun).toHaveBeenCalledOnce();
+    expect(lifecycle.markRunFailed.mock.calls[0][1].finished_at).toBe(
+      finishedAt,
+    );
+    expect(lifecycle.markRunFailed.mock.calls[1][1].finished_at).toBe(
+      finishedAt,
+    );
+  });
+
+  it("confirms a failed terminal state after an ambiguous write error", async () => {
+    const lifecycle = dependencies();
+    lifecycle.fetchService.fetchRepositories.mockRejectedValue(
+      new GithubRepositoryFetchError(
+        "GITHUB_REPOSITORY_FETCH_REQUEST_ERROR",
+      ),
+    );
+    lifecycle.markRunFailed.mockRejectedValue(
+      new Error("finalization response was lost"),
+    );
+    lifecycle.findRun.mockResolvedValue({
+      id: runId,
+      status: "failed",
+      finished_at: finishedAt,
+    });
+    const orchestrator = new GithubIngestionOrchestrator(lifecycle);
+
+    await expectIngestionError(
+      orchestrator.ingest({
+        scheduledFor,
+        repositorySearch: { query: "ai" },
+      }),
+      "GITHUB_INGESTION_FETCH_FAILED",
+    );
+
+    expect(lifecycle.markRunFailed).toHaveBeenCalledOnce();
+    expect(lifecycle.findRun).toHaveBeenCalledWith(runId);
+  });
+
   it("fails closed when the failed terminal transition cannot be persisted", async () => {
     const lifecycle = dependencies();
     const databaseSecret = "service-role-finalization-secret";
@@ -328,6 +401,9 @@ describe("GithubIngestionOrchestrator", () => {
     );
     lifecycle.markRunFailed.mockRejectedValue(
       new Error(`Database failed with ${databaseSecret}`),
+    );
+    lifecycle.findRun.mockRejectedValue(
+      new Error(`Database read failed with ${databaseSecret}`),
     );
     const orchestrator = new GithubIngestionOrchestrator(lifecycle);
 
@@ -345,6 +421,8 @@ describe("GithubIngestionOrchestrator", () => {
     });
     expect(error.message).not.toContain(databaseSecret);
     expect(JSON.stringify(error)).not.toContain(databaseSecret);
+    expect(lifecycle.markRunFailed).toHaveBeenCalledTimes(3);
+    expect(lifecycle.findRun).toHaveBeenCalledTimes(3);
   });
 
   it("does not execute acquisition for an existing terminal run", async () => {

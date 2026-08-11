@@ -13,6 +13,7 @@ import {
 } from "@/features/ai-intelligence-center/ingestion/github-repository-fetch-service";
 import {
   createGithubIngestionRun,
+  findGithubIngestionRunById,
   markGithubIngestionRunFailed,
   markGithubIngestionRunSucceeded,
   type GithubIngestionRunCompletionInput,
@@ -37,6 +38,7 @@ type IngestionDependencies = {
     runId: string,
     input: GithubIngestionRunFailureInput,
   ): Promise<IngestionRunRecord>;
+  findRun(runId: string): Promise<IngestionRunRecord | null>;
   fetchService: Pick<GithubRepositoryFetchService, "fetchRepositories">;
   persistenceService: Pick<GithubAcquisitionPersistenceService, "persist">;
   now(): Date;
@@ -106,6 +108,8 @@ const ingestionErrorMessages: Record<GithubIngestionErrorCode, string> = {
   GITHUB_INGESTION_UNEXPECTED_FAILED: "GitHub ingestion failed.",
 };
 
+const failedFinalizationMaxAttempts = 3;
+
 export class GithubIngestionError extends Error {
   readonly code: GithubIngestionErrorCode;
   readonly runId: string | null;
@@ -128,6 +132,7 @@ function defaultDependencies(): IngestionDependencies {
     createRun: createGithubIngestionRun,
     markRunSucceeded: markGithubIngestionRunSucceeded,
     markRunFailed: markGithubIngestionRunFailed,
+    findRun: findGithubIngestionRunById,
     fetchService: new GithubRepositoryFetchService(),
     persistenceService: new GithubAcquisitionPersistenceService(),
     now: () => new Date(),
@@ -189,6 +194,21 @@ function isCompletedRun(
   return (
     isValidRunId(run.id) &&
     run.status === status &&
+    typeof run.finished_at === "string" &&
+    run.finished_at.trim().length > 0 &&
+    Number.isFinite(Date.parse(run.finished_at))
+  );
+}
+
+function isTerminalRun(run: IngestionRunRecord): run is IngestionRunRecord & {
+  status: "succeeded" | "partial" | "failed";
+  finished_at: string;
+} {
+  return (
+    isValidRunId(run.id) &&
+    (run.status === "succeeded" ||
+      run.status === "partial" ||
+      run.status === "failed") &&
     typeof run.finished_at === "string" &&
     run.finished_at.trim().length > 0 &&
     Number.isFinite(Date.parse(run.finished_at))
@@ -301,6 +321,44 @@ function failureInput(
   };
 }
 
+async function readTerminalRun(
+  dependencies: IngestionDependencies,
+  runId: string,
+) {
+  try {
+    const run = await dependencies.findRun(runId);
+    return run !== null && isTerminalRun(run) ? run : null;
+  } catch {
+    return null;
+  }
+}
+
+async function finalizeRunAsFailed(
+  dependencies: IngestionDependencies,
+  runId: string,
+  input: GithubIngestionRunFailureInput,
+) {
+  for (let attempt = 0; attempt < failedFinalizationMaxAttempts; attempt += 1) {
+    try {
+      const failedRun = await dependencies.markRunFailed(runId, input);
+
+      if (isTerminalRun(failedRun)) {
+        return failedRun;
+      }
+    } catch {
+      // A rejected write can still have committed, so terminal state is read back.
+    }
+
+    const confirmedRun = await readTerminalRun(dependencies, runId);
+
+    if (confirmedRun !== null) {
+      return confirmedRun;
+    }
+  }
+
+  return null;
+}
+
 export class GithubIngestionOrchestrator {
   private readonly dependencies: IngestionDependencies;
 
@@ -389,21 +447,13 @@ export class GithubIngestionOrchestrator {
     } catch (error) {
       const failure = classifyFailure(error, stage, progress);
       const finishedAt = terminalTimestamp(this.dependencies.now, startedAt);
-      let failedRun: IngestionRunRecord;
+      const failedRun = await finalizeRunAsFailed(
+        this.dependencies,
+        run.id,
+        failureInput(progress, finishedAt, failure),
+      );
 
-      try {
-        failedRun = await this.dependencies.markRunFailed(
-          run.id,
-          failureInput(progress, finishedAt, failure),
-        );
-      } catch {
-        throw new GithubIngestionError(
-          "GITHUB_INGESTION_RUN_FINALIZATION_FAILED",
-          { runId: run.id, sourceCode: failure.sourceCode },
-        );
-      }
-
-      if (!isCompletedRun(failedRun, "failed")) {
+      if (failedRun === null || !isCompletedRun(failedRun, "failed")) {
         throw new GithubIngestionError(
           "GITHUB_INGESTION_RUN_FINALIZATION_FAILED",
           { runId: run.id, sourceCode: failure.sourceCode },

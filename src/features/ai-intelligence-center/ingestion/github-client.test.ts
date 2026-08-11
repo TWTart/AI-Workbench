@@ -1,3 +1,5 @@
+import { inspect } from "node:util";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -30,7 +32,7 @@ function createClient(
   timeoutMs = 1_000,
 ) {
   return new GithubApiClient({
-    token: githubToken,
+    tokenProvider: () => githubToken,
     fetchImpl,
     timeoutMs,
   });
@@ -132,11 +134,23 @@ describe("GithubApiClient", () => {
     });
   });
 
+  it("does not expose the token when the client is serialized", () => {
+    const client = createClient(vi.fn<typeof fetch>());
+
+    expect(JSON.stringify(client)).not.toContain(githubToken);
+    expect(Object.values(client)).not.toContain(githubToken);
+    expect(inspect(client)).not.toContain(githubToken);
+  });
+
   it.each(["", "token with spaces", "token\nwith-newline"])(
     "fails closed for an invalid server-side token",
     (token) => {
       expect(
-        () => new GithubApiClient({ token, fetchImpl: vi.fn<typeof fetch>() }),
+        () =>
+          new GithubApiClient({
+            tokenProvider: () => token,
+            fetchImpl: vi.fn<typeof fetch>(),
+          }),
       ).toThrowError(
         expect.objectContaining({
           code: "GITHUB_API_CONFIGURATION_ERROR",
@@ -301,6 +315,7 @@ describe("GithubApiClient", () => {
 
     expect(error.retryable).toBe(true);
     expect(error.message).not.toContain(githubToken);
+    expect(JSON.stringify(error)).not.toContain(githubToken);
   });
 
   it("aborts requests after the configured timeout", async () => {

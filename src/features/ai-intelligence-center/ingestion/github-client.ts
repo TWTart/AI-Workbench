@@ -36,13 +36,18 @@ export type GithubApiResponse<T> = {
   rateLimit: GithubRateLimitMetadata;
 };
 
+type GithubTokenProvider = () => string;
+
 type GithubApiClientOptions = {
-  token: string;
+  tokenProvider: GithubTokenProvider;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
 };
 
-type GithubApiClientFactoryOptions = Omit<GithubApiClientOptions, "token">;
+type GithubApiClientFactoryOptions = Omit<
+  GithubApiClientOptions,
+  "tokenProvider"
+>;
 
 type GithubQueryValue = string | number | boolean | null | undefined;
 
@@ -124,6 +129,24 @@ function validateToken(token: string) {
   if (token.length === 0 || /\s/.test(token)) {
     throw new GithubApiError("GITHUB_API_CONFIGURATION_ERROR");
   }
+}
+
+function readToken(tokenProvider: GithubTokenProvider) {
+  let providedToken: unknown;
+
+  try {
+    providedToken = tokenProvider();
+  } catch {
+    throw new GithubApiError("GITHUB_API_CONFIGURATION_ERROR");
+  }
+
+  if (typeof providedToken !== "string") {
+    throw new GithubApiError("GITHUB_API_CONFIGURATION_ERROR");
+  }
+
+  const token = providedToken.trim();
+  validateToken(token);
+  return token;
 }
 
 function validateTimeout(timeoutMs: number) {
@@ -241,18 +264,17 @@ function classifyHttpError(
 }
 
 export class GithubApiClient {
-  private readonly token: string;
+  readonly #tokenProvider: GithubTokenProvider;
   private readonly fetchImpl: typeof fetch;
   private readonly timeoutMs: number;
 
   constructor(options: GithubApiClientOptions) {
-    const token = options.token.trim();
     const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
 
-    validateToken(token);
+    readToken(options.tokenProvider);
     validateTimeout(timeoutMs);
 
-    this.token = token;
+    this.#tokenProvider = options.tokenProvider;
     this.fetchImpl = options.fetchImpl ?? fetch;
     this.timeoutMs = timeoutMs;
   }
@@ -262,6 +284,7 @@ export class GithubApiClient {
     options: GithubApiRequestOptions = {},
   ): Promise<GithubApiResponse<T>> {
     const url = buildGithubUrl(path, options.query);
+    const token = readToken(this.#tokenProvider);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
 
@@ -273,7 +296,7 @@ export class GithubApiClient {
           method: "GET",
           headers: {
             Accept: githubAcceptHeader,
-            Authorization: `Bearer ${this.token}`,
+            Authorization: `Bearer ${token}`,
             "User-Agent": githubUserAgent,
             "X-GitHub-Api-Version": GITHUB_API_VERSION,
           },
@@ -334,6 +357,6 @@ export function createGithubApiClient(
 ) {
   return new GithubApiClient({
     ...options,
-    token: process.env.GITHUB_TOKEN ?? "",
+    tokenProvider: () => process.env.GITHUB_TOKEN ?? "",
   });
 }
