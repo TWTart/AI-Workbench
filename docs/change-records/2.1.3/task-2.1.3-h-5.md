@@ -219,3 +219,10 @@ git revert 63be8d85c9acd738a10c1159673c7561498e5cb9
 This removes only the Integration Coordinator and its H-5 tests. H-1 through H-4 Schema, Types, Repositories, RPCs, lifecycle history, immutable Snapshots, Published Manifests, and Last Known Good remain unchanged.
 
 The separate documentation Commit that adds this Change Record may remain as audit history or be reverted independently if H-5 is withdrawn.
+
+## Final Audit and Freeze Status
+
+- H-5 remains Completed / Accepted.
+- Final Audit Remediation Round 1 closed P1-1 Owner Isolation and P1-2 transaction-owned Snapshot persistence.
+- Final Audit Round 2 passed with no remaining Release Blocker.
+- Task 2.1.3-H Freeze is separately authorized and its Tag is created only by the dedicated Freeze task; Scheduler, API, UI, and the next Milestone remain unauthorized.

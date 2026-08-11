@@ -1,6 +1,6 @@
 # Task 2.1.3-H Final Audit Remediation Round 1 Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-11
 
@@ -193,7 +193,7 @@ Unchanged:
 
 ## Known Limitations
 
-- Task H is not Frozen; Final Audit Round 2 requires separate human authorization.
+- Final Audit Round 2 passed and Task H Freeze was separately authorized after this remediation was accepted.
 - Recovery remains explicit and server-side; no Scheduler, Queue, or Worker was added.
 - Same-day different-Digest supersession remains unsupported by design.
 - No Legacy Backfill, API, UI, or production database validation was performed.

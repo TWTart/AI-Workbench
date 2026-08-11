@@ -1,6 +1,6 @@
 # AI 工作台项目状态
 
-更新时间：2026-08-11
+更新时间：2026-08-12
 
 ## 当前稳定基线
 
@@ -9,7 +9,7 @@
 - 稳定 Tag：`ai-workbench-v1.0`（Phase 1 整体稳定基线）
 - Production：`https://ai-workbench-sooty.vercel.app`
 - Phase 1（Unified Auth Foundation）：已完成、已合并、已部署并封板
-- Phase 2.1（AI Intelligence Center）：Active，Task 2.1.2-B 与 Task 2.1.3-A～G 已冻结；Task 2.1.3-H Persistence Extension 的 H-0～H-5 Implementation 已完成并通过人工确认，Final Audit 已完成且结果为 NOT PASS
+- Phase 2.1（AI Intelligence Center）：Active，Task 2.1.2-B 与 Task 2.1.3-A～G 已冻结；Task 2.1.3-H Persistence Extension 的 H-0～H-5 Implementation 已完成并通过人工确认，Final Audit Round 2 已通过，Freeze 已授权
 
 ## 当前 Phase 2.1 开发状态
 
@@ -34,10 +34,10 @@
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
 - Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～G Completed / Accepted / Frozen；Task 2.1.3-H-0～H-5 Completed / Accepted
 - Implementation Phase：COMPLETE
-- Final Audit：COMPLETED / NOT PASS
-- Release Blockers：P1-1 Database-level Owner-consistent Source Run FK；P1-2 Transaction-owned Snapshot Persistence
-- Current Activity：Task 2.1.3-H Final Audit Remediation Round 1
-- Freeze Status：BLOCKED
+- Final Audit：COMPLETED / PASS（Round 2）
+- Release Blockers：NONE（P1-1 / P1-2 CLOSED）
+- Current Activity：Task 2.1.3-H Freeze
+- Freeze Status：AUTHORIZED
 - Next Milestone：NOT AUTHORIZED
 - Not Started：
   - Scheduler
@@ -92,7 +92,7 @@ Phase 1 只完成统一认证基础设施。全站页面、API、Server Action�
 
 ### Phase 2.1：AI Intelligence Center v1.0
 
-状态：Active。Foundation 与 Task 2.1.2-A GitHub API Ingestion Engine 已完成并封板；Task 2.1.2-B 与 Task 2.1.3-A～G 已冻结；Task 2.1.3-H-0～H-5 Implementation 已完成并通过人工确认；Final Audit 已完成且结果为 NOT PASS，Freeze 因 P1-1 / P1-2 阻塞。
+状态：Active。Foundation 与 Task 2.1.2-A GitHub API Ingestion Engine 已完成并封板；Task 2.1.2-B 与 Task 2.1.3-A～G 已冻结；Task 2.1.3-H-0～H-5 Implementation 已完成并通过人工确认；Final Audit Round 2 已通过，P1-1 / P1-2 已关闭，Freeze 已授权。
 
 - Phase 1 已完成并封板。
 - Phase 2 架构规划与治理规则已完成。
@@ -105,8 +105,9 @@ Phase 1 只完成统一认证基础设施。全站页面、API、Server Action�
 - Task 2.1.3-G Manifest / Publication Layer 已完成、验收并冻结。
 - Task 2.1.3-H Persistence Extension 的 H-0 Pre-Implementation Audit、H-1 Schema、H-2 Migration / Database Types、H-3 Base Persistence Repository、H-4 Lifecycle / Transaction / Recovery 与 H-5 End-to-End Intelligence Persistence Integration 已完成并通过人工确认。
 - H-4 已冻结 JSONB Capacity Gate、Manifest Lifecycle、Atomic Transaction、Publication State Separation、Last Known Good、Explicit Recovery 与 server-only Transaction RPC 能力。
-- 当前已授权活动为 Task 2.1.3-H Final Audit Remediation Round 1，仅修复 P1-1 与 P1-2。
+- Final Audit Remediation Round 1 已完成并通过人工确认；P1-1 Owner Isolation 与 P1-2 Transaction-owned Snapshot Persistence 已关闭。
+- Final Audit Round 2 结果为 PASS；当前已授权活动为 Task 2.1.3-H Freeze。
 - 下一 Milestone 未授权。
-- Task 2.1.3-H 尚未冻结；Scheduler、Cron、API、UI 与 Legacy Backfill 尚未开始。
+- Task 2.1.3-H Freeze 已授权；Scheduler、Cron、API、UI 与 Legacy Backfill 尚未开始。
 
-Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Extension 与 server-side Integration；现有 `github_ai_rankings`、`ai_discovery_snapshots`、Ingestion Engine、B-1～B-6、Classifier、Growth、Ranking Algorithm、Snapshot Contract、Manifest Contract、Owner Isolation、Browser Write Boundary 与 Legacy Compatibility Boundary 保持不变。Foundation Tag 与 Ingestion Tag 保持不变，未创建新的冻结 Tag。
+Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Extension 与 server-side Integration；现有 `github_ai_rankings`、`ai_discovery_snapshots`、Ingestion Engine、B-1～B-6、Classifier、Growth、Ranking Algorithm、Snapshot Contract、Manifest Contract、Owner Isolation、Browser Write Boundary 与 Legacy Compatibility Boundary 保持不变。Foundation Tag 与 Ingestion Engine Tag 保持不变；Task 2.1.3-H Freeze Tag 仅由本次已授权 Freeze 流程创建。
