@@ -9,7 +9,7 @@
 - 稳定 Tag：`ai-workbench-v1.0`（Phase 1 整体稳定基线）
 - Production：`https://ai-workbench-sooty.vercel.app`
 - Phase 1（Unified Auth Foundation）：已完成、已合并、已部署并封板
-- Phase 2.1（AI Intelligence Center）：Active，Task 2.1.2-A 已完成并封板
+- Phase 2.1（AI Intelligence Center）：Active，Task 2.1.2-B 已冻结，Task 2.1.3-A～F 已完成并通过人工确认
 
 ## 当前 Phase 2.1 开发状态
 
@@ -17,17 +17,20 @@
 - Completed：
   - `ai-intelligence-foundation-v2.1.1`
   - `ai-intelligence-ingestion-engine-v2.1.2`
+  - Task 2.1.2-B GitHub Ingestion Coverage & Orchestration（已冻结）
+  - Task 2.1.3-A Semantic Contract Freeze
+  - Task 2.1.3-B Taxonomy Registry
+  - Task 2.1.3-C Classifier
+  - Task 2.1.3-D Growth Calculator
+  - Task 2.1.3-E Ranking Engine
+  - Task 2.1.3-F Snapshot / Publication Contract
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.2-A Frozen
-- Next Authorized Task：Task 2.1.2-B-1 Search Profile Registry
+- Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～F Completed / Accepted
+- Next Authorized Task：Task 2.1.3-G Manifest / Publication Layer
 - Not Started：
-  - Pagination
-  - Dedup
-  - Retry
-  - Concurrency
-  - Ranking
-  - Category
-  - Growth
+  - Manifest / Publication Layer implementation
+  - Persistence Integration
+  - Scheduler
   - UI
 
 ## 已封板模块
@@ -66,7 +69,7 @@ Phase 1 只完成统一认证基础设施。全站页面、API、Server Action�
 
 ### Phase 2.1：AI Intelligence Center v1.0
 
-状态：Active。Foundation 与 Task 2.1.2-A GitHub API Ingestion Engine 已完成并封板。
+状态：Active。Foundation 与 Task 2.1.2-A GitHub API Ingestion Engine 已完成并封板；Task 2.1.2-B 已冻结；Task 2.1.3-A～F 已完成并通过人工确认。
 
 - Phase 1 已完成并封板。
 - Phase 2 架构规划与治理规则已完成。
@@ -74,5 +77,9 @@ Phase 1 只完成统一认证基础设施。全站页面、API、Server Action�
 - `AI_INTELLIGENCE_CENTER_V1_DEVELOPMENT_TASK_BREAKDOWN.md` 已确认开发任务拆分与执行顺序。
 - `ai-intelligence-foundation-v2.1.1` 已冻结 Database、Types、RPC、Persistence、Owner Isolation 与 Security Boundary。
 - `ai-intelligence-ingestion-engine-v2.1.2` 已冻结 Task 2.1.2-A GitHub API Client、Acquisition、Persistence Integration、Ingestion Lifecycle 与 Explicit Recovery Path。
-- 下一项已授权任务为 Task 2.1.2-B-1 Search Profile Registry。
-- Pagination、Dedup、Retry、Concurrency、Ranking、Category、Growth 与 UI 尚未开始。
+- Task 2.1.2-B GitHub Ingestion Coverage & Orchestration 已冻结。
+- Task 2.1.3-A～F 已完成 Semantic Contract、Taxonomy、Classifier、Growth、Ranking 与 Snapshot Contract，并通过人工确认。
+- 下一项已授权任务为 Task 2.1.3-G Manifest / Publication Layer。
+- Manifest Persistence、Scheduler、API 与 UI 尚未开始。
+
+当前继续冻结 Database Schema、Database Types、RPC、Migration、Persistence API、Owner Isolation 与 Service Role Boundary；Task 2.1.3-A～F 未修改上述边界。
