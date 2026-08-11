@@ -36,7 +36,7 @@
 
 ### Phase 2.1：AI Intelligence Center v1.0
 
-状态：Active，Task 2.1.2-B Frozen；Task 2.1.3-A～F Completed / Accepted；Task 2.1.3-G Completed / Accepted / Frozen。
+状态：Active，Task 2.1.2-B 与 Task 2.1.3-A～G Frozen；Task 2.1.3-H-0～H-4 Completed / Accepted。
 
 - Current Phase：Phase 2.1 AI Intelligence Center
 - Completed：
@@ -45,17 +45,22 @@
   - Task 2.1.2-B GitHub Ingestion Coverage & Orchestration（已冻结）
   - Task 2.1.3-A～F Repository Intelligence Contracts and Engines（已完成并通过人工确认）
   - Task 2.1.3-G Manifest / Publication Layer（Completed / Accepted / Frozen）
+  - Task 2.1.3-H-0 Pre-Implementation Audit（Completed / Accepted）
+  - Task 2.1.3-H-1 Schema（Completed / Accepted）
+  - Task 2.1.3-H-2 Migration / Database Types（Completed / Accepted）
+  - Task 2.1.3-H-3 Base Persistence Repository（Completed / Accepted）
+  - Task 2.1.3-H-4 Lifecycle / Transaction / Recovery（Completed / Accepted）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～F Completed / Accepted；Task 2.1.3-G Completed / Accepted / Frozen
-- Next Authorized Task：Task 2.1.3-H Persistence Integration
+- Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～G Completed / Accepted / Frozen；Task 2.1.3-H-0～H-4 Completed / Accepted
+- Next Authorized Task：Task 2.1.3-H-5 End-to-End Intelligence Persistence Integration
 - Not Started：
-  - Persistence Integration
+  - Task 2.1.3-H-5 End-to-End Intelligence Persistence Integration
   - Scheduler
   - UI
 
-已冻结的 Foundation、Database、Persistence、Owner Isolation、Service Role、Token Security、Ingestion Lifecycle 与 Recovery Contract 必须继续保持不变。Task 2.1.2-B 已完成并冻结；Task 2.1.3-A～F 已完成 Semantic Contract、Taxonomy Registry、Classifier、Growth Calculator、Ranking Engine 与 Snapshot / Publication Contract；Task 2.1.3-G Manifest / Publication Layer 已完成、验收并冻结。下一项已授权任务为 Task 2.1.3-H Persistence Integration。
+Task 2.1.3-H Persistence Extension 已完成 H-0 Pre-Implementation Audit、H-1 Schema、H-2 Migration / Database Types、H-3 Base Persistence Repository 与 H-4 Lifecycle / Transaction / Recovery，并全部通过人工确认。H-4 已完成 JSONB Capacity Gate、Manifest Lifecycle、Atomic Transaction、Publication State Separation、Last Known Good、Explicit Recovery 与 server-only Transaction RPC。下一开发 Gate 为 Task 2.1.3-H-5 End-to-End Intelligence Persistence Integration。
 
-Task 2.1.3-A～G 未修改 Database Schema、Database Types、RPC、Migration、Persistence API、Owner Isolation 或 Service Role Boundary。Foundation Tag、Ingestion Tag、B-1～B-6、Classifier、Growth、Ranking、Snapshot 与 Manifest 保持不变。后续实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md`、`docs/AI_INTELLIGENCE_PHASE_2_DEVELOPMENT_RULES.md`、`docs/DEVELOPMENT_CHANGE_TRACKING_RULES.md` 与 `docs/AI_INTELLIGENCE_MILESTONE_2_1_3_SEMANTIC_CONTRACT.md`。
+Task 2.1.3-H-1～H-4 仅增加已授权的 Snapshot / Manifest Persistence Extension。现有 `github_ai_rankings`、`ai_discovery_snapshots`、Ingestion Engine、B-1～B-6、Classifier、Growth、Ranking Algorithm、Snapshot Contract、Manifest Contract、Owner Isolation、Browser Write Boundary 与 Legacy Compatibility Boundary 保持不变。Foundation Tag 与 Ingestion Tag 保持不变，未创建新的冻结 Tag。后续实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md`、`docs/AI_INTELLIGENCE_PHASE_2_DEVELOPMENT_RULES.md`、`docs/DEVELOPMENT_CHANGE_TRACKING_RULES.md` 与 `docs/AI_INTELLIGENCE_MILESTONE_2_1_3_SEMANTIC_CONTRACT.md`。
 
 ## AI Discovery 后续规划
 

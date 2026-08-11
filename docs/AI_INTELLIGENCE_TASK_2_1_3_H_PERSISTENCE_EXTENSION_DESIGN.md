@@ -1,12 +1,12 @@
 # Task 2.1.3-H Snapshot / Manifest Persistence Boundary Extension Design
 
-Status: Architecture Review Revision — Proposed, Not Authorized for Implementation
+Status: Implementation Authorized Through H-4 — H-0 through H-4 Completed / Accepted; H-5 Pending Human Authorization
 
 Date: 2026-08-11
 
-Scope: Task 2.1.3-H-Design only
+Scope: Governing design for Task 2.1.3-H; implementation status recorded through H-4
 
-This document proposes the minimum additive Persistence Boundary extension needed to persist the frozen Task 2.1.3-F Ranking Snapshot and Task 2.1.3-G Publication Manifest. It does not authorize implementation, a Migration, a database change, a Database Types change, an RPC change, a Persistence Repository change, publication, Scheduler, API, or UI work.
+This document defines the minimum additive Persistence Boundary extension needed to persist the frozen Task 2.1.3-F Ranking Snapshot and Task 2.1.3-G Publication Manifest. H-0 through H-4 were separately authorized, implemented, and accepted; H-5 remains pending human authorization. This design document does not independently authorize H-5, publication orchestration, Scheduler, API, or UI work.
 
 Authoritative frozen inputs:
 
@@ -501,7 +501,18 @@ Rollback after Snapshot or publication history exists:
 
 ## 10. Implementation Authorization Gates
 
-Task 2.1.3-H Implementation must not begin until all gates are approved.
+Governance implementation status as of 2026-08-11:
+
+| Implementation Gate | Status |
+| --- | --- |
+| H-0 Pre-Implementation Audit | Completed / Accepted |
+| H-1 Schema | Completed / Accepted |
+| H-2 Migration / Database Types | Completed / Accepted |
+| H-3 Base Persistence Repository | Completed / Accepted |
+| H-4 Lifecycle / Transaction / Recovery | Completed / Accepted |
+| H-5 End-to-End Intelligence Persistence Integration | Pending Human Authorization / Not Started |
+
+This status ledger records separate human authorizations and does not alter the architectural acceptance criteria below. H-5 must not begin without explicit human authorization.
 
 ### Gate H-1 — Schema and Ownership
 
