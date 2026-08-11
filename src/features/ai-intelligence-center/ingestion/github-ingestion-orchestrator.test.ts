@@ -418,9 +418,12 @@ describe("GithubIngestionOrchestrator", () => {
     expect(error).toMatchObject({
       runId,
       sourceCode: "GITHUB_REPOSITORY_FETCH_REQUEST_ERROR",
+      recoveryRequired: true,
     });
     expect(error.message).not.toContain(databaseSecret);
     expect(JSON.stringify(error)).not.toContain(databaseSecret);
+    expect(JSON.stringify(error)).toContain(runId);
+    expect(JSON.stringify(error)).toContain('"recoveryRequired":true');
     expect(lifecycle.markRunFailed).toHaveBeenCalledTimes(3);
     expect(lifecycle.findRun).toHaveBeenCalledTimes(3);
   });

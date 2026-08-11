@@ -114,16 +114,22 @@ export class GithubIngestionError extends Error {
   readonly code: GithubIngestionErrorCode;
   readonly runId: string | null;
   readonly sourceCode: string | null;
+  readonly recoveryRequired: boolean;
 
   constructor(
     code: GithubIngestionErrorCode,
-    options: { runId?: string; sourceCode?: string } = {},
+    options: {
+      runId?: string;
+      sourceCode?: string;
+      recoveryRequired?: boolean;
+    } = {},
   ) {
     super(ingestionErrorMessages[code]);
     this.name = "GithubIngestionError";
     this.code = code;
     this.runId = options.runId ?? null;
     this.sourceCode = options.sourceCode ?? null;
+    this.recoveryRequired = options.recoveryRequired ?? false;
   }
 }
 
@@ -453,7 +459,18 @@ export class GithubIngestionOrchestrator {
         failureInput(progress, finishedAt, failure),
       );
 
-      if (failedRun === null || !isCompletedRun(failedRun, "failed")) {
+      if (failedRun === null) {
+        throw new GithubIngestionError(
+          "GITHUB_INGESTION_RUN_FINALIZATION_FAILED",
+          {
+            runId: run.id,
+            sourceCode: failure.sourceCode,
+            recoveryRequired: true,
+          },
+        );
+      }
+
+      if (!isCompletedRun(failedRun, "failed")) {
         throw new GithubIngestionError(
           "GITHUB_INGESTION_RUN_FINALIZATION_FAILED",
           { runId: run.id, sourceCode: failure.sourceCode },
