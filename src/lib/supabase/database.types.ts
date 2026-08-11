@@ -576,6 +576,44 @@ export type Database = {
         };
         Returns: number;
       };
+      finalize_github_ai_analysis_manifest: {
+        Args: {
+          p_owner_id: string;
+          p_manifest_id: string;
+          p_target_status: string;
+          p_snapshot_payload: Json;
+          p_manifest_payload: Json;
+          p_finished_at: string;
+          p_published_at?: string | null;
+        };
+        Returns: Json;
+      };
+      fail_github_ai_analysis_manifest: {
+        Args: {
+          p_owner_id: string;
+          p_manifest_id: string;
+          p_failure_code: string;
+          p_failure_summary: string;
+          p_finished_at: string;
+        };
+        Returns: Json;
+      };
+      recover_github_ai_analysis_manifest: {
+        Args: {
+          p_owner_id: string;
+          p_manifest_id: string;
+          p_failure_summary: string;
+          p_finished_at: string;
+        };
+        Returns: Json;
+      };
+      get_latest_published_github_ai_snapshot: {
+        Args: {
+          p_owner_id: string;
+          p_category?: string | null;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       availability_status: AvailabilityStatus;

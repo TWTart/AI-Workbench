@@ -106,6 +106,16 @@ type ExpectedPublishRankingsArgs = {
   p_rankings: Json;
 };
 
+type ExpectedFinalizeManifestArgs = {
+  p_owner_id: string;
+  p_manifest_id: string;
+  p_target_status: string;
+  p_snapshot_payload: Json;
+  p_manifest_payload: Json;
+  p_finished_at: string;
+  p_published_at?: string | null;
+};
+
 function verifyRpcCalls(
   client: SupabaseClient<Database>,
   categories: Json,
@@ -121,6 +131,31 @@ function verifyRpcCalls(
     p_ranking_date: "2026-08-10",
     p_category: "ai-coding",
     p_rankings: rankings,
+  });
+  client.rpc("finalize_github_ai_analysis_manifest", {
+    p_owner_id: "11111111-1111-4111-8111-111111111111",
+    p_manifest_id: "dddddddd-dddd-4ddd-8ddd-ddddddddddd1",
+    p_target_status: "shadow_complete",
+    p_snapshot_payload: rankings,
+    p_manifest_payload: categories,
+    p_finished_at: "2026-08-11T00:10:00.000Z",
+  });
+  client.rpc("fail_github_ai_analysis_manifest", {
+    p_owner_id: "11111111-1111-4111-8111-111111111111",
+    p_manifest_id: "dddddddd-dddd-4ddd-8ddd-ddddddddddd1",
+    p_failure_code: "GITHUB_AI_ANALYSIS_FAILED",
+    p_failure_summary: "Analysis failed safely.",
+    p_finished_at: "2026-08-11T00:10:00.000Z",
+  });
+  client.rpc("recover_github_ai_analysis_manifest", {
+    p_owner_id: "11111111-1111-4111-8111-111111111111",
+    p_manifest_id: "dddddddd-dddd-4ddd-8ddd-ddddddddddd1",
+    p_failure_summary: "Recovery required.",
+    p_finished_at: "2026-08-11T00:10:00.000Z",
+  });
+  client.rpc("get_latest_published_github_ai_snapshot", {
+    p_owner_id: "11111111-1111-4111-8111-111111111111",
+    p_category: "ai-coding",
   });
 }
 
@@ -301,6 +336,22 @@ describe("AI Intelligence Supabase database types", () => {
     expectTypeOf<Function["Args"]["p_category"]>().toEqualTypeOf<string>();
     expectTypeOf<Function["Args"]["p_rankings"]>().toEqualTypeOf<Json>();
     expectTypeOf<IsAny<Function["Args"]["p_rankings"]>>().toEqualTypeOf<false>();
+  });
+
+  it("maps the H-4 Manifest lifecycle and Last Known Good RPCs", () => {
+    type Finalize = Functions["finalize_github_ai_analysis_manifest"];
+    type Fail = Functions["fail_github_ai_analysis_manifest"];
+    type Recover = Functions["recover_github_ai_analysis_manifest"];
+    type LastKnownGood =
+      Functions["get_latest_published_github_ai_snapshot"];
+
+    expectTypeOf<Finalize["Args"]>().toEqualTypeOf<ExpectedFinalizeManifestArgs>();
+    expectTypeOf<Finalize["Returns"]>().toEqualTypeOf<Json>();
+    expectTypeOf<Fail["Returns"]>().toEqualTypeOf<Json>();
+    expectTypeOf<Recover["Returns"]>().toEqualTypeOf<Json>();
+    expectTypeOf<LastKnownGood["Returns"]>().toEqualTypeOf<Json>();
+    expectTypeOf<IsAny<Finalize["Args"]["p_snapshot_payload"]>>().toEqualTypeOf<false>();
+    expectTypeOf<IsAny<Finalize["Args"]["p_manifest_payload"]>>().toEqualTypeOf<false>();
   });
 
   it("allows both RPC names and argument objects through the typed Supabase client", () => {

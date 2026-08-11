@@ -3,6 +3,7 @@ import "server-only";
 import { findGithubIngestionRunById } from "@/features/ai-intelligence-center/repositories/github-ingestion-run-repository";
 import { createGithubAiPublicationManifest } from "@/features/ai-intelligence-center/intelligence/manifest/github-ai-publication-manifest";
 import type { GithubAiRankingSnapshot } from "@/features/ai-intelligence-center/intelligence/snapshot/github-ai-ranking-snapshot";
+import { assertGithubAiSnapshotPayloadCapacity } from "@/features/ai-intelligence-center/repositories/github-artifact-capacity";
 import { getOwnerUserId } from "@/lib/auth/config";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Database, Json } from "@/lib/supabase/database.types";
@@ -196,6 +197,7 @@ function validateSnapshotInput(
   try {
     const manifest = createGithubAiPublicationManifest(input.snapshot);
     const snapshotPayload = toJson(input.snapshot);
+    assertGithubAiSnapshotPayloadCapacity(snapshotPayload);
 
     return {
       owner_id: ownerId,
