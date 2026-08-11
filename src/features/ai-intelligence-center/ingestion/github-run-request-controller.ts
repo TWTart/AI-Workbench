@@ -237,6 +237,7 @@ export class GithubRunRequestController {
   private rateLimit: Readonly<GithubRateLimitMetadata> | null = null;
   private pendingPrimaryGate: Readonly<{ resetAt: string | null }> | null =
     null;
+  private executionTail: Promise<void> = Promise.resolve();
   private stopped: Readonly<{
     classification: GithubRequestFailureClassification;
     stopReason: GithubRequestStopReason;
@@ -494,7 +495,9 @@ export class GithubRunRequestController {
     );
   }
 
-  async execute<T extends { rateLimit: GithubRateLimitMetadata }>(
+  private async executeExclusively<
+    T extends { rateLimit: GithubRateLimitMetadata },
+  >(
     attempt: () => Promise<T>,
   ): Promise<T> {
     if (this.stopped !== null) {
@@ -537,6 +540,25 @@ export class GithubRunRequestController {
         await this.waitForRetry(failure);
         isRetry = true;
       }
+    }
+  }
+
+  async execute<T extends { rateLimit: GithubRateLimitMetadata }>(
+    attempt: () => Promise<T>,
+  ): Promise<T> {
+    const previousExecution = this.executionTail;
+    let releaseExecution: () => void = () => undefined;
+    const currentExecution = new Promise<void>((resolve) => {
+      releaseExecution = resolve;
+    });
+
+    this.executionTail = previousExecution.then(() => currentExecution);
+    await previousExecution;
+
+    try {
+      return await this.executeExclusively(attempt);
+    } finally {
+      releaseExecution();
     }
   }
 }
