@@ -1,10 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import {
   createGithubIngestionRun,
   findGithubIngestionRunById,
   findRunningGithubIngestionRuns,
+  type GithubIngestionRunCompletionInput,
   GithubIngestionRunPersistenceError,
   GithubIngestionRunTransitionError,
   markGithubIngestionRunFailed,
@@ -251,7 +252,6 @@ describe("GitHub ingestion run persistence", () => {
       started_at: startedAt,
       owner_id: ownerB,
       status: "failed",
-      finished_at: finishedAt,
     };
     const row = await createGithubIngestionRun(input);
     const request = api.requests[0];
@@ -268,6 +268,37 @@ describe("GitHub ingestion run persistence", () => {
       status: "running",
       finished_at: null,
     });
+  });
+
+  it("requires a non-null timestamp at the terminal application type boundary", () => {
+    expectTypeOf<GithubIngestionRunCompletionInput["finished_at"]>().toEqualTypeOf<string>();
+  });
+
+  it("rejects a non-null finished_at on running create and progress paths", async () => {
+    await expect(
+      Reflect.apply(createGithubIngestionRun, undefined, [
+        {
+          scheduled_for: scheduledFor,
+          started_at: startedAt,
+          finished_at: finishedAt,
+        },
+      ]),
+    ).rejects.toBeInstanceOf(GithubIngestionRunPersistenceError);
+    expect(api.requests).toHaveLength(0);
+
+    const run = await createGithubIngestionRun({
+      scheduled_for: scheduledFor,
+      started_at: startedAt,
+    });
+    const requestsBefore = api.requests.length;
+
+    await expect(
+      Reflect.apply(updateGithubIngestionRunProgress, undefined, [
+        run.id,
+        { requests_count: 1, finished_at: finishedAt },
+      ]),
+    ).rejects.toBeInstanceOf(GithubIngestionRunPersistenceError);
+    expect(api.requests).toHaveLength(requestsBefore);
   });
 
   it("returns the existing run for the same owner and schedule", async () => {
@@ -345,6 +376,47 @@ describe("GitHub ingestion run persistence", () => {
     });
   });
 
+  it.each([
+    ["succeeded", markGithubIngestionRunSucceeded],
+    ["partial", markGithubIngestionRunPartial],
+    ["failed", markGithubIngestionRunFailed],
+  ])("rejects a null finished_at for terminal status %s", async (_status, complete) => {
+    const run = await createGithubIngestionRun({
+      scheduled_for: scheduledFor,
+      started_at: startedAt,
+    });
+    const requestsBefore = api.requests.length;
+
+    await expect(
+      Reflect.apply(complete, undefined, [
+        run.id,
+        {
+          finished_at: null,
+          failure_code: "FAKE_FAILURE",
+          failure_summary: "ordinary failure context",
+        },
+      ]),
+    ).rejects.toBeInstanceOf(GithubIngestionRunPersistenceError);
+    expect(api.requests).toHaveLength(requestsBefore);
+    expect(api.rows[0]).toMatchObject({ status: "running", finished_at: null });
+  });
+
+  it("rejects an invalid terminal timestamp before database access", async () => {
+    const run = await createGithubIngestionRun({
+      scheduled_for: scheduledFor,
+      started_at: startedAt,
+    });
+    const requestsBefore = api.requests.length;
+
+    await expect(
+      Reflect.apply(markGithubIngestionRunSucceeded, undefined, [
+        run.id,
+        { finished_at: "not-a-timestamp" },
+      ]),
+    ).rejects.toBeInstanceOf(GithubIngestionRunPersistenceError);
+    expect(api.requests).toHaveLength(requestsBefore);
+  });
+
   it("marks partial and failed runs with bounded redacted failure text", async () => {
     const partialRun = await createGithubIngestionRun({
       scheduled_for: scheduledFor,
@@ -366,7 +438,9 @@ describe("GitHub ingestion run persistence", () => {
     });
 
     expect(partial.status).toBe("partial");
-    expect(partial.failure_summary).toBe("[REDACTED] request was partial");
+    expect(partial.failure_summary).toBe(
+      "GITHUB_TOKEN=[REDACTED] request was partial",
+    );
     expect(failed.status).toBe("failed");
     expect(failed.failure_summary).not.toContain("hidden-token");
     expect(failed.failure_summary?.length).toBeLessThanOrEqual(500);
@@ -411,26 +485,27 @@ describe("GitHub ingestion run persistence", () => {
     );
   });
 
-  it("rejects a raw Error object before it can be persisted", async () => {
+  it("extracts and sanitizes a raw Error without persisting its stack", async () => {
     const run = await createGithubIngestionRun({
       scheduled_for: scheduledFor,
       started_at: startedAt,
     });
-    const patchesBefore = api.requests.filter((request) => request.method === "PATCH");
+    const error = new Error("GITHUB_TOKEN=fake-error-secret request failed");
+    error.stack = "STACK fake-stack-secret";
 
-    await expect(
-      Reflect.apply(markGithubIngestionRunFailed, undefined, [
-        run.id,
-        {
-          finished_at: finishedAt,
-          failure_code: "UPSTREAM_FAILURE",
-          failure_summary: new Error("GITHUB_TOKEN=must-not-persist"),
-        },
-      ]),
-    ).rejects.toBeInstanceOf(GithubIngestionRunPersistenceError);
-    expect(api.requests.filter((request) => request.method === "PATCH")).toEqual(
-      patchesBefore,
+    const failed = await Reflect.apply(markGithubIngestionRunFailed, undefined, [
+      run.id,
+      {
+        finished_at: finishedAt,
+        failure_code: "UPSTREAM_FAILURE",
+        failure_summary: error,
+      },
+    ]);
+
+    expect(failed.failure_summary).toBe(
+      "GITHUB_TOKEN=[REDACTED] request failed",
     );
+    expect(failed.failure_summary).not.toContain("fake-stack-secret");
   });
 
   it("fails closed for cross-owner updates and database errors without leaking secrets", async () => {

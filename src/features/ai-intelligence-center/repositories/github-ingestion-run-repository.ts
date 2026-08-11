@@ -1,5 +1,6 @@
 import "server-only";
 
+import { sanitizeFailureText } from "@/features/ai-intelligence-center/security/credential-sanitizer";
 import { getOwnerUserId } from "@/lib/auth/config";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Database } from "@/lib/supabase/database.types";
@@ -25,10 +26,9 @@ export type GithubIngestionRunCreateInput = Required<
 
 export type GithubIngestionRunProgressInput = Pick<RunUpdate, ProgressFields>;
 
-export type GithubIngestionRunCompletionInput = Required<
-  Pick<RunUpdate, "finished_at">
-> &
-  GithubIngestionRunProgressInput;
+export type GithubIngestionRunCompletionInput = {
+  finished_at: Exclude<RunUpdate["finished_at"], null | undefined>;
+} & GithubIngestionRunProgressInput;
 
 export type GithubIngestionRunFailureInput = GithubIngestionRunCompletionInput &
   Pick<RunUpdate, "failure_code" | "failure_summary">;
@@ -52,29 +52,29 @@ export class GithubIngestionRunTransitionError extends Error {
 const runConflictTarget = "owner_id,scheduled_for";
 const maxFailureCodeLength = 100;
 const maxFailureSummaryLength = 500;
-const sensitiveAssignmentPattern =
-  /\b(?:GITHUB_TOKEN|AUTHORIZATION|COOKIE|SUPABASE_SERVICE_ROLE_KEY|CRON_SECRET|DATABASE_URL|DATABASE_PASSWORD|PASSWORD)\b\s*[:=]\s*(?:Bearer\s+)?[^\s,;]+/gi;
-const bearerTokenPattern = /\bBearer\s+[^\s,;]+/gi;
 
-function sanitizeFailureText(
-  value: string | null | undefined,
-  maxLength: number,
-): string | null {
-  if (value === undefined || value === null) {
-    return null;
-  }
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
-  if (typeof value !== "string") {
+function validateRunningFinishedAt(input: unknown) {
+  if (
+    isRecord(input) &&
+    input.finished_at !== undefined &&
+    input.finished_at !== null
+  ) {
     throw new GithubIngestionRunPersistenceError();
   }
+}
 
-  const sanitized = value
-    .replace(sensitiveAssignmentPattern, "[REDACTED]")
-    .replace(bearerTokenPattern, "[REDACTED]")
-    .trim()
-    .slice(0, maxLength);
-
-  return sanitized.length === 0 ? null : sanitized;
+function validateTerminalFinishedAt(value: unknown): asserts value is string {
+  if (
+    typeof value !== "string" ||
+    value.trim().length === 0 ||
+    !Number.isFinite(Date.parse(value))
+  ) {
+    throw new GithubIngestionRunPersistenceError();
+  }
 }
 
 function validateProgress(input: GithubIngestionRunProgressInput) {
@@ -168,6 +168,7 @@ async function queryRunByScheduledFor(
 export async function createGithubIngestionRun(
   input: GithubIngestionRunCreateInput,
 ): Promise<RunRow> {
+  validateRunningFinishedAt(input);
   const ownerId = getOwnerUserId();
   const client = createSupabaseAdminClient();
   const record: RunInsert = {
@@ -313,6 +314,7 @@ export async function updateGithubIngestionRunProgress(
   runId: string,
   input: GithubIngestionRunProgressInput,
 ): Promise<RunRow> {
+  validateRunningFinishedAt(input);
   return updateRunningRun(runId, toProgressUpdate(input));
 }
 
@@ -323,6 +325,7 @@ async function completeGithubIngestionRun(
   failureCode: string | null | undefined,
   failureSummary: string | null | undefined,
 ): Promise<RunRow> {
+  validateTerminalFinishedAt(input.finished_at);
   const progress = toProgressUpdate(input);
   const update: RunUpdate = {
     ...progress,
