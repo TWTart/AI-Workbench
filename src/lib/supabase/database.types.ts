@@ -453,6 +453,13 @@ type GithubAiRankingRelationships = [
 
 type GithubAiRankingSnapshotRelationships = [
   {
+    foreignKeyName: "github_ai_ranking_snapshots_source_ingestion_run_owner_fk";
+    columns: ["source_ingestion_run_id", "owner_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_ingestion_runs";
+    referencedColumns: ["id", "owner_id"];
+  },
+  {
     foreignKeyName: "github_ai_ranking_snapshots_source_ingestion_run_id_fkey";
     columns: ["source_ingestion_run_id"];
     isOneToOne: false;
@@ -467,6 +474,13 @@ type GithubAiAnalysisManifestRelationships = [
     columns: ["snapshot_id", "owner_id"];
     isOneToOne: false;
     referencedRelation: "github_ai_ranking_snapshots";
+    referencedColumns: ["id", "owner_id"];
+  },
+  {
+    foreignKeyName: "github_ai_analysis_manifests_source_ingestion_run_owner_fk";
+    columns: ["source_ingestion_run_id", "owner_id"];
+    isOneToOne: false;
+    referencedRelation: "github_ai_ingestion_runs";
     referencedColumns: ["id", "owner_id"];
   },
   {

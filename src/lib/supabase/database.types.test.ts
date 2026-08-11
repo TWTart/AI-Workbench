@@ -283,6 +283,39 @@ describe("AI Intelligence Supabase database types", () => {
     expectTypeOf<Tables["github_ai_ingestion_runs"]["Relationships"]>().toEqualTypeOf<[]>();
   });
 
+  it("records database-enforced Owner-consistent source Run relationships", () => {
+    type SnapshotRelationships =
+      Tables["github_ai_ranking_snapshots"]["Relationships"];
+    type ManifestRelationships =
+      Tables["github_ai_analysis_manifests"]["Relationships"];
+
+    type SnapshotOwnerRelationship = Extract<
+      SnapshotRelationships[number],
+      {
+        foreignKeyName: "github_ai_ranking_snapshots_source_ingestion_run_owner_fk";
+      }
+    >;
+    type ManifestOwnerRelationship = Extract<
+      ManifestRelationships[number],
+      {
+        foreignKeyName: "github_ai_analysis_manifests_source_ingestion_run_owner_fk";
+      }
+    >;
+
+    expectTypeOf<SnapshotOwnerRelationship["columns"]>().toEqualTypeOf<
+      ["source_ingestion_run_id", "owner_id"]
+    >();
+    expectTypeOf<SnapshotOwnerRelationship["referencedColumns"]>().toEqualTypeOf<
+      ["id", "owner_id"]
+    >();
+    expectTypeOf<ManifestOwnerRelationship["columns"]>().toEqualTypeOf<
+      ["source_ingestion_run_id", "owner_id"]
+    >();
+    expectTypeOf<ManifestOwnerRelationship["referencedColumns"]>().toEqualTypeOf<
+      ["id", "owner_id"]
+    >();
+  });
+
   it("preserves nullable, bigint, owner, date, and timestamp mappings", () => {
     expectTypeOf<ExpectedRepositoryRow["github_repository_id"]>().toEqualTypeOf<number>();
     expectTypeOf<ExpectedMetricRow["stars" | "forks" | "open_issues"]>().toEqualTypeOf<number>();
