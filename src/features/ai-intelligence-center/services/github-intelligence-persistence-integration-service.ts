@@ -52,14 +52,7 @@ import {
   type GithubAiAnalysisManifestIdentity,
   type GithubAiRunningManifestPersistenceInput,
 } from "@/features/ai-intelligence-center/repositories/github-analysis-manifest-repository";
-import {
-  createGithubAiRankingSnapshotRecord,
-  type GithubAiRankingSnapshotPersistenceInput,
-} from "@/features/ai-intelligence-center/repositories/github-ranking-snapshot-repository";
-import type {
-  GithubAiAnalysisManifestRow,
-  GithubAiRankingSnapshotRow,
-} from "@/lib/supabase/database.types";
+import type { GithubAiAnalysisManifestRow } from "@/lib/supabase/database.types";
 
 export type GithubAiIntelligenceAnalysisContext = Readonly<{
   semanticContractVersion: typeof GITHUB_AI_INTELLIGENCE_SEMANTIC_CONTRACT_VERSION;
@@ -200,9 +193,6 @@ type IntegrationDependencies = Readonly<{
   createPublicationManifest(
     snapshot: GithubAiRankingSnapshot,
   ): GithubAiPublicationManifest;
-  persistSnapshot(
-    input: GithubAiRankingSnapshotPersistenceInput,
-  ): Promise<GithubAiRankingSnapshotRow>;
   findManifestByIdentity(
     identity: GithubAiAnalysisManifestIdentity,
   ): Promise<GithubAiAnalysisManifestRow | null>;
@@ -230,7 +220,6 @@ const defaultDependencies: IntegrationDependencies = {
   rankRepositories: rankGithubAiRepositories,
   createSnapshot: createGithubAiRankingSnapshot,
   createPublicationManifest: createGithubAiPublicationManifest,
-  persistSnapshot: createGithubAiRankingSnapshotRecord,
   findManifestByIdentity: findGithubAiAnalysisManifestByIdentity,
   createRunningManifest: createRunningGithubAiAnalysisManifest,
   findManifestById: findGithubAiAnalysisManifestById,
@@ -380,17 +369,18 @@ function stageError(
 
 function isExpectedTerminal(
   row: GithubAiAnalysisManifestRow,
-  snapshotRow: GithubAiRankingSnapshotRow,
+  runningManifest: GithubAiAnalysisManifestRow,
   snapshot: GithubAiRankingSnapshot,
   publicationManifest: GithubAiPublicationManifest,
   status: "published" | "shadow_complete",
 ) {
   return (
     row.id.length > 0 &&
-    row.owner_id === snapshotRow.owner_id &&
-    row.source_ingestion_run_id === snapshotRow.source_ingestion_run_id &&
+    row.id === runningManifest.id &&
+    row.owner_id === runningManifest.owner_id &&
+    row.source_ingestion_run_id === runningManifest.source_ingestion_run_id &&
     row.lifecycle_status === status &&
-    row.snapshot_id === snapshotRow.id &&
+    row.snapshot_id !== null &&
     row.snapshot_digest === snapshot.snapshotDigest &&
     row.input_digest === snapshot.inputDigest &&
     row.coverage_status === snapshot.coverageStatus &&
@@ -536,12 +526,12 @@ export class GithubAiIntelligencePersistenceIntegrationService {
   }
 
   private async finalizeManifest(
-    manifestId: string,
-    snapshotRow: GithubAiRankingSnapshotRow,
+    runningManifest: GithubAiAnalysisManifestRow,
     snapshot: GithubAiRankingSnapshot,
     publicationManifest: GithubAiPublicationManifest,
     finishedAt: string,
   ) {
+    const manifestId = runningManifest.id;
     const expectedStatus =
       publicationManifest.publicationStatus === "eligible"
         ? "published"
@@ -571,7 +561,7 @@ export class GithubAiIntelligencePersistenceIntegrationService {
         confirmed &&
         isExpectedTerminal(
           confirmed,
-          snapshotRow,
+          runningManifest,
           snapshot,
           publicationManifest,
           expectedStatus,
@@ -604,7 +594,7 @@ export class GithubAiIntelligencePersistenceIntegrationService {
       !authoritative ||
       !isExpectedTerminal(
         authoritative,
-        snapshotRow,
+        runningManifest,
         snapshot,
         publicationManifest,
         expectedStatus,
@@ -660,19 +650,6 @@ export class GithubAiIntelligencePersistenceIntegrationService {
       return stageError("GITHUB_AI_INTEGRATION_MANIFEST_VALIDATION_FAILED");
     }
 
-    let snapshotRow: GithubAiRankingSnapshotRow;
-
-    try {
-      snapshotRow = await this.dependencies.persistSnapshot({
-        sourceIngestionRunId: request.sourceIngestionRunId,
-        snapshot,
-      });
-    } catch {
-      throw new GithubAiIntelligencePersistenceIntegrationError(
-        "GITHUB_AI_INTEGRATION_SNAPSHOT_PERSISTENCE_FAILED",
-      );
-    }
-
     const mode =
       publicationManifest.publicationStatus === "eligible"
         ? "publish"
@@ -690,12 +667,20 @@ export class GithubAiIntelligencePersistenceIntegrationService {
     }
 
     const authoritative = await this.finalizeManifest(
-      manifestId,
-      snapshotRow,
+      runningManifest,
       snapshot,
       publicationManifest,
       request.lifecycle.finishedAt,
     );
+    const snapshotId = authoritative.snapshot_id;
+
+    if (snapshotId === null) {
+      throw new GithubAiIntelligencePersistenceIntegrationError(
+        "GITHUB_AI_INTEGRATION_AUTHORITATIVE_READBACK_FAILED",
+        { manifestId, recoveryRequired: true },
+      );
+    }
+
     let lastKnownGood: GithubAiLastKnownGood | null;
 
     try {
@@ -716,7 +701,7 @@ export class GithubAiIntelligencePersistenceIntegrationService {
       lifecycleStatus: authoritative.lifecycle_status as
         | "published"
         | "shadow_complete",
-      snapshotId: snapshotRow.id,
+      snapshotId,
       snapshotDigest: snapshot.snapshotDigest,
       inputDigest: snapshot.inputDigest,
       manifestId,

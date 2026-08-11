@@ -107,10 +107,11 @@ function manifestIdentity(sourceRunId: string, taxonomyVersion: string) {
 
 type HarnessOptions = {
   ownerId?: string;
-  snapshotOwnerId?: string;
-  failSnapshotPersistence?: boolean;
+  readbackOwnerId?: string;
   failManifestCreate?: boolean;
   failPublishBeforeCommit?: boolean;
+  failAfterSnapshotInsert?: boolean;
+  failAfterManifestAttachment?: boolean;
   failPublishAfterCommit?: boolean;
   persistentFinalizationFailure?: boolean;
   failManifestFailure?: boolean;
@@ -137,7 +138,7 @@ function persistenceHarness(options: HarnessOptions = {}) {
     snapshotSequence += 1;
     return {
       id: `bbbbbbbb-bbbb-4bbb-8bbb-${snapshotSequence.toString().padStart(12, "0")}`,
-      owner_id: options.snapshotOwnerId ?? activeOwnerId,
+      owner_id: activeOwnerId,
       source_ingestion_run_id: sourceIngestionRunId,
       snapshot_version: snapshot.snapshotVersion,
       semantic_contract_version: snapshot.semanticContractVersion,
@@ -209,13 +210,21 @@ function persistenceHarness(options: HarnessOptions = {}) {
     const entry = [...manifests.entries()].find(
       ([, manifest]) => manifest.id === manifestId,
     );
-    const snapshotRecord = snapshots.get(snapshot.snapshotDigest);
+    const existingSnapshot = snapshots.get(snapshot.snapshotDigest);
 
-    if (!entry || !snapshotRecord) {
+    if (!entry) {
       throw new Error("raw SQL credential should not escape");
     }
 
     const [key, current] = entry;
+    const snapshotRecord =
+      existingSnapshot ??
+      snapshotRow(current.source_ingestion_run_id, snapshot);
+
+    if (options.failAfterSnapshotInsert) {
+      throw new Error("raw database failure after Snapshot insert");
+    }
+
     const terminal: GithubAiAnalysisManifestRow = {
       ...current,
       snapshot_id: snapshotRecord.id,
@@ -228,6 +237,14 @@ function persistenceHarness(options: HarnessOptions = {}) {
       finished_at: finishedAt,
       published_at: status === "published" ? finishedAt : null,
     };
+
+    if (options.failAfterManifestAttachment) {
+      throw new Error("raw database failure after Manifest attachment");
+    }
+
+    if (!existingSnapshot) {
+      snapshots.set(snapshot.snapshotDigest, snapshotRecord);
+    }
     manifests.set(key, terminal);
     finalizationCompleted = true;
 
@@ -239,25 +256,6 @@ function persistenceHarness(options: HarnessOptions = {}) {
   }
 
   const dependencies = {
-    persistSnapshot: vi.fn(
-      async ({ sourceIngestionRunId, snapshot }) => {
-        if (options.failSnapshotPersistence) {
-          throw new Error(
-            "postgresql://service_role:secret@database raw SQL",
-          );
-        }
-
-        const existing = snapshots.get(snapshot.snapshotDigest);
-
-        if (existing) {
-          return existing;
-        }
-
-        const created = snapshotRow(sourceIngestionRunId, snapshot);
-        snapshots.set(snapshot.snapshotDigest, created);
-        return created;
-      },
-    ),
     findManifestByIdentity: vi.fn(
       async ({ sourceIngestionRunId, taxonomyVersion }) =>
         manifests.get(
@@ -288,9 +286,12 @@ function persistenceHarness(options: HarnessOptions = {}) {
         throw new Error("database unavailable credential=secret");
       }
 
-      return (
-        [...manifests.values()].find(({ id }) => id === manifestId) ?? null
-      );
+      const manifest =
+        [...manifests.values()].find(({ id }) => id === manifestId) ?? null;
+
+      return manifest && options.readbackOwnerId
+        ? { ...manifest, owner_id: options.readbackOwnerId }
+        : manifest;
     }),
     completeShadow: vi.fn(
       async ({ manifestId, snapshot, publicationManifest }) =>
@@ -404,10 +405,13 @@ describe("Task 2.1.3-H-5 intelligence persistence integration", () => {
       },
     });
     expect(result.snapshotDigest).toMatch(/^[a-f0-9]{64}$/);
-    expect(harness.dependencies.persistSnapshot).toHaveBeenCalledOnce();
     expect(harness.dependencies.createRunningManifest).toHaveBeenCalledOnce();
     expect(harness.dependencies.publish).toHaveBeenCalledOnce();
     expect(harness.dependencies.findManifestById).toHaveBeenCalled();
+    expect(harness.snapshots).toHaveLength(1);
+    expect(
+      harness.dependencies.createRunningManifest.mock.invocationCallOrder[0],
+    ).toBeLessThan(harness.dependencies.publish.mock.invocationCallOrder[0]);
   });
 
   it("routes Partial Coverage only to Shadow and leaves Last Known Good empty", async () => {
@@ -521,24 +525,10 @@ describe("Task 2.1.3-H-5 intelligence persistence integration", () => {
 
       expect(integrationError(caught).code).toBe(expectedCode);
       expect(JSON.stringify(caught)).not.toContain("secret");
-      expect(harness.dependencies.persistSnapshot).not.toHaveBeenCalled();
       expect(harness.dependencies.createRunningManifest).not.toHaveBeenCalled();
+      expect(harness.snapshots).toHaveLength(0);
     },
   );
-
-  it("does not create a Manifest when Snapshot persistence fails", async () => {
-    const harness = persistenceHarness({ failSnapshotPersistence: true });
-    const service = new GithubAiIntelligencePersistenceIntegrationService(
-      harness.dependencies,
-    );
-
-    await expect(service.run(request())).rejects.toMatchObject({
-      code: "GITHUB_AI_INTEGRATION_SNAPSHOT_PERSISTENCE_FAILED",
-      manifestId: null,
-      recoveryRequired: false,
-    });
-    expect(harness.dependencies.createRunningManifest).not.toHaveBeenCalled();
-  });
 
   it("returns a stable sanitized error when running Manifest creation fails", async () => {
     const harness = persistenceHarness({ failManifestCreate: true });
@@ -559,6 +549,44 @@ describe("Task 2.1.3-H-5 intelligence persistence integration", () => {
       manifestId: null,
     });
     expect(JSON.stringify(caught)).not.toMatch(/password|secret|sql/i);
+    expect(harness.snapshots).toHaveLength(0);
+  });
+
+  it("rolls back Snapshot insertion when the atomic transaction fails after insert", async () => {
+    const harness = persistenceHarness({ failAfterSnapshotInsert: true });
+    const service = new GithubAiIntelligencePersistenceIntegrationService(
+      harness.dependencies,
+    );
+
+    await expect(service.run(request())).rejects.toMatchObject({
+      code: "GITHUB_AI_INTEGRATION_MANIFEST_FINALIZATION_FAILED",
+      recoveryRequired: false,
+    });
+    expect(harness.snapshots).toHaveLength(0);
+    expect([...harness.manifests.values()][0]).toMatchObject({
+      lifecycle_status: "failed",
+      snapshot_id: null,
+      finished_at: finishedAt,
+    });
+  });
+
+  it("rolls back Snapshot and Manifest attachment when the atomic transaction fails after attachment", async () => {
+    const harness = persistenceHarness({ failAfterManifestAttachment: true });
+    const service = new GithubAiIntelligencePersistenceIntegrationService(
+      harness.dependencies,
+    );
+
+    await expect(service.run(request())).rejects.toMatchObject({
+      code: "GITHUB_AI_INTEGRATION_MANIFEST_FINALIZATION_FAILED",
+      recoveryRequired: false,
+    });
+    expect(harness.snapshots).toHaveLength(0);
+    expect([...harness.manifests.values()][0]).toMatchObject({
+      lifecycle_status: "failed",
+      snapshot_id: null,
+      manifest_payload: null,
+      snapshot_digest: null,
+    });
   });
 
   it("finalizes the running Manifest as failed after a definite transaction failure", async () => {
@@ -705,12 +733,12 @@ describe("Task 2.1.3-H-5 intelligence persistence integration", () => {
     await expect(service.run(invalid)).rejects.toMatchObject({
       code: "GITHUB_AI_INTEGRATION_INVALID_INPUT",
     });
-    expect(harness.dependencies.persistSnapshot).not.toHaveBeenCalled();
+    expect(harness.snapshots).toHaveLength(0);
   });
 
-  it("rejects cross-Owner persistence and sanitizes the raw database failure", async () => {
+  it("sanitizes a raw Owner mismatch returned by the atomic transaction", async () => {
     const harness = persistenceHarness();
-    harness.dependencies.persistSnapshot.mockRejectedValueOnce(
+    harness.dependencies.publish.mockRejectedValueOnce(
       new Error("owner mismatch SQL Authorization: service-role-secret"),
     );
     const service = new GithubAiIntelligencePersistenceIntegrationService(
@@ -726,7 +754,7 @@ describe("Task 2.1.3-H-5 intelligence persistence integration", () => {
     }
 
     expect(integrationError(caught).code).toBe(
-      "GITHUB_AI_INTEGRATION_SNAPSHOT_PERSISTENCE_FAILED",
+      "GITHUB_AI_INTEGRATION_MANIFEST_FINALIZATION_FAILED",
     );
     expect(JSON.stringify(caught)).not.toMatch(
       /authorization|service-role-secret|sql/i,
@@ -770,7 +798,7 @@ describe("Task 2.1.3-H-5 intelligence persistence integration", () => {
   });
 
   it("detects Owner mismatch during authoritative readback", async () => {
-    const harness = persistenceHarness({ snapshotOwnerId: otherOwnerId });
+    const harness = persistenceHarness({ readbackOwnerId: otherOwnerId });
     const service = new GithubAiIntelligencePersistenceIntegrationService(
       harness.dependencies,
     );
