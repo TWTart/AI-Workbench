@@ -1,6 +1,6 @@
 # AI Workbench Roadmap
 
-更新时间：2026-08-11
+更新时间：2026-08-12
 
 ## 当前稳定版本
 
@@ -36,9 +36,9 @@
 
 ### Phase 2.1：AI Intelligence Center v1.0
 
-状态：Active，Task 2.1.2-B 与 Task 2.1.3-A～G Frozen；Task 2.1.3-H-0～H-5 Implementation Completed / Accepted；Final Audit Round 2 PASS；Freeze Authorized。
+状态：Completed / Frozen。Task 2.1.3-H-0～H-5 Completed / Accepted；Final Audit Round 2 PASS；Freeze Complete。
 
-- Current Phase：Phase 2.1 AI Intelligence Center
+- Phase Status：Phase 2.1 AI Intelligence Center — Completed / Frozen
 - Completed：
   - `ai-intelligence-foundation-v2.1.1`
   - `ai-intelligence-ingestion-engine-v2.1.2`
@@ -52,20 +52,32 @@
   - Task 2.1.3-H-4 Lifecycle / Transaction / Recovery（Completed / Accepted）
   - Task 2.1.3-H-5 End-to-End Intelligence Persistence Integration（Completed / Accepted）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～G Completed / Accepted / Frozen；Task 2.1.3-H-0～H-5 Completed / Accepted；Final Audit Round 2 PASS
+- Current Status：Task 2.1.2-B Frozen；Task 2.1.3-A～H Completed / Accepted / Frozen；Final Audit Round 2 PASS
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
-- Current Activity：Task 2.1.3-H Freeze（Authorized）
-- Next Milestone：NOT AUTHORIZED
+- Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
+- Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
+- Current Activity：Phase 2.2 / Task 2.2.1 GitHub Source Adapter（Authorized / Not Started）
 - Not Started：
   - Scheduler
   - Cron
+  - Source Artifact Persistence
   - API
   - UI
   - Legacy Backfill
 
-Task 2.1.3-H Persistence Extension 已完成 H-0 Pre-Implementation Audit、H-1 Schema、H-2 Migration / Database Types、H-3 Base Persistence Repository、H-4 Lifecycle / Transaction / Recovery 与 H-5 End-to-End Intelligence Persistence Integration，并全部通过人工确认。Implementation Phase 已完成；Final Audit Remediation Round 1 已关闭 P1-1 与 P1-2；Final Audit Round 2 结果为 PASS，无剩余 Release Blocker。当前 Gate 为已授权的 Task 2.1.3-H Freeze，下一 Milestone 未授权。
+Task 2.1.3-H Persistence Extension 已完成 H-0 Pre-Implementation Audit、H-1 Schema、H-2 Migration / Database Types、H-3 Base Persistence Repository、H-4 Lifecycle / Transaction / Recovery 与 H-5 End-to-End Intelligence Persistence Integration，并全部通过人工确认。Final Audit Remediation Round 1 已关闭 P1-1 与 P1-2；Final Audit Round 2 结果为 PASS，无剩余 Release Blocker。Task 2.1.3-H Freeze 已完成。
 
-Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Extension 与 server-side Integration。现有 `github_ai_rankings`、`ai_discovery_snapshots`、Ingestion Engine、B-1～B-6、Classifier、Growth、Ranking Algorithm、Snapshot Contract、Manifest Contract、Owner Isolation、Browser Write Boundary 与 Legacy Compatibility Boundary 保持不变。Foundation Tag 与 Ingestion Engine Tag 保持不变；Task 2.1.3-H Freeze Tag 仅由本次已授权 Freeze 流程创建。Scheduler、Cron、API、UI 与 Legacy Backfill 尚未开始。后续实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md`、`docs/AI_INTELLIGENCE_PHASE_2_DEVELOPMENT_RULES.md`、`docs/DEVELOPMENT_CHANGE_TRACKING_RULES.md` 与 `docs/AI_INTELLIGENCE_MILESTONE_2_1_3_SEMANTIC_CONTRACT.md`。
+Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Extension 与 server-side Integration。现有 `github_ai_rankings`、`ai_discovery_snapshots`、Ingestion Engine、B-1～B-6、Classifier、Growth、Ranking Algorithm、Snapshot Contract、Manifest Contract、Owner Isolation、Browser Write Boundary 与 Legacy Compatibility Boundary 保持不变。Foundation Tag、Ingestion Engine Tag 与 Task 2.1.3-H Freeze Tag 均保持不变。后续实施必须严格遵循 `AI_INTELLIGENCE_CENTER_V1_ARCHITECTURE.md`、`docs/AI_INTELLIGENCE_PHASE_2_DEVELOPMENT_RULES.md`、`docs/DEVELOPMENT_CHANGE_TRACKING_RULES.md` 与 `docs/AI_INTELLIGENCE_MILESTONE_2_1_3_SEMANTIC_CONTRACT.md`。
+
+### Phase 2.2：AI Intelligence Data Pipeline
+
+- Architecture：Completed / Proposed
+- Architecture Document：`AI_INTELLIGENCE_PHASE_2_2_ARCHITECTURE.md`
+- Implementation：Not Started
+- Current Task：Task 2.2.1 GitHub Source Adapter
+- Task 2.2.1：Authorized / Not Started
+- Scheduler、Cron、Daily Execution Claim、Source Artifact Persistence、Dashboard API 与 UI：Not Started
+- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；只有 Task 2.2.1 获得单独授权。
 
 ## AI Discovery 后续规划
 
