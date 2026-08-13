@@ -1,6 +1,6 @@
 # Task 2.2.8 Dashboard UI Implementation Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-13
 
@@ -170,12 +170,16 @@ Preserved without modification:
 ## Commit Hash
 
 - Task 2.2.8 implementation: `edd96e95fdda407cc2137bf34ee44f040df61ba5`.
-- Original Change Record: the documentation commit that introduces this file; its immutable hash is reported in the Task 2.2.8 Completion Report.
+- Original Change Record: `262ebe6abfeb236c8b105b3f5988cadea5480927`.
+- Acceptance Governance Commit: the documentation commit that records this section; its immutable hash is reported in the Dashboard UI Acceptance Governance Sync Report.
 
 ## Acceptance Status
 
 - Implementation: Completed.
-- Human acceptance: Pending.
+- Human acceptance: Completed on 2026-08-13.
+- Phase 2.2 AI Discovery Dashboard: Completed / Accepted.
+- Category Taxonomy v1, Classifier v1, Projection v1, Ranking Algorithm, Snapshot Contract, Manifest Contract, Scheduler Runtime, Pipeline Execution, Source Artifact Persistence, and the frozen H-0 through H-5 and B-1 through B-6 boundaries remain unchanged.
+- Cron, Queue, Worker, Pipeline Coordinator, automatic scheduling, and database modifications remain unauthorized.
 - No next Gate is started or authorized by this record.
 
 ## Rollback Method
