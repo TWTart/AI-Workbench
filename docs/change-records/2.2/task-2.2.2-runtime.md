@@ -1,6 +1,6 @@
 # Task 2.2.2 Scheduler Runtime Development Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-13
 
@@ -179,7 +179,15 @@ Preserved without modification:
 ## Commit Hash
 
 - Task 2.2.2 Scheduler Runtime Implementation: `5bb05f579646c9a2e02ffaa6ed83b4a20244fbe0`
-- Original Change Record: recorded by the documentation Commit that first adds this file.
+- Original Change Record: `c409266ee24f3273735ca269645ca4661bec98e9`
+
+## Acceptance Status
+
+- Human acceptance: Completed on 2026-08-13.
+- Scheduler Runtime Implementation: Completed / Accepted.
+- Next authorized Gate: Task 2.2.2 Pipeline Execution.
+- Next Gate status: Authorized / Not Started.
+- Cron, Queue, Worker, Pipeline Coordinator, Source Artifact Persistence, Dashboard API, and UI remain prohibited, not started, and outside this authorization.
 
 ## Rollback Method
 
