@@ -56,7 +56,7 @@
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Phase 2.2 / Task 2.2.4 Dashboard API Design completed；waiting for authoritative data-source and category-contract resolution
+- Current Activity：Phase 2.2 / Task 2.2.5 Category Projection / Taxonomy Design completed；waiting for human review and a separate Implementation Gate
 - Not Started：
   - Cron
   - Worker
@@ -78,8 +78,10 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.1 GitHub Source Adapter：Completed / Accepted
 - Task 2.2.1 Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Task 2.2.1 Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
-- Task 2.2.4 Dashboard API Design / Implementation Planning：Design Completed / Implementation Not Authorized / Boundary Resolution Required
+- Task 2.2.4 Dashboard API Design / Implementation Planning：Completed / Accepted（Design Only）；Implementation Not Authorized
 - Task 2.2.4 Design Report：`docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`
+- Task 2.2.5 Category Projection / Taxonomy Design：Design Completed / Implementation Not Authorized
+- Task 2.2.5 Design Report：`docs/AI_INTELLIGENCE_TASK_2_2_5_CATEGORY_PROJECTION_TAXONOMY_DESIGN.md`
 - Task 2.2.2 Scheduler Design Audit：Completed / Accepted
 - Task 2.2.2 Governance Resolution：Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
@@ -104,9 +106,10 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Scheduler Runtime Implementation：Completed / Accepted。
 - Pipeline Execution：Completed / Accepted。
 - Source Artifact Persistence：Completed / Accepted。
-- Dashboard API Design：Completed；Implementation remains unauthorized pending resolution of the legacy data-source and frozen Taxonomy capability gaps.
+- Dashboard API Design：Completed / Accepted（Design Only）；Implementation remains unauthorized.
+- Category Projection / Taxonomy Design：Completed；proposes an append-only presentation taxonomy and non-authoritative Top10 Projection without modifying frozen Ranking or Snapshot semantics.
 - Cron、Worker、Queue、Pipeline Coordinator、Dashboard API 与 UI：Not Started / Not Authorized。
-- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；Task 2.2.4 设计已完成，Dashboard API Implementation 仍未获授权。
+- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；Task 2.2.5 设计已完成，Category Projection 与 Dashboard API Implementation 均未获授权。
 
 ## AI Discovery 后续规划
 

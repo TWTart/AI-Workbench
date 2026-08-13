@@ -1,10 +1,12 @@
 # Task 2.2.4 Dashboard API Design Report
 
-Status: **Design Completed / Implementation Not Authorized / Boundary Resolution Required**
+Status: **Design Completed / Accepted / Implementation Not Authorized**
 
 Date: 2026-08-13
 
 Baseline Commit: `b1e87f1bae877e5f75e5b342235585d6a1c8610e`
+
+Acceptance note: Design accepted on 2026-08-13. Task 2.2.5 now owns the Category Projection / Taxonomy design needed to resolve the category capability gap; no Dashboard API implementation authority is implied.
 
 ## 1. API Architecture
 
@@ -262,4 +264,3 @@ At design start:
 - HEAD: `b1e87f1bae877e5f75e5b342235585d6a1c8610e`
 - Workspace: clean
 - Source, tests, Schema, Database Types, Migration, RPC, Persistence API, and UI: unchanged
-

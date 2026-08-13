@@ -24,9 +24,10 @@ Document Status Tracking:
 - Task 2.2.3 Source Artifact Persistence: Completed / Accepted
   - Implementation Commit: `9ed48759e2b4cdd4dce6d3714259384dcc47a52a`
   - Change Record Commit: `ef02f838551546337f4ffef79d3eb1cbd9737132`
-- Task 2.2.4 Dashboard API Design / Implementation Planning: Design Completed / Implementation Not Authorized / Boundary Resolution Required
+- Task 2.2.4 Dashboard API Design / Implementation Planning: Completed / Accepted (Design Only) / Implementation Not Authorized
   - Design Report: `docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`
-  - Required resolution: authoritative Dashboard source and category contract
+- Task 2.2.5 Category Projection / Taxonomy Design: Design Completed / Implementation Not Authorized
+  - Design Report: `docs/AI_INTELLIGENCE_TASK_2_2_5_CATEGORY_PROJECTION_TAXONOMY_DESIGN.md`
 - Dashboard API Implementation and all other Phase 2.2 Gates: Not Authorized
 
 Date: 2026-08-13
@@ -785,7 +786,7 @@ The following breakdown is a planning recommendation, not authorization:
 - Task 2.2.2-P1 Migration Implementation is Completed / Accepted for `github_ai_daily_pipeline_claims` only.
 - Task 2.2.2 Claim Control Plane Design is Completed / Accepted.
 - Task 2.2.2 Claim Control Plane Implementation is Completed / Accepted. Its fixed Claim RPCs, Claim Repository, server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests remain the authorized Claim boundary.
-- Scheduler Runtime Implementation, Pipeline Execution, and Task 2.2.3 Source Artifact Persistence are Completed / Accepted. Task 2.2.4 Dashboard API Design is complete; implementation remains unauthorized pending authoritative data-source and category-contract resolution. Cron, Worker, Queue, Pipeline Coordinator, Dashboard API Implementation, and UI remain unauthorized.
+- Scheduler Runtime Implementation, Pipeline Execution, and Task 2.2.3 Source Artifact Persistence are Completed / Accepted. Task 2.2.4 Dashboard API Design is Completed / Accepted as design only, and Task 2.2.5 Category Projection / Taxonomy Design is complete. Category Projection implementation, Cron, Worker, Queue, Pipeline Coordinator, Dashboard API Implementation, and UI remain unauthorized.
 
 ### Gate 2.2-D — Daily Pipeline Coordinator
 
@@ -870,8 +871,10 @@ Pipeline Execution is Completed / Accepted at implementation Commit `2c714b8abb6
 
 Task 2.2.3 Source Artifact Persistence is Completed / Accepted at implementation Commit `9ed48759e2b4cdd4dce6d3714259384dcc47a52a` and original Change Record Commit `ef02f838551546337f4ffef79d3eb1cbd9737132`.
 
-Task 2.2.4 Dashboard API Design / Implementation Planning is complete. Implementation is not authorized because `ai_discovery_snapshots` has no category or per-category Ranking fields, the requested eight Dashboard categories do not match the frozen `github-ai-taxonomy-v1`, and the existing Phase 2.2 canonical Dashboard design uses the H-4 Last Known Good Published Snapshot rather than the legacy table. Human resolution of the authoritative source and category contract is required before an implementation Gate can be authorized.
+Task 2.2.4 Dashboard API Design / Implementation Planning is Completed / Accepted as a design-only Gate. Dashboard API Implementation remains unauthorized.
 
 The completed design is recorded in `docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`. It does not authorize Dashboard API Implementation, Cron, Queue, Worker, Pipeline Coordinator, UI, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
+
+Task 2.2.5 Category Projection / Taxonomy Design is complete at design level and recorded in `docs/AI_INTELLIGENCE_TASK_2_2_5_CATEGORY_PROJECTION_TAXONOMY_DESIGN.md`. It defines an append-only presentation taxonomy and a deterministic, non-authoritative Projection over persisted Published Snapshot scores and immutable Source Artifact evidence. It does not authorize implementation or any change to the frozen canonical Taxonomy, Classifier, Ranking, Snapshot, Manifest, Schema, RPC, or Persistence boundary.
 
 All other Phase 2.2 Gates remain unauthorized until their scope, Frozen Boundary impact, database/API/security impact, tests, and rollback method are separately approved.
