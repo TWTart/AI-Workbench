@@ -171,6 +171,23 @@ export type GithubAiIngestionRunRow = {
   created_at: string;
 };
 
+export type GithubAiDailyPipelineClaimRow = {
+  id: string;
+  owner_id: string;
+  scheduled_for: string;
+  triggered_at: string;
+  status: string;
+  fencing_generation: number;
+  attempt_count: number;
+  started_at: string;
+  recovery_required_at: string | null;
+  finished_at: string | null;
+  failure_code: string | null;
+  failure_summary: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 export type GithubAiRankingSnapshotRow = {
   id: string;
   owner_id: string;
@@ -333,6 +350,17 @@ type GithubAiIngestionRunInsert = Pick<
 > &
   Partial<
     Omit<GithubAiIngestionRunRow, "scheduled_for" | "status" | "started_at">
+  >;
+
+type GithubAiDailyPipelineClaimInsert = Pick<
+  GithubAiDailyPipelineClaimRow,
+  "scheduled_for" | "triggered_at" | "started_at"
+> &
+  Partial<
+    Omit<
+      GithubAiDailyPipelineClaimRow,
+      "scheduled_for" | "triggered_at" | "started_at"
+    >
   >;
 
 type GithubAiRankingSnapshotInsert = Pick<
@@ -557,6 +585,11 @@ export type Database = {
         GithubAiIngestionRunRow,
         GithubAiIngestionRunInsert,
         Partial<GithubAiIngestionRunRow>
+      >;
+      github_ai_daily_pipeline_claims: TableDefinition<
+        GithubAiDailyPipelineClaimRow,
+        GithubAiDailyPipelineClaimInsert,
+        Partial<GithubAiDailyPipelineClaimRow>
       >;
       github_ai_ranking_snapshots: TableDefinition<
         GithubAiRankingSnapshotRow,
