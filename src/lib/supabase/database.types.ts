@@ -661,6 +661,78 @@ export type Database = {
         };
         Returns: Json;
       };
+      acquire_github_ai_daily_pipeline_claim: {
+        Args: {
+          p_owner_id: string;
+          p_scheduled_for: string;
+          p_triggered_at: string;
+          p_started_at: string;
+        };
+        Returns: Json;
+      };
+      heartbeat_github_ai_daily_pipeline_claim: {
+        Args: {
+          p_owner_id: string;
+          p_claim_id: string;
+          p_expected_fencing_generation: number;
+          p_observed_at: string;
+        };
+        Returns: Json;
+      };
+      complete_github_ai_daily_pipeline_claim: {
+        Args: {
+          p_owner_id: string;
+          p_claim_id: string;
+          p_expected_fencing_generation: number;
+          p_outcome: string;
+          p_finished_at: string;
+          p_failure_code?: string | null;
+          p_failure_summary?: string | null;
+        };
+        Returns: Json;
+      };
+      fail_github_ai_daily_pipeline_claim: {
+        Args: {
+          p_owner_id: string;
+          p_claim_id: string;
+          p_expected_fencing_generation: number;
+          p_finished_at: string;
+          p_failure_code: string;
+          p_failure_summary: string;
+        };
+        Returns: Json;
+      };
+      mark_github_ai_daily_pipeline_claim_recovery_required: {
+        Args: {
+          p_owner_id: string;
+          p_claim_id: string;
+          p_expected_fencing_generation: number;
+          p_recovery_required_at: string;
+          p_failure_code: string;
+          p_failure_summary: string;
+        };
+        Returns: Json;
+      };
+      recover_github_ai_daily_pipeline_claim_to_failed: {
+        Args: {
+          p_owner_id: string;
+          p_claim_id: string;
+          p_expected_fencing_generation: number;
+          p_finished_at: string;
+          p_failure_summary: string;
+        };
+        Returns: Json;
+      };
+      reclaim_github_ai_daily_pipeline_claim: {
+        Args: {
+          p_owner_id: string;
+          p_claim_id: string;
+          p_expected_fencing_generation: number;
+          p_triggered_at: string;
+          p_started_at: string;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       availability_status: AvailabilityStatus;
