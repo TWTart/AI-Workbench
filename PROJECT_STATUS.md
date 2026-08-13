@@ -39,9 +39,10 @@
   - Task 2.2.2-P1 Claim Schema Design（Completed / Accepted）
   - Task 2.2.2-P1 Migration Implementation（Completed / Accepted）
   - Task 2.2.2 Claim Control Plane Design（Completed / Accepted）
+  - Task 2.2.2 Claim Control Plane Implementation（Completed / Accepted）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1 Completed / Accepted；Task 2.2.2-P1 Migration Completed / Accepted；Claim Control Plane Design Completed / Accepted
-- Current Task：Task 2.2.2 Claim Control Plane Implementation
+- Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1 Completed / Accepted；Task 2.2.2-P1 Migration Completed / Accepted；Claim Control Plane Design 与 Implementation Completed / Accepted
+- Current Task：Task 2.2.2 Scheduler Runtime Implementation
 - Task Authorization：AUTHORIZED / NOT STARTED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
@@ -49,10 +50,9 @@
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Task 2.2.2 Claim Control Plane Implementation（Authorized / Not Started）
+- Current Activity：Task 2.2.2 Scheduler Runtime Implementation（Authorized / Not Started）
 - Not Started：
-  - Claim Control Plane Implementation
-  - Scheduler Runtime（Blocked / Waiting）
+  - Scheduler Runtime Implementation
   - Cron
   - Worker
   - Queue
@@ -137,15 +137,18 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.1 GitHub Source Adapter：Completed / Accepted
 - Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
-- Next Authorized Gate：Task 2.2.2 Claim Control Plane Implementation（Authorized / Not Started）
+- Next Authorized Gate：Task 2.2.2 Scheduler Runtime Implementation（Authorized / Not Started）
 - Task 2.2.2 Scheduler Design Audit：Completed / Accepted
 - Task 2.2.2 Governance Resolution：Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
 - Task 2.2.2-P1 Migration Implementation：Completed / Accepted
 - Task 2.2.2 Claim Control Plane Design：Completed / Accepted
+- Task 2.2.2 Claim Control Plane Implementation：Completed / Accepted
 - P1 Implementation Commit：`42ada9c7f5b2c67fe0fedef677a5dfcd72140169`
 - P1 Original Change Record Commit：`e3084cd47e08fae61a2b7b9ab5d493352d01d51c`
+- Claim Control Plane Implementation Commit：`a613be232cf00d43707f5f3e228e986ba6d2b99a`
+- Claim Control Plane Original Change Record Commit：`ed7f86190845905cf78bf04460b88f40edd1e334`
 - P1 已完成边界：新增 `github_ai_daily_pipeline_claims` 及其 table、constraints、indexes、Owner foreign key、RLS/grants、forward-only Migration 和 Migration 规则要求的新表 Database Types 同步。
-- Claim Control Plane Implementation 是下一授权 Gate；允许实现固定 Claim RPC、Claim Repository、server-only execution boundary、`SECURITY DEFINER` RPC、Fencing validation、Recovery transition 与 PostgreSQL concurrency tests。
-- Scheduler Runtime 保持 Blocked / Waiting；Cron、Worker、Queue、Pipeline Coordinator、Source Artifact Persistence、Dashboard API 与 UI 均未开始。
-- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；仅上述 Claim Control Plane 最小边界获得单独人工授权。
+- Claim Control Plane 已完成并通过人工验收；固定 Claim RPC、Claim Repository、server-only execution boundary、`SECURITY DEFINER` RPC、Fencing validation、Recovery transition 与 PostgreSQL concurrency tests 已纳入受控边界。
+- Scheduler Runtime Implementation 是下一授权 Gate，状态为 Authorized / Not Started；Cron、Worker、Queue、Pipeline Coordinator、Source Artifact Persistence、Dashboard API 与 UI 均未开始。
+- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；仅 Task 2.2.2 Scheduler Runtime 最小边界获得下一阶段单独人工授权。

@@ -1,6 +1,6 @@
 # Task 2.2.2-P2 Development Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-13
 
@@ -161,7 +161,7 @@ No Production or Preview database was accessed.
 
 ## Known Limitations
 
-- Scheduler Runtime remains blocked/not started until a later Gate accepts this Control Plane.
+- Scheduler Runtime Implementation is authorized / not started following human acceptance of this Control Plane.
 - No Cron, Worker, Queue, Pipeline Coordinator, Source Artifact persistence, Dashboard API, or UI exists in this Task.
 - There is no automatic stale-worker takeover. Heartbeat timestamps provide authoritative activity evidence, but moving an abandoned running Claim into Recovery remains an explicit trusted operation.
 - Recovery/Reclaim is bounded to three attempts and is not automatically invoked.
@@ -190,7 +190,15 @@ No Tag was created.
 ## Commit Hash
 
 - Task 2.2.2-P2 implementation: `a613be232cf00d43707f5f3e228e986ba6d2b99a`
-- Original Task 2.2.2-P2 Change Record: recorded by the documentation Commit that first adds this file.
+- Original Task 2.2.2-P2 Change Record: `ed7f86190845905cf78bf04460b88f40edd1e334`
+
+## Acceptance Status
+
+- Human acceptance: Completed on 2026-08-13.
+- Task 2.2.2 Claim Control Plane Implementation: Completed / Accepted.
+- Next authorized Gate: Task 2.2.2 Scheduler Runtime Implementation.
+- Next Gate status: Authorized / Not Started.
+- Cron, Queue, Worker, Pipeline Coordinator, Source Artifact Persistence, Dashboard API, and UI remain prohibited and not started.
 
 ## Rollback Method
 

@@ -56,10 +56,9 @@
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Phase 2.2 / Task 2.2.2 Claim Control Plane Implementation（Authorized / Not Started）
+- Current Activity：Phase 2.2 / Task 2.2.2 Scheduler Runtime Implementation（Authorized / Not Started）
 - Not Started：
-  - Claim Control Plane Implementation
-  - Scheduler Runtime（Blocked / Waiting）
+  - Scheduler Runtime Implementation
   - Cron
   - Worker
   - Queue
@@ -81,19 +80,22 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.1 GitHub Source Adapter：Completed / Accepted
 - Task 2.2.1 Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Task 2.2.1 Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
-- Next Authorized Gate：Task 2.2.2 Claim Control Plane Implementation（Authorized / Not Started）
+- Next Authorized Gate：Task 2.2.2 Scheduler Runtime Implementation（Authorized / Not Started）
 - Task 2.2.2 Scheduler Design Audit：Completed / Accepted
 - Task 2.2.2 Governance Resolution：Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
 - Task 2.2.2-P1 Migration Implementation：Completed / Accepted
 - Task 2.2.2 Claim Control Plane Design：Completed / Accepted
+- Task 2.2.2 Claim Control Plane Implementation：Completed / Accepted
 - Task 2.2.2-P1 Implementation Commit：`42ada9c7f5b2c67fe0fedef677a5dfcd72140169`
 - Task 2.2.2-P1 Original Change Record Commit：`e3084cd47e08fae61a2b7b9ab5d493352d01d51c`
+- Task 2.2.2 Claim Control Plane Implementation Commit：`a613be232cf00d43707f5f3e228e986ba6d2b99a`
+- Task 2.2.2 Claim Control Plane Original Change Record Commit：`ed7f86190845905cf78bf04460b88f40edd1e334`
 - P1 已完成边界：`github_ai_daily_pipeline_claims` table、constraints、indexes、Owner foreign key、RLS/grants、forward-only Migration 与规则要求的新表 Database Types 同步。
-- Claim Control Plane Implementation：Authorized / Not Started；授权范围仅包括固定 Claim RPC、Claim Repository、server-only execution boundary、`SECURITY DEFINER` RPC、Fencing validation、Recovery transition 与 PostgreSQL concurrency tests。
-- Scheduler Runtime：Blocked / Waiting。
+- Claim Control Plane Implementation：Completed / Accepted；已完成固定 Claim RPC、Claim Repository、server-only execution boundary、`SECURITY DEFINER` RPC、Fencing validation、Recovery transition 与 PostgreSQL concurrency tests。
+- Scheduler Runtime Implementation：Authorized / Not Started。
 - Cron、Worker、Queue、Pipeline Coordinator、Source Artifact Persistence、Dashboard API 与 UI：Not Started。
-- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；仅 Task 2.2.2 Claim Control Plane 最小边界获得单独实施授权。
+- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；下一阶段仅 Task 2.2.2 Scheduler Runtime 最小边界获得单独实施授权。
 
 ## AI Discovery 后续规划
 
