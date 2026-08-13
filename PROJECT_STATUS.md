@@ -46,14 +46,14 @@
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
 - Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1、Task 2.2.2-P1 Migration、Claim Control Plane、Scheduler Runtime、Pipeline Execution 与 Task 2.2.3 Completed / Accepted
 - Current Task：Task 2.2.4 Dashboard API Design / Implementation Planning
-- Task Authorization：AUTHORIZED / NOT STARTED（Planning only）
+- Task Authorization：DESIGN COMPLETED / IMPLEMENTATION NOT AUTHORIZED / BOUNDARY RESOLUTION REQUIRED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Task 2.2.4 Dashboard API Design / Implementation Planning（Authorized / Not Started；Implementation Not Authorized）
+- Current Activity：Task 2.2.4 Dashboard API Design completed；waiting for authoritative data-source and category-contract resolution
 - Not Started：
   - Cron
   - Worker
@@ -138,7 +138,8 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.1 GitHub Source Adapter：Completed / Accepted
 - Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
-- Next Authorized Gate：Task 2.2.4 Dashboard API Design / Implementation Planning（Authorized / Not Started；Implementation Not Authorized）
+- Task 2.2.4 Dashboard API Design / Implementation Planning：Design Completed / Implementation Not Authorized / Boundary Resolution Required
+- Design Report：`docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`
 - Task 2.2.2 Scheduler Design Audit：Completed / Accepted
 - Task 2.2.2 Governance Resolution：Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
@@ -161,6 +162,7 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - P1 已完成边界：新增 `github_ai_daily_pipeline_claims` 及其 table、constraints、indexes、Owner foreign key、RLS/grants、forward-only Migration 和 Migration 规则要求的新表 Database Types 同步。
 - Claim Control Plane 已完成并通过人工验收；固定 Claim RPC、Claim Repository、server-only execution boundary、`SECURITY DEFINER` RPC、Fencing validation、Recovery transition 与 PostgreSQL concurrency tests 已纳入受控边界。
 - Scheduler Runtime Implementation 已完成并通过人工验收；Execution Context、Claim lifecycle coordination 与 Owner/Fence/Attempt/Execution Identity validation 已纳入受控边界。
-- Pipeline Execution 与 Source Artifact Persistence 已完成并通过人工验收；下一授权 Gate 为 Task 2.2.4 Dashboard API Design / Implementation Planning，状态为 Authorized / Not Started（仅规划）。
+- Pipeline Execution 与 Source Artifact Persistence 已完成并通过人工验收；Task 2.2.4 Dashboard API Design 已完成。
+- Dashboard API Implementation 尚未授权。`ai_discovery_snapshots` 缺少 category/per-category rank，且请求的八类目录与冻结 `github-ai-taxonomy-v1` 不完全一致，需人工确定权威数据源与类别契约后才能进入实现 Gate。
 - Cron、Worker、Queue、Pipeline Coordinator、Dashboard API 与 UI 均未开始且未获得本次授权。
 - Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；Task 2.2.4 仅获得 Dashboard API 设计 / 实施规划授权，不包含 Dashboard API Implementation。
