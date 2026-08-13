@@ -1,6 +1,6 @@
 # Task 2.2.8 Dashboard UI Implementation Change Record
 
-Status: Completed / Accepted
+Status: Completed / Accepted / Frozen
 
 Date: 2026-08-13
 
@@ -177,7 +177,10 @@ Preserved without modification:
 
 - Implementation: Completed.
 - Human acceptance: Completed on 2026-08-13.
-- Phase 2.2 AI Discovery Dashboard: Completed / Accepted.
+- Phase 2.2 AI Discovery Dashboard v1.0: Completed / Accepted / Frozen.
+- Release Candidate Check: Approved on 2026-08-13.
+- Release Tag: `ai-intelligence-dashboard-v1.0`.
+- Release Target: the Release Freeze documentation commit; its immutable hash is reported in the AI Intelligence Dashboard v1.0 Release Freeze Report.
 - Category Taxonomy v1, Classifier v1, Projection v1, Ranking Algorithm, Snapshot Contract, Manifest Contract, Scheduler Runtime, Pipeline Execution, Source Artifact Persistence, and the frozen H-0 through H-5 and B-1 through B-6 boundaries remain unchanged.
 - Cron, Queue, Worker, Pipeline Coordinator, automatic scheduling, and database modifications remain unauthorized.
 - No next Gate is started or authorized by this record.

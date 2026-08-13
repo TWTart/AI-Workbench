@@ -56,7 +56,7 @@
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Phase 2.2 / Task 2.2.8 Dashboard UI Implementation completed and accepted；Phase 2.2 AI Discovery Dashboard completed and accepted
+- Current Activity：AI Intelligence Dashboard v1.0 Release Candidate approved；Phase 2.2 AI Discovery Dashboard v1.0 frozen under `ai-intelligence-dashboard-v1.0`
 - Not Started：
   - Cron
   - Worker
@@ -86,11 +86,13 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.7 Dashboard API Implementation：Completed / Accepted
 - Task 2.2.7 Implementation Commit：`db7f465c2c5c551468bbb68c1673d5e20b01b505`
 - Task 2.2.7 Original Change Record Commit：`79084e24969f0418794bc4d9d6613012b83e1108`
-- Task 2.2.8 Dashboard UI Implementation：Completed / Accepted
+- Task 2.2.8 Dashboard UI Implementation：Completed / Accepted / Frozen
 - Task 2.2.8 Implementation Commit：`edd96e95fdda407cc2137bf34ee44f040df61ba5`
 - Task 2.2.8 Original Change Record Commit：`262ebe6abfeb236c8b105b3f5988cadea5480927`
 - Task 2.2.8 Acceptance Governance Commit：本次 acceptance governance documentation commit；不可变 Hash 记录于 Dashboard UI Acceptance Governance Sync Report
-- Phase 2.2 AI Discovery Dashboard：Completed / Accepted
+- Phase 2.2 AI Discovery Dashboard v1.0：Completed / Accepted / Frozen
+- Dashboard Release Tag：`ai-intelligence-dashboard-v1.0`
+- Dashboard Release Target：本次 Release Freeze documentation commit；不可变 Hash 记录于 AI Intelligence Dashboard v1.0 Release Freeze Report
 - Task 2.2.2 Scheduler Design Audit：Completed / Accepted
 - Task 2.2.2 Governance Resolution：Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
@@ -119,7 +121,7 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Category Projection / Taxonomy Design：Completed / Accepted（Design Only）。
 - Category Projection Implementation：Completed / Accepted；Taxonomy v1、Classifier v1 和 Projection v1 已固定为八类只读 Top10 展示投影，不修改冻结 Ranking 或 Snapshot 语义。
 - Dashboard API Implementation：Completed / Accepted；Owner-only、server-only、read-only。
-- Dashboard UI Implementation：Completed / Accepted；只读消费 Task 2.2.7 Dashboard API。
+- Dashboard UI Implementation：Completed / Accepted / Frozen；只读消费 Task 2.2.7 Dashboard API。
 - Cron、Worker、Queue 与 Pipeline Coordinator：Not Started / Not Authorized。
 - Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；当前没有下一 Gate 获得授权。
 
