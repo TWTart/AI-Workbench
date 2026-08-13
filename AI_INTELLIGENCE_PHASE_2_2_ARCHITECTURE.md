@@ -18,7 +18,10 @@ Document Status Tracking:
 - Task 2.2.2 Scheduler Runtime Implementation: Completed / Accepted
   - Implementation Commit: `5bb05f579646c9a2e02ffaa6ed83b4a20244fbe0`
   - Change Record Commit: `c409266ee24f3273735ca269645ca4661bec98e9`
-- Task 2.2.2 Pipeline Execution: Authorized / Not Started
+- Task 2.2.2 Pipeline Execution: Completed / Accepted
+  - Implementation Commit: `2c714b8abb6aa3799103a6a49fb8de4a37c29b1a`
+  - Change Record Commit: `8ff62bc46bf0048c779bc92b2cf74ba0bfce59f1`
+- Task 2.2.3 Source Artifact Persistence: Authorized / Not Started
 - Other Phase 2.2 Gates: Not Authorized
 
 Date: 2026-08-13
@@ -744,7 +747,7 @@ Subject to an approved implementation Task, the following frozen public contract
 
 | Proposed extension | Boundary impact | Implementation status |
 | --- | --- | --- |
-| Daily execution claim | New Schema, Migration, Types, Repository/RPC, RLS | P1 Schema/Migration/Types, Claim Control Plane, and Scheduler Runtime Completed / Accepted; Pipeline Execution Authorized / Not Started |
+| Daily execution claim | New Schema, Migration, Types, Repository/RPC, RLS | P1 Schema/Migration/Types, Claim Control Plane, Scheduler Runtime, and Pipeline Execution Completed / Accepted |
 | Durable Source Artifact | New Schema, Migration, Types, Persistence API, capacity validation, RLS | Not authorized |
 | Metrics/Publication history readers | New read-only Persistence interfaces; existing Schema reuse | Not authorized |
 | Internal Scheduler route/config | API and Infrastructure boundary | Not authorized |
@@ -777,7 +780,7 @@ The following breakdown is a planning recommendation, not authorization:
 - Task 2.2.2-P1 Migration Implementation is Completed / Accepted for `github_ai_daily_pipeline_claims` only.
 - Task 2.2.2 Claim Control Plane Design is Completed / Accepted.
 - Task 2.2.2 Claim Control Plane Implementation is Completed / Accepted. Its fixed Claim RPCs, Claim Repository, server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests remain the authorized Claim boundary.
-- Scheduler Runtime Implementation is Completed / Accepted. Pipeline Execution is Authorized / Not Started. Cron, Worker, Queue, Pipeline Coordinator, Source Artifact Persistence, Dashboard API, and UI remain unauthorized.
+- Scheduler Runtime Implementation and Pipeline Execution are Completed / Accepted. Task 2.2.3 Source Artifact Persistence is Authorized / Not Started. Cron, Worker, Queue, Pipeline Coordinator, Dashboard API, and UI remain unauthorized.
 
 ### Gate 2.2-D — Daily Pipeline Coordinator
 
@@ -858,6 +861,8 @@ Task 2.2.2 Claim Control Plane Implementation is Completed / Accepted at impleme
 
 Scheduler Runtime Implementation is Completed / Accepted at implementation Commit `5bb05f579646c9a2e02ffaa6ed83b4a20244fbe0` and Change Record Commit `c409266ee24f3273735ca269645ca4661bec98e9`.
 
-Pipeline Execution is Authorized / Not Started. This authorization does not include Cron, Queue, Worker, Pipeline Coordinator, Dashboard API, UI, Source Artifact persistence, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
+Pipeline Execution is Completed / Accepted at implementation Commit `2c714b8abb6aa3799103a6a49fb8de4a37c29b1a` and Change Record Commit `8ff62bc46bf0048c779bc92b2cf74ba0bfce59f1`.
+
+Task 2.2.3 Source Artifact Persistence is Authorized / Not Started. This authorization does not include Cron, Queue, Worker, Pipeline Coordinator, Dashboard API, UI, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
 
 All other Phase 2.2 Gates remain unauthorized until their scope, Frozen Boundary impact, database/API/security impact, tests, and rollback method are separately approved.
