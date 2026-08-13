@@ -10,6 +10,10 @@ import type {
   NormalizedGithubRepositoryMetrics,
 } from "@/features/ai-intelligence-center/ingestion/github-repository-domain";
 import {
+  persistGithubAiSourceArtifact,
+  type GithubAiSourceArtifactPersistenceResult,
+} from "@/features/ai-intelligence-center/repositories/github-source-artifact-repository";
+import {
   GithubAiDailyPipelineSchedulerRuntime,
   GithubAiSchedulerRuntimeError,
   type GithubAiSchedulerClaimedExecutionContext,
@@ -25,10 +29,13 @@ import {
 
 export const GITHUB_AI_PIPELINE_EXECUTION_V1_VERSION =
   "github-ai-pipeline-execution-v1" as const;
+export const GITHUB_AI_PIPELINE_EXECUTION_V2_VERSION =
+  "github-ai-pipeline-execution-v2" as const;
 
 export type GithubAiPipelineExecutionStep =
   | "claim_validation"
   | "source_acquisition"
+  | "source_artifact_persistence"
   | "normalization_validation"
   | "ranking_preparation"
   | "snapshot_manifest_generation"
@@ -82,7 +89,7 @@ export type GithubAiPipelineSnapshotGenerator = Readonly<{
 }>;
 
 export type GithubAiPipelineExecutionResult = Readonly<{
-  pipelineVersion: typeof GITHUB_AI_PIPELINE_EXECUTION_V1_VERSION;
+  pipelineVersion: typeof GITHUB_AI_PIPELINE_EXECUTION_V2_VERSION;
   execution: GithubAiSchedulerCompletedExecutionContext;
   source: Readonly<{
     identifier: GithubSourceAdapterResult["sourceIdentifier"];
@@ -92,6 +99,14 @@ export type GithubAiPipelineExecutionResult = Readonly<{
     acquisitionSummary: GithubSourceAdapterResult["acquisitionSummary"];
     rateLimitSnapshot: GithubSourceAdapterResult["rateLimitSnapshot"];
     safeStatistics: GithubSourceAdapterResult["safeStatistics"];
+  }>;
+  sourceArtifact: Readonly<{
+    id: string;
+    artifactVersion: string;
+    sourceVersion: string;
+    payloadDigest: string;
+    collectedAt: string;
+    executionContextReference: string;
   }>;
   preparation: GithubAiPipelineRankingPreparation;
   snapshot: GithubAiRankingSnapshot;
@@ -103,6 +118,7 @@ export type GithubAiPipelineExecutionErrorCode =
   | "GITHUB_AI_PIPELINE_INVALID_INPUT"
   | "GITHUB_AI_PIPELINE_CLAIM_VALIDATION_FAILED"
   | "GITHUB_AI_PIPELINE_SOURCE_ACQUISITION_FAILED"
+  | "GITHUB_AI_PIPELINE_SOURCE_ARTIFACT_PERSISTENCE_FAILED"
   | "GITHUB_AI_PIPELINE_NORMALIZATION_FAILED"
   | "GITHUB_AI_PIPELINE_RANKING_PREPARATION_FAILED"
   | "GITHUB_AI_PIPELINE_SNAPSHOT_GENERATION_FAILED"
@@ -116,6 +132,8 @@ const errorMessages: Record<GithubAiPipelineExecutionErrorCode, string> = {
     "GitHub AI Pipeline Execution Claim validation failed.",
   GITHUB_AI_PIPELINE_SOURCE_ACQUISITION_FAILED:
     "GitHub AI Pipeline source acquisition failed.",
+  GITHUB_AI_PIPELINE_SOURCE_ARTIFACT_PERSISTENCE_FAILED:
+    "GitHub AI Pipeline Source Artifact persistence failed.",
   GITHUB_AI_PIPELINE_NORMALIZATION_FAILED:
     "GitHub AI Pipeline normalized source validation failed.",
   GITHUB_AI_PIPELINE_RANKING_PREPARATION_FAILED:
@@ -202,6 +220,9 @@ type PipelineExecutionDependencies = Readonly<{
   acquireSource(
     request: GithubSourceAdapterRequest,
   ): Promise<GithubSourceAdapterResult>;
+  persistSourceArtifact(
+    source: GithubSourceAdapterResult,
+  ): Promise<GithubAiSourceArtifactPersistenceResult>;
   createManifest(
     snapshot: GithubAiRankingSnapshot,
   ): GithubAiPublicationManifest;
@@ -210,6 +231,7 @@ type PipelineExecutionDependencies = Readonly<{
 const orderedSteps: readonly GithubAiPipelineExecutionStep[] = Object.freeze([
   "claim_validation",
   "source_acquisition",
+  "source_artifact_persistence",
   "normalization_validation",
   "ranking_preparation",
   "snapshot_manifest_generation",
@@ -486,6 +508,7 @@ export class GithubAiPipelineExecutionService {
     this.dependencies = {
       runtime,
       acquireSource: acquireGithubIntelligenceSource,
+      persistSourceArtifact: persistGithubAiSourceArtifact,
       createManifest: createGithubAiPublicationManifest,
       ...dependencies,
     };
@@ -531,13 +554,15 @@ export class GithubAiPipelineExecutionService {
       errorCode ??
         (failedStep === "source_acquisition"
           ? "GITHUB_AI_PIPELINE_SOURCE_ACQUISITION_FAILED"
-          : failedStep === "normalization_validation"
-            ? "GITHUB_AI_PIPELINE_NORMALIZATION_FAILED"
-            : failedStep === "ranking_preparation"
-              ? "GITHUB_AI_PIPELINE_RANKING_PREPARATION_FAILED"
-              : failedStep === "snapshot_manifest_generation"
-                ? "GITHUB_AI_PIPELINE_SNAPSHOT_GENERATION_FAILED"
-                : "GITHUB_AI_PIPELINE_CLAIM_FINALIZATION_FAILED"),
+          : failedStep === "source_artifact_persistence"
+            ? "GITHUB_AI_PIPELINE_SOURCE_ARTIFACT_PERSISTENCE_FAILED"
+            : failedStep === "normalization_validation"
+              ? "GITHUB_AI_PIPELINE_NORMALIZATION_FAILED"
+              : failedStep === "ranking_preparation"
+                ? "GITHUB_AI_PIPELINE_RANKING_PREPARATION_FAILED"
+                : failedStep === "snapshot_manifest_generation"
+                  ? "GITHUB_AI_PIPELINE_SNAPSHOT_GENERATION_FAILED"
+                  : "GITHUB_AI_PIPELINE_CLAIM_FINALIZATION_FAILED"),
       context,
       failedStep,
       steps,
@@ -592,6 +617,20 @@ export class GithubAiPipelineExecutionService {
         "source_acquisition",
         steps,
         error instanceof GithubSourceAdapterError ? error.code : undefined,
+      );
+    }
+
+    let sourceArtifact: GithubAiSourceArtifactPersistenceResult;
+
+    try {
+      sourceArtifact = await this.dependencies.persistSourceArtifact(source);
+      updateStep(steps, "source_artifact_persistence", "completed");
+    } catch {
+      return this.finalizeFailure(
+        active,
+        request.finishedAt,
+        "source_artifact_persistence",
+        steps,
       );
     }
 
@@ -688,9 +727,18 @@ export class GithubAiPipelineExecutionService {
     }
 
     return Object.freeze({
-      pipelineVersion: GITHUB_AI_PIPELINE_EXECUTION_V1_VERSION,
+      pipelineVersion: GITHUB_AI_PIPELINE_EXECUTION_V2_VERSION,
       execution: completed,
       source: sourceSummary(source),
+      sourceArtifact: Object.freeze({
+        id: sourceArtifact.record.id,
+        artifactVersion: sourceArtifact.artifact.artifactVersion,
+        sourceVersion: sourceArtifact.artifact.sourceVersion,
+        payloadDigest: sourceArtifact.artifact.payloadDigest,
+        collectedAt: sourceArtifact.artifact.collectedAt,
+        executionContextReference:
+          sourceArtifact.artifact.executionContextReference,
+      }),
       preparation,
       snapshot,
       manifest,

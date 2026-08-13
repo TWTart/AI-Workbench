@@ -12,6 +12,7 @@ import type {
   GithubAiSchedulerRunningExecutionContext,
 } from "@/features/ai-intelligence-center/services/github-daily-pipeline-scheduler-runtime";
 import { GithubAiSchedulerRuntimeError } from "@/features/ai-intelligence-center/services/github-daily-pipeline-scheduler-runtime";
+import type { GithubAiSourceArtifactPersistenceResult } from "@/features/ai-intelligence-center/repositories/github-source-artifact-repository";
 import {
   GithubAiPipelineExecutionError,
   GithubAiPipelineExecutionService,
@@ -34,6 +35,8 @@ const startedAt = "2026-08-13T00:00:02.000Z";
 const finishedAt = "2026-08-13T00:10:00.000Z";
 const snapshotDigest = "a".repeat(64);
 const inputDigest = "b".repeat(64);
+const sourceArtifactId = "eeeeeeee-eeee-4eee-8eee-000000000001";
+const sourceArtifactDigest = "d".repeat(64);
 
 function claimed(): GithubAiSchedulerClaimedExecutionContext {
   return Object.freeze({
@@ -112,7 +115,18 @@ function source(
         ? (["GITHUB_SEARCH_INCOMPLETE_RESULTS"] as const)
         : [],
     ),
-    profiles: Object.freeze([]),
+    profiles: Object.freeze([
+      Object.freeze({
+        profileId: "ai-tools" as const,
+        pagesRequested: 1,
+        candidatesCount: 1,
+        coverageIncomplete: coverage === "partial",
+        stopReason:
+          coverage === "partial"
+            ? ("PROFILE_PAGE_LIMIT_REACHED" as const)
+            : ("TRUSTED_TOTAL_COUNT_REACHED" as const),
+      }),
+    ]),
     repositoryCandidates: Object.freeze([
       Object.freeze({
         githubRepositoryId: 101,
@@ -224,11 +238,47 @@ function manifest(value: GithubAiRankingSnapshot): GithubAiPublicationManifest {
   };
 }
 
+function sourceArtifactResult(): GithubAiSourceArtifactPersistenceResult {
+  return {
+    artifact: {
+      artifactVersion: "github-ai-source-artifact-v1",
+      sourceIdentifier: "github-api",
+      sourceVersion: "github-ai-source-adapter-v1",
+      registryVersion,
+      collectedAt: slot,
+      executionContextReference: claimId,
+      coverageStatus: "complete",
+      candidateCount: 1,
+      payloadDigest: sourceArtifactDigest,
+      acquisitionMetadata: {},
+      artifactPayload: {},
+      serializedBytes: 2,
+    },
+    record: {
+      id: sourceArtifactId,
+      owner_id: "11111111-1111-4111-8111-111111111111",
+      execution_claim_id: claimId,
+      artifact_version: "github-ai-source-artifact-v1",
+      source_identifier: "github-api",
+      source_version: "github-ai-source-adapter-v1",
+      registry_version: registryVersion,
+      collected_at: slot,
+      coverage_status: "complete",
+      candidate_count: 1,
+      payload_digest: sourceArtifactDigest,
+      acquisition_metadata: {},
+      artifact_payload: {},
+      created_at: startedAt,
+    },
+  };
+}
+
 describe("GitHub AI Pipeline Execution Service", () => {
   const startExecution = vi.fn();
   const completeExecution = vi.fn();
   const failExecution = vi.fn();
   const acquireSource = vi.fn();
+  const persistSourceArtifact = vi.fn();
   const generateSnapshot = vi.fn();
   const createManifest = vi.fn();
   let service: GithubAiPipelineExecutionService;
@@ -242,6 +292,7 @@ describe("GitHub AI Pipeline Execution Service", () => {
     );
     failExecution.mockResolvedValue({ state: "failed" });
     acquireSource.mockResolvedValue(source());
+    persistSourceArtifact.mockResolvedValue(sourceArtifactResult());
     generateSnapshot.mockImplementation(async (preparation) =>
       snapshot(preparation),
     );
@@ -251,6 +302,7 @@ describe("GitHub AI Pipeline Execution Service", () => {
       {
         runtime: { startExecution, completeExecution, failExecution },
         acquireSource,
+        persistSourceArtifact,
         createManifest,
       },
     );
@@ -284,6 +336,7 @@ describe("GitHub AI Pipeline Execution Service", () => {
     expect(result.steps.map(({ step, status }) => [step, status])).toEqual([
       ["claim_validation", "completed"],
       ["source_acquisition", "completed"],
+      ["source_artifact_persistence", "completed"],
       ["normalization_validation", "completed"],
       ["ranking_preparation", "completed"],
       ["snapshot_manifest_generation", "completed"],
@@ -302,6 +355,15 @@ describe("GitHub AI Pipeline Execution Service", () => {
     });
     expect(generateSnapshot).toHaveBeenCalledWith(result.preparation);
     expect(createManifest).toHaveBeenCalledWith(result.snapshot);
+    expect(persistSourceArtifact).toHaveBeenCalledWith(source());
+    expect(result.sourceArtifact).toEqual({
+      id: sourceArtifactId,
+      artifactVersion: "github-ai-source-artifact-v1",
+      sourceVersion: "github-ai-source-adapter-v1",
+      payloadDigest: sourceArtifactDigest,
+      collectedAt: slot,
+      executionContextReference: claimId,
+    });
   });
 
   it("preserves Partial coverage as shadow-only and completes the Claim as partial", async () => {
@@ -371,6 +433,22 @@ describe("GitHub AI Pipeline Execution Service", () => {
     });
     expect(generateSnapshot).not.toHaveBeenCalled();
     expect(failExecution).toHaveBeenCalledOnce();
+  });
+
+  it("stops before normalization when Source Artifact persistence fails", async () => {
+    persistSourceArtifact.mockRejectedValue(
+      new Error("database failure SUPABASE_SERVICE_ROLE_KEY=secret"),
+    );
+
+    const error = await service.execute(request()).catch((caught) => caught);
+
+    expect(error).toMatchObject({
+      code: "GITHUB_AI_PIPELINE_SOURCE_ARTIFACT_PERSISTENCE_FAILED",
+      failedStep: "source_artifact_persistence",
+    });
+    expect(generateSnapshot).not.toHaveBeenCalled();
+    expect(failExecution).toHaveBeenCalledOnce();
+    expect(JSON.stringify(error)).not.toContain("secret");
   });
 
   it("rejects a Source envelope for another execution identity", async () => {

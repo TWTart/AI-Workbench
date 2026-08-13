@@ -188,6 +188,23 @@ export type GithubAiDailyPipelineClaimRow = {
   updated_at: string;
 };
 
+export type GithubAiIngestionSourceArtifactRow = {
+  id: string;
+  owner_id: string;
+  execution_claim_id: string;
+  artifact_version: string;
+  source_identifier: string;
+  source_version: string;
+  registry_version: string;
+  collected_at: string;
+  coverage_status: string;
+  candidate_count: number;
+  payload_digest: string;
+  acquisition_metadata: Json;
+  artifact_payload: Json;
+  created_at: string;
+};
+
 export type GithubAiRankingSnapshotRow = {
   id: string;
   owner_id: string;
@@ -363,6 +380,37 @@ type GithubAiDailyPipelineClaimInsert = Pick<
     >
   >;
 
+type GithubAiIngestionSourceArtifactInsert = Pick<
+  GithubAiIngestionSourceArtifactRow,
+  | "execution_claim_id"
+  | "artifact_version"
+  | "source_identifier"
+  | "source_version"
+  | "registry_version"
+  | "collected_at"
+  | "coverage_status"
+  | "candidate_count"
+  | "payload_digest"
+  | "acquisition_metadata"
+  | "artifact_payload"
+> &
+  Partial<
+    Omit<
+      GithubAiIngestionSourceArtifactRow,
+      | "execution_claim_id"
+      | "artifact_version"
+      | "source_identifier"
+      | "source_version"
+      | "registry_version"
+      | "collected_at"
+      | "coverage_status"
+      | "candidate_count"
+      | "payload_digest"
+      | "acquisition_metadata"
+      | "artifact_payload"
+    >
+  >;
+
 type GithubAiRankingSnapshotInsert = Pick<
   GithubAiRankingSnapshotRow,
   | "source_ingestion_run_id"
@@ -496,6 +544,16 @@ type GithubAiRankingSnapshotRelationships = [
   },
 ];
 
+type GithubAiIngestionSourceArtifactRelationships = [
+  {
+    foreignKeyName: "github_ai_ingestion_source_artifacts_execution_claim_owner_fk";
+    columns: ["execution_claim_id", "owner_id"];
+    isOneToOne: true;
+    referencedRelation: "github_ai_daily_pipeline_claims";
+    referencedColumns: ["id", "owner_id"];
+  },
+];
+
 type GithubAiAnalysisManifestRelationships = [
   {
     foreignKeyName: "github_ai_analysis_manifests_snapshot_owner_fk";
@@ -590,6 +648,12 @@ export type Database = {
         GithubAiDailyPipelineClaimRow,
         GithubAiDailyPipelineClaimInsert,
         Partial<GithubAiDailyPipelineClaimRow>
+      >;
+      github_ai_ingestion_source_artifacts: TableDefinition<
+        GithubAiIngestionSourceArtifactRow,
+        GithubAiIngestionSourceArtifactInsert,
+        Partial<GithubAiIngestionSourceArtifactRow>,
+        GithubAiIngestionSourceArtifactRelationships
       >;
       github_ai_ranking_snapshots: TableDefinition<
         GithubAiRankingSnapshotRow,
