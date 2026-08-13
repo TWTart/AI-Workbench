@@ -24,7 +24,7 @@ Document Status Tracking:
 - Task 2.2.3 Source Artifact Persistence: Completed / Accepted
   - Implementation Commit: `9ed48759e2b4cdd4dce6d3714259384dcc47a52a`
   - Change Record Commit: `ef02f838551546337f4ffef79d3eb1cbd9737132`
-- Task 2.2.4 Dashboard API Design / Implementation Planning: Completed / Accepted (Design Only) / Implementation Not Authorized
+- Task 2.2.4 Dashboard API Design / Implementation Planning: Completed / Accepted (Design Only)
   - Design Report: `docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`
 - Task 2.2.5 Category Projection / Taxonomy Design: Completed / Accepted (Design Only)
   - Design Report: `docs/AI_INTELLIGENCE_TASK_2_2_5_CATEGORY_PROJECTION_TAXONOMY_DESIGN.md`
@@ -32,7 +32,12 @@ Document Status Tracking:
   - Implementation Commit: `8e09dc2d1233d2d7a0a5a42a9f14f1020c431f0f`
   - Original Change Record Commit: `01d91b5917e7ab8f84a4e8a8d2d855e86896db66`
   - Accepted contracts: Category Taxonomy v1, Category Classifier v1, Category Projection v1, and the fixed eight-category presentation taxonomy
-- Dashboard API Implementation and all other Phase 2.2 Gates: Not Authorized
+- Task 2.2.7 Dashboard API Implementation: Completed / Accepted
+  - Implementation Commit: `db7f465c2c5c551468bbb68c1673d5e20b01b505`
+  - Original Change Record Commit: `79084e24969f0418794bc4d9d6613012b83e1108`
+  - Accepted boundary: Owner-only, server-only, read-only Dashboard API
+- Task 2.2.8 Dashboard UI Implementation: Authorized / Not Started
+- Cron, Queue, Worker, Pipeline Coordinator, and all other Phase 2.2 Gates: Not Authorized
 
 Date: 2026-08-13
 
@@ -790,7 +795,7 @@ The following breakdown is a planning recommendation, not authorization:
 - Task 2.2.2-P1 Migration Implementation is Completed / Accepted for `github_ai_daily_pipeline_claims` only.
 - Task 2.2.2 Claim Control Plane Design is Completed / Accepted.
 - Task 2.2.2 Claim Control Plane Implementation is Completed / Accepted. Its fixed Claim RPCs, Claim Repository, server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests remain the authorized Claim boundary.
-- Scheduler Runtime Implementation, Pipeline Execution, and Task 2.2.3 Source Artifact Persistence are Completed / Accepted. Task 2.2.4 Dashboard API Design is Completed / Accepted as design only, and Task 2.2.5 Category Projection / Taxonomy Design is complete. Category Projection implementation, Cron, Worker, Queue, Pipeline Coordinator, Dashboard API Implementation, and UI remain unauthorized.
+- Scheduler Runtime Implementation, Pipeline Execution, Task 2.2.3 Source Artifact Persistence, Task 2.2.6 Category Projection, and Task 2.2.7 Dashboard API are Completed / Accepted. Task 2.2.8 Dashboard UI Implementation is Authorized / Not Started. Cron, Worker, Queue, Pipeline Coordinator, and all other Gates remain unauthorized.
 
 ### Gate 2.2-D — Daily Pipeline Coordinator
 
@@ -875,9 +880,9 @@ Pipeline Execution is Completed / Accepted at implementation Commit `2c714b8abb6
 
 Task 2.2.3 Source Artifact Persistence is Completed / Accepted at implementation Commit `9ed48759e2b4cdd4dce6d3714259384dcc47a52a` and original Change Record Commit `ef02f838551546337f4ffef79d3eb1cbd9737132`.
 
-Task 2.2.4 Dashboard API Design / Implementation Planning is Completed / Accepted as a design-only Gate. Dashboard API Implementation remains unauthorized.
+Task 2.2.4 Dashboard API Design / Implementation Planning is Completed / Accepted as a design-only Gate. Task 2.2.7 Dashboard API Implementation has since completed and been accepted.
 
-The completed design is recorded in `docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`. It does not authorize Dashboard API Implementation, Cron, Queue, Worker, Pipeline Coordinator, UI, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
+The completed design is recorded in `docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`. Task 2.2.8 Dashboard UI Implementation is the next authorized Gate. Cron, Queue, Worker, Pipeline Coordinator, and modification of any frozen H-0 through H-5 or B-1 through B-6 contract remain unauthorized.
 
 Task 2.2.5 Category Projection / Taxonomy Design is complete at design level and recorded in `docs/AI_INTELLIGENCE_TASK_2_2_5_CATEGORY_PROJECTION_TAXONOMY_DESIGN.md`. It defines an append-only presentation taxonomy and a deterministic, non-authoritative Projection over persisted Published Snapshot scores and immutable Source Artifact evidence. It does not authorize implementation or any change to the frozen canonical Taxonomy, Classifier, Ranking, Snapshot, Manifest, Schema, RPC, or Persistence boundary.
 

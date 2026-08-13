@@ -1,6 +1,6 @@
 # Task 2.2.7 Dashboard API Implementation Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-13
 
@@ -195,7 +195,16 @@ Preserved without modification:
 ## Commit Hash
 
 - Task 2.2.7 implementation: `db7f465c2c5c551468bbb68c1673d5e20b01b505`.
-- Change Record: recorded by the commit that introduces this file.
+- Original Change Record: `79084e24969f0418794bc4d9d6613012b83e1108`.
+
+## Acceptance Status
+
+- Implementation: Completed.
+- Human acceptance: Completed on 2026-08-13.
+- Acceptance Governance Commit: the documentation commit that records this section; its immutable hash is reported in the Acceptance Governance Sync Report.
+- Next authorized Gate: Task 2.2.8 Dashboard UI Implementation (Authorized / Not Started).
+- Category Taxonomy v1, Classifier v1, Projection v1, frozen Ranking/Snapshot/Manifest contracts, and the Owner-only read boundary are unchanged by acceptance.
+- Cron, Queue, Worker, Pipeline Coordinator, and all other Gates remain unauthorized.
 
 ## Rollback Method
 

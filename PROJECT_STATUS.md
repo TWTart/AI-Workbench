@@ -46,24 +46,24 @@
   - Task 2.2.4 Dashboard API Design（Completed / Accepted；Design Only）
   - Task 2.2.5 Category Projection / Taxonomy Design（Completed / Accepted；Design Only）
   - Task 2.2.6 Category Projection Implementation（Completed / Accepted）
+  - Task 2.2.7 Dashboard API Implementation（Completed / Accepted）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1、Task 2.2.2-P1 Migration、Claim Control Plane、Scheduler Runtime、Pipeline Execution、Task 2.2.3 与 Task 2.2.6 Completed / Accepted
-- Current Task：Task 2.2.6 Category Projection Implementation
-- Task Authorization：COMPLETED / ACCEPTED；NEXT GATE NOT AUTHORIZED
+- Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1、Task 2.2.2-P1 Migration、Claim Control Plane、Scheduler Runtime、Pipeline Execution、Task 2.2.3、Task 2.2.6 与 Task 2.2.7 Completed / Accepted
+- Current Task：Task 2.2.8 Dashboard UI Implementation
+- Task Authorization：AUTHORIZED / NOT STARTED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Task 2.2.6 Category Projection Implementation completed and accepted；waiting for separate authorization of the next Gate
+- Current Activity：Task 2.2.7 Dashboard API Implementation completed and accepted；Task 2.2.8 Dashboard UI Implementation authorized / not started
 - Not Started：
   - Cron
   - Worker
   - Queue
   - Pipeline Coordinator
-  - Dashboard API Implementation
-  - UI
+  - Task 2.2.8 Dashboard UI Implementation（Authorized / Not Started）
   - Legacy Backfill
 
 Task 2.1.3-H-4 已完成并通过人工确认：
@@ -129,7 +129,7 @@ Phase 1 只完成统一认证基础设施。全站页面、API、Server Action�
 - Final Audit Remediation Round 1 已完成并通过人工确认；P1-1 Owner Isolation 与 P1-2 Transaction-owned Snapshot Persistence 已关闭。
 - Final Audit Round 2 结果为 PASS；Task 2.1.3-H Freeze 已完成。
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`；Target：`58048cb95706d8d62d05e33357680591f4eeb125`。
-- Task 2.2.3 Source Artifact Persistence 已完成并通过人工验收；Cron、Dashboard API Implementation、UI 与 Legacy Backfill 尚未开始。
+- Task 2.2.3 Source Artifact Persistence 与 Task 2.2.7 Dashboard API 已完成并通过人工验收；Cron、UI 与 Legacy Backfill 尚未开始。
 
 Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Extension 与 server-side Integration；现有 `github_ai_rankings`、`ai_discovery_snapshots`、Ingestion Engine、B-1～B-6、Classifier、Growth、Ranking Algorithm、Snapshot Contract、Manifest Contract、Owner Isolation、Browser Write Boundary 与 Legacy Compatibility Boundary 保持不变。Foundation Tag、Ingestion Engine Tag 与 Task 2.1.3-H Freeze Tag 均保持不变。
 
@@ -141,13 +141,17 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.1 GitHub Source Adapter：Completed / Accepted
 - Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
-- Task 2.2.4 Dashboard API Design / Implementation Planning：Completed / Accepted（Design Only）；Implementation Not Authorized
+- Task 2.2.4 Dashboard API Design / Implementation Planning：Completed / Accepted（Design Only）
 - Design Report：`docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`
 - Task 2.2.5 Category Projection / Taxonomy Design：Completed / Accepted（Design Only）
 - Task 2.2.5 Design Report：`docs/AI_INTELLIGENCE_TASK_2_2_5_CATEGORY_PROJECTION_TAXONOMY_DESIGN.md`
 - Task 2.2.6 Category Projection Implementation：Completed / Accepted
 - Task 2.2.6 Implementation Commit：`8e09dc2d1233d2d7a0a5a42a9f14f1020c431f0f`
 - Task 2.2.6 Original Change Record Commit：`01d91b5917e7ab8f84a4e8a8d2d855e86896db66`
+- Task 2.2.7 Dashboard API Implementation：Completed / Accepted
+- Task 2.2.7 Implementation Commit：`db7f465c2c5c551468bbb68c1673d5e20b01b505`
+- Task 2.2.7 Original Change Record Commit：`79084e24969f0418794bc4d9d6613012b83e1108`
+- Task 2.2.8 Dashboard UI Implementation：Authorized / Not Started
 - Task 2.2.2 Scheduler Design Audit：Completed / Accepted
 - Task 2.2.2 Governance Resolution：Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
@@ -170,7 +174,7 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - P1 已完成边界：新增 `github_ai_daily_pipeline_claims` 及其 table、constraints、indexes、Owner foreign key、RLS/grants、forward-only Migration 和 Migration 规则要求的新表 Database Types 同步。
 - Claim Control Plane 已完成并通过人工验收；固定 Claim RPC、Claim Repository、server-only execution boundary、`SECURITY DEFINER` RPC、Fencing validation、Recovery transition 与 PostgreSQL concurrency tests 已纳入受控边界。
 - Scheduler Runtime Implementation 已完成并通过人工验收；Execution Context、Claim lifecycle coordination 与 Owner/Fence/Attempt/Execution Identity validation 已纳入受控边界。
-- Pipeline Execution、Source Artifact Persistence 与 Task 2.2.6 Category Projection 已完成并通过人工验收；Task 2.2.4 Dashboard API Design 已完成。
-- Category Projection Taxonomy v1、Classifier v1 与 Projection v1 已验收；保持八个固定展示类别，不重新计算 Ranking Score。Dashboard API Implementation 仍未授权。
-- Cron、Worker、Queue、Pipeline Coordinator、Dashboard API 与 UI 均未开始且未获得本次授权。
-- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；Task 2.2.6 已完成并验收，不因此授权 Dashboard API Implementation 或其他下一 Gate。
+- Pipeline Execution、Source Artifact Persistence、Task 2.2.6 Category Projection 与 Task 2.2.7 Dashboard API 已完成并通过人工验收。
+- Category Projection Taxonomy v1、Classifier v1 与 Projection v1 保持不变；Dashboard API 只读、Owner-only 边界已验收。
+- Task 2.2.8 Dashboard UI Implementation 已授权但尚未开始；Cron、Worker、Queue 与 Pipeline Coordinator 仍未授权。
+- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；当前仅 Task 2.2.8 Dashboard UI Implementation 获得下一 Gate 授权。
