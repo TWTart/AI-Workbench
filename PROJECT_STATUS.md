@@ -34,6 +34,9 @@
   - Task 2.1.3-H Freeze（Completed / Frozen）
   - `ai-intelligence-ingestion-v2.1.3`
   - Task 2.2.1 GitHub Source Adapter（Completed / Accepted）
+  - Task 2.2.2 Scheduler Design Audit（Completed / Accepted）
+  - Task 2.2.2 Governance Resolution（Completed / Accepted）
+  - Task 2.2.2-P1 Claim Schema Design（Completed / Accepted）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
 - Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1 Completed / Accepted
 - Current Task：Task 2.2.2 Scheduler
@@ -44,7 +47,7 @@
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Task 2.2.2 Scheduler（Authorized / Not Started）
+- Current Activity：Task 2.2.2-P1 Migration Implementation（Authorized / Not Started）
 - Not Started：
   - Scheduler
   - Cron
@@ -129,6 +132,10 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
 - Next Authorized Task：Task 2.2.2 Scheduler
-- Task 2.2.2 Status：AUTHORIZED / NOT STARTED
-- Scheduler、Cron、Daily Execution Claim、Source Artifact Persistence、Dashboard API 与 UI 均未开始。
-- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；Task 2.2.1 已单独实施并验收，当前仅 Task 2.2.2 获得下一开发 Gate 授权。
+- Task 2.2.2 Scheduler Design Audit：Completed / Accepted
+- Task 2.2.2 Governance Resolution：Completed / Accepted
+- Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
+- Task 2.2.2-P1 Migration Implementation：AUTHORIZED / NOT STARTED
+- P1 唯一授权边界：新增 `github_ai_daily_pipeline_claims` 及其 table、constraints、indexes、Owner foreign key、RLS/grants 和 forward-only Migration。
+- Database Types、RPC、Persistence API、Scheduler Runtime、Cron、Worker、Pipeline Coordinator、Source Artifact Persistence、Dashboard API 与 UI 均未授权。
+- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；仅上述 P1 Migration 最小边界获得单独人工授权。
