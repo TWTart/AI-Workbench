@@ -11,8 +11,11 @@ Document Status Tracking:
 - Task 2.2.2-P1 Claim Schema Design: Completed / Accepted
 - Task 2.2.2-P1 Migration Implementation: Completed / Accepted
 - Task 2.2.2 Claim Control Plane Design: Completed / Accepted
-- Task 2.2.2 Claim Control Plane Implementation: Authorized / Not Started
-- Task 2.2.2 Scheduler Runtime Implementation: Blocked / Waiting
+- Task 2.2.2 Claim Control Plane Implementation: Completed / Accepted
+  - Implementation Commit: `a613be232cf00d43707f5f3e228e986ba6d2b99a`
+  - Change Record Commit: `ed7f86190845905cf78bf04460b88f40edd1e334`
+  - Acceptance Commit: `d692520b0bf0fb5ee55a39a12cafc2a66f503ead`
+- Task 2.2.2 Scheduler Runtime Implementation: Authorized / Not Started
 - Other Phase 2.2 Gates: Not Authorized
 
 Date: 2026-08-13
@@ -738,7 +741,7 @@ Subject to an approved implementation Task, the following frozen public contract
 
 | Proposed extension | Boundary impact | Implementation status |
 | --- | --- | --- |
-| Daily execution claim | New Schema, Migration, Types, Repository/RPC, RLS | P1 Schema/Migration/Types Completed / Accepted; Claim Control Plane Design Completed / Accepted; fixed Claim RPC/Repository implementation Authorized / Not Started |
+| Daily execution claim | New Schema, Migration, Types, Repository/RPC, RLS | P1 Schema/Migration/Types and Claim Control Plane Design/Implementation Completed / Accepted; Scheduler Runtime Authorized / Not Started |
 | Durable Source Artifact | New Schema, Migration, Types, Persistence API, capacity validation, RLS | Not authorized |
 | Metrics/Publication history readers | New read-only Persistence interfaces; existing Schema reuse | Not authorized |
 | Internal Scheduler route/config | API and Infrastructure boundary | Not authorized |
@@ -770,8 +773,8 @@ The following breakdown is a planning recommendation, not authorization:
 - Task 2.2.2-P1 Claim Schema Design is Completed / Accepted.
 - Task 2.2.2-P1 Migration Implementation is Completed / Accepted for `github_ai_daily_pipeline_claims` only.
 - Task 2.2.2 Claim Control Plane Design is Completed / Accepted.
-- Task 2.2.2 Claim Control Plane Implementation is Authorized / Not Started only for fixed Claim RPCs, the Claim Repository, the server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests.
-- Scheduler Runtime remains Blocked / Waiting. Cron, Worker, Queue, Pipeline Coordinator, Source Artifact Persistence, Dashboard API, and UI remain unauthorized.
+- Task 2.2.2 Claim Control Plane Implementation is Completed / Accepted. Its fixed Claim RPCs, Claim Repository, server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests remain the authorized Claim boundary.
+- Scheduler Runtime Implementation is Authorized / Not Started. Cron, Worker, Queue, Pipeline Coordinator, Source Artifact Persistence, Dashboard API, and UI remain unauthorized.
 
 ### Gate 2.2-D — Daily Pipeline Coordinator
 
@@ -846,10 +849,10 @@ Proposed / Not Authorized for Implementation
 
 It creates no implementation authority.
 
-Architecture Review is complete. Task 2.2.1 GitHub Source Adapter, Task 2.2.2 Scheduler Design Audit, Governance Resolution, Task 2.2.2-P1 Claim Schema Design and Migration Implementation, and Task 2.2.2 Claim Control Plane Design are Completed / Accepted.
+Architecture Review is complete. Task 2.2.1 GitHub Source Adapter, Task 2.2.2 Scheduler Design Audit, Governance Resolution, Task 2.2.2-P1 Claim Schema Design and Migration Implementation, and Task 2.2.2 Claim Control Plane Design and Implementation are Completed / Accepted.
 
-Task 2.2.2 Claim Control Plane Implementation is separately authorized only for fixed Claim RPCs, the Claim Repository, the server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests. It must retain `github_ai_daily_pipeline_claims` as the sole Claim source and must not grant unrestricted table writes.
+Task 2.2.2 Claim Control Plane Implementation is Completed / Accepted at implementation Commit `a613be232cf00d43707f5f3e228e986ba6d2b99a`, Change Record Commit `ed7f86190845905cf78bf04460b88f40edd1e334`, and Acceptance Commit `d692520b0bf0fb5ee55a39a12cafc2a66f503ead`. It retains `github_ai_daily_pipeline_claims` as the sole Claim source and does not grant unrestricted table writes.
 
-Scheduler Runtime remains Blocked / Waiting. This authorization does not include Cron, Queue, Worker, Pipeline Coordinator, Dashboard API, UI, Source Artifact persistence, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
+Scheduler Runtime Implementation is Authorized / Not Started. This authorization does not include Cron, Queue, Worker, Pipeline Coordinator, Dashboard API, UI, Source Artifact persistence, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
 
 All other Phase 2.2 Gates remain unauthorized until their scope, Frozen Boundary impact, database/API/security impact, tests, and rollback method are separately approved.
