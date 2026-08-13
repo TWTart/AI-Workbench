@@ -1,6 +1,6 @@
 # Task 2.2.1 Development Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-12
 
@@ -172,7 +172,14 @@ No Tag was created.
 ## Commit Hash
 
 - Task 2.2.1 implementation: `96258452a1b83afb14fdeb56b9de366f0c273a75`
-- Change Record: recorded by the documentation Commit that adds this file.
+- Original Task 2.2.1 Change Record: `bab1baeec56e89f11add9317f27c8350545ffaa2`
+
+## Acceptance Status
+
+- Human acceptance: Completed on 2026-08-13.
+- Task 2.2.1 status: Completed / Accepted.
+- Next authorized Task: Task 2.2.2 Scheduler.
+- Task 2.2.2 implementation has not started.
 
 ## Rollback Method
 
@@ -183,4 +190,3 @@ git revert 96258452a1b83afb14fdeb56b9de366f0c273a75
 ```
 
 This removes only the GitHub Source Adapter and its tests. The frozen B-1 through B-6 acquisition engine, H-0 through H-5 Persistence boundary, database state, and all frozen Tags remain unchanged. The Change Record Commit can be reverted independently if Task 2.2.1 is withdrawn.
-

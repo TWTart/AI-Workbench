@@ -1,6 +1,6 @@
 # AI 工作台项目状态
 
-更新时间：2026-08-12
+更新时间：2026-08-13
 
 ## 当前稳定基线
 
@@ -33,9 +33,10 @@
   - Task 2.1.3-H-5 End-to-End Intelligence Persistence Integration（Completed / Accepted）
   - Task 2.1.3-H Freeze（Completed / Frozen）
   - `ai-intelligence-ingestion-v2.1.3`
+  - Task 2.2.1 GitHub Source Adapter（Completed / Accepted）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed
-- Current Task：Task 2.2.1 GitHub Source Adapter
+- Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1 Completed / Accepted
+- Current Task：Task 2.2.2 Scheduler
 - Task Authorization：AUTHORIZED / NOT STARTED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
@@ -43,7 +44,7 @@
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Task 2.2.1 GitHub Source Adapter（Authorized / Not Started）
+- Current Activity：Task 2.2.2 Scheduler（Authorized / Not Started）
 - Not Started：
   - Scheduler
   - Cron
@@ -121,10 +122,13 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 
 ### Phase 2.2：AI Intelligence Data Pipeline
 
-状态：Architecture Completed / Proposed；Implementation 未开始。
+状态：Architecture Completed / Proposed；Implementation 已启动。
 
 - Architecture：`AI_INTELLIGENCE_PHASE_2_2_ARCHITECTURE.md`（Completed / Proposed）
-- Current Task：Task 2.2.1 GitHub Source Adapter
-- Authorization：AUTHORIZED / NOT STARTED
+- Task 2.2.1 GitHub Source Adapter：Completed / Accepted
+- Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
+- Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
+- Next Authorized Task：Task 2.2.2 Scheduler
+- Task 2.2.2 Status：AUTHORIZED / NOT STARTED
 - Scheduler、Cron、Daily Execution Claim、Source Artifact Persistence、Dashboard API 与 UI 均未开始。
-- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；仅 Task 2.2.1 获得单独人工授权。
+- Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；Task 2.2.1 已单独实施并验收，当前仅 Task 2.2.2 获得下一开发 Gate 授权。
