@@ -9,7 +9,10 @@ Document Status Tracking:
 - Task 2.2.2 Scheduler Design Audit: Completed / Accepted
 - Task 2.2.2 Governance Resolution: Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design: Completed / Accepted
-- Task 2.2.2-P1 Migration Implementation: Authorized / Not Started
+- Task 2.2.2-P1 Migration Implementation: Completed / Accepted
+- Task 2.2.2 Claim Control Plane Design: Completed / Accepted
+- Task 2.2.2 Claim Control Plane Implementation: Authorized / Not Started
+- Task 2.2.2 Scheduler Runtime Implementation: Blocked / Waiting
 - Other Phase 2.2 Gates: Not Authorized
 
 Date: 2026-08-13
@@ -735,7 +738,7 @@ Subject to an approved implementation Task, the following frozen public contract
 
 | Proposed extension | Boundary impact | Implementation status |
 | --- | --- | --- |
-| Daily execution claim | New Schema, Migration, Types, Repository/RPC, RLS | P1 table/constraints/indexes/Owner FK/RLS/grants/forward-only Migration authorized; Types and Repository/RPC not authorized |
+| Daily execution claim | New Schema, Migration, Types, Repository/RPC, RLS | P1 Schema/Migration/Types Completed / Accepted; Claim Control Plane Design Completed / Accepted; fixed Claim RPC/Repository implementation Authorized / Not Started |
 | Durable Source Artifact | New Schema, Migration, Types, Persistence API, capacity validation, RLS | Not authorized |
 | Metrics/Publication history readers | New read-only Persistence interfaces; existing Schema reuse | Not authorized |
 | Internal Scheduler route/config | API and Infrastructure boundary | Not authorized |
@@ -765,8 +768,10 @@ The following breakdown is a planning recommendation, not authorization:
 - Requires separate Schema/Migration/Types/RLS approval before implementation.
 - Task 2.2.2 Scheduler Design Audit and Governance Resolution are Completed / Accepted.
 - Task 2.2.2-P1 Claim Schema Design is Completed / Accepted.
-- Task 2.2.2-P1 Migration Implementation is Authorized / Not Started for `github_ai_daily_pipeline_claims` only.
-- Database Types, RPC, Persistence API, Scheduler Runtime, Cron, Worker, Pipeline Coordinator, Dashboard API, and UI remain unauthorized.
+- Task 2.2.2-P1 Migration Implementation is Completed / Accepted for `github_ai_daily_pipeline_claims` only.
+- Task 2.2.2 Claim Control Plane Design is Completed / Accepted.
+- Task 2.2.2 Claim Control Plane Implementation is Authorized / Not Started only for fixed Claim RPCs, the Claim Repository, the server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests.
+- Scheduler Runtime remains Blocked / Waiting. Cron, Worker, Queue, Pipeline Coordinator, Source Artifact Persistence, Dashboard API, and UI remain unauthorized.
 
 ### Gate 2.2-D — Daily Pipeline Coordinator
 
@@ -841,8 +846,10 @@ Proposed / Not Authorized for Implementation
 
 It creates no implementation authority.
 
-Architecture Review is complete. Task 2.2.1 GitHub Source Adapter is Completed / Accepted. Task 2.2.2 Scheduler Design Audit, Governance Resolution, and Task 2.2.2-P1 Claim Schema Design are Completed / Accepted.
+Architecture Review is complete. Task 2.2.1 GitHub Source Adapter, Task 2.2.2 Scheduler Design Audit, Governance Resolution, Task 2.2.2-P1 Claim Schema Design and Migration Implementation, and Task 2.2.2 Claim Control Plane Design are Completed / Accepted.
 
-Task 2.2.2-P1 Migration Implementation is separately authorized only to add `github_ai_daily_pipeline_claims`, its fields, constraints, indexes, Owner foreign key, RLS/grants, and one forward-only Migration. This authorization does not include Database Types, RPC, Persistence API, Scheduler Runtime, Cron, Worker, Pipeline Coordinator, Dashboard API, UI, Source Artifact persistence, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
+Task 2.2.2 Claim Control Plane Implementation is separately authorized only for fixed Claim RPCs, the Claim Repository, the server-only execution boundary, `SECURITY DEFINER` enforcement, Fencing validation, Recovery transitions, and PostgreSQL concurrency/security tests. It must retain `github_ai_daily_pipeline_claims` as the sole Claim source and must not grant unrestricted table writes.
+
+Scheduler Runtime remains Blocked / Waiting. This authorization does not include Cron, Queue, Worker, Pipeline Coordinator, Dashboard API, UI, Source Artifact persistence, or modification of any frozen H-0 through H-5 or B-1 through B-6 contract.
 
 All other Phase 2.2 Gates remain unauthorized until their scope, Frozen Boundary impact, database/API/security impact, tests, and rollback method are separately approved.
