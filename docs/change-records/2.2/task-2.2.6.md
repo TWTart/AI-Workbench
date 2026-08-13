@@ -1,6 +1,6 @@
 # Task 2.2.6 Category Projection Implementation Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-13
 
@@ -162,7 +162,15 @@ Preserved without modification:
 ## Commit Hash
 
 - Task 2.2.6 implementation: `8e09dc2d1233d2d7a0a5a42a9f14f1020c431f0f`
-- Change Record: recorded by the commit that introduces this file.
+- Original Change Record: `01d91b5917e7ab8f84a4e8a8d2d855e86896db66`.
+
+## Acceptance Status
+
+- Implementation: Completed.
+- Human acceptance: Completed on 2026-08-13.
+- Acceptance Governance Commit: the documentation commit that records this section; its immutable hash is reported in the Acceptance Governance Sync Report.
+- Category Taxonomy v1, Category Classifier v1, Category Projection v1, and the fixed eight-category presentation taxonomy are unchanged by acceptance.
+- No subsequent Gate, Dashboard API, UI, Cron, Queue, Worker, or Pipeline Coordinator is authorized by this acceptance.
 
 ## Rollback Method
 

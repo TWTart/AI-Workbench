@@ -26,8 +26,12 @@ Document Status Tracking:
   - Change Record Commit: `ef02f838551546337f4ffef79d3eb1cbd9737132`
 - Task 2.2.4 Dashboard API Design / Implementation Planning: Completed / Accepted (Design Only) / Implementation Not Authorized
   - Design Report: `docs/AI_INTELLIGENCE_TASK_2_2_4_DASHBOARD_API_DESIGN.md`
-- Task 2.2.5 Category Projection / Taxonomy Design: Design Completed / Implementation Not Authorized
+- Task 2.2.5 Category Projection / Taxonomy Design: Completed / Accepted (Design Only)
   - Design Report: `docs/AI_INTELLIGENCE_TASK_2_2_5_CATEGORY_PROJECTION_TAXONOMY_DESIGN.md`
+- Task 2.2.6 Category Projection Implementation: Completed / Accepted
+  - Implementation Commit: `8e09dc2d1233d2d7a0a5a42a9f14f1020c431f0f`
+  - Original Change Record Commit: `01d91b5917e7ab8f84a4e8a8d2d855e86896db66`
+  - Accepted contracts: Category Taxonomy v1, Category Classifier v1, Category Projection v1, and the fixed eight-category presentation taxonomy
 - Dashboard API Implementation and all other Phase 2.2 Gates: Not Authorized
 
 Date: 2026-08-13
