@@ -1,6 +1,6 @@
 # Task 2.2.3 Source Artifact Persistence Development Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted
 
 Date: 2026-08-13
 
@@ -211,13 +211,14 @@ The only authorized additive boundary is the new Source Artifact table, its sync
 ## Commit Hash
 
 - Task 2.2.3 Source Artifact Persistence Implementation: `9ed48759e2b4cdd4dce6d3714259384dcc47a52a`
-- Change Record: pending this documentation Commit.
+- Original Change Record: `ef02f838551546337f4ffef79d3eb1cbd9737132`
 
 ## Acceptance Status
 
 - Implementation: Completed.
-- Human acceptance: Pending.
-- No next Gate is started or implied by this record.
+- Human acceptance: Completed on 2026-08-13.
+- Next authorized Gate: Task 2.2.4 Dashboard API Design / Implementation Planning（Authorized / Not Started）.
+- Dashboard API Implementation, Cron, Queue, Worker, Pipeline Coordinator, and UI remain unauthorized.
 
 ## Rollback Method
 

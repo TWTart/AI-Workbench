@@ -56,14 +56,13 @@
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Phase 2.2 / Task 2.2.3 Source Artifact Persistence（Authorized / Not Started）
+- Current Activity：Phase 2.2 / Task 2.2.4 Dashboard API Design / Implementation Planning（Authorized / Not Started；Implementation Not Authorized）
 - Not Started：
   - Cron
   - Worker
   - Queue
   - Pipeline Coordinator
-  - Source Artifact Persistence
-  - API
+  - Dashboard API Implementation
   - UI
   - Legacy Backfill
 
@@ -79,7 +78,7 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.1 GitHub Source Adapter：Completed / Accepted
 - Task 2.2.1 Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Task 2.2.1 Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
-- Next Authorized Gate：Task 2.2.3 Source Artifact Persistence（Authorized / Not Started）
+- Next Authorized Gate：Task 2.2.4 Dashboard API Design / Implementation Planning（Authorized / Not Started；Implementation Not Authorized）
 - Task 2.2.2 Scheduler Design Audit：Completed / Accepted
 - Task 2.2.2 Governance Resolution：Completed / Accepted
 - Task 2.2.2-P1 Claim Schema Design：Completed / Accepted
@@ -88,6 +87,7 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.2 Claim Control Plane Implementation：Completed / Accepted
 - Task 2.2.2 Scheduler Runtime Implementation：Completed / Accepted
 - Task 2.2.2 Pipeline Execution：Completed / Accepted
+- Task 2.2.3 Source Artifact Persistence：Completed / Accepted
 - Task 2.2.2-P1 Implementation Commit：`42ada9c7f5b2c67fe0fedef677a5dfcd72140169`
 - Task 2.2.2-P1 Original Change Record Commit：`e3084cd47e08fae61a2b7b9ab5d493352d01d51c`
 - Task 2.2.2 Claim Control Plane Implementation Commit：`a613be232cf00d43707f5f3e228e986ba6d2b99a`
@@ -96,13 +96,15 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.2.2 Scheduler Runtime Original Change Record Commit：`c409266ee24f3273735ca269645ca4661bec98e9`
 - Task 2.2.2 Pipeline Execution Implementation Commit：`2c714b8abb6aa3799103a6a49fb8de4a37c29b1a`
 - Task 2.2.2 Pipeline Execution Original Change Record Commit：`8ff62bc46bf0048c779bc92b2cf74ba0bfce59f1`
+- Task 2.2.3 Source Artifact Persistence Implementation Commit：`9ed48759e2b4cdd4dce6d3714259384dcc47a52a`
+- Task 2.2.3 Source Artifact Persistence Original Change Record Commit：`ef02f838551546337f4ffef79d3eb1cbd9737132`
 - P1 已完成边界：`github_ai_daily_pipeline_claims` table、constraints、indexes、Owner foreign key、RLS/grants、forward-only Migration 与规则要求的新表 Database Types 同步。
 - Claim Control Plane Implementation：Completed / Accepted；已完成固定 Claim RPC、Claim Repository、server-only execution boundary、`SECURITY DEFINER` RPC、Fencing validation、Recovery transition 与 PostgreSQL concurrency tests。
 - Scheduler Runtime Implementation：Completed / Accepted。
 - Pipeline Execution：Completed / Accepted。
-- Source Artifact Persistence：Authorized / Not Started。
+- Source Artifact Persistence：Completed / Accepted。
 - Cron、Worker、Queue、Pipeline Coordinator、Dashboard API 与 UI：Not Started / Not Authorized。
-- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；下一阶段仅 Task 2.2.3 Source Artifact Persistence 获得单独实施授权。
+- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；下一阶段仅 Task 2.2.4 Dashboard API Design / Implementation Planning 获得规划授权，Dashboard API Implementation 仍未获授权。
 
 ## AI Discovery 后续规划
 
