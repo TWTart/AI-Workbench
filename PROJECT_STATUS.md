@@ -50,17 +50,18 @@
   - Task 2.2.8 Dashboard UI Implementation（Completed / Accepted / Frozen）
   - Phase 2.2 AI Discovery Dashboard v1.0（Completed / Accepted / Frozen）
   - Task 2.3-A Semantic Bundle v2（Completed / Accepted / Frozen）
+  - Task 2.3-B Registry Attribution v2（Completed / Accepted / Frozen）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Phase 2.2 AI Discovery Dashboard v1.0 Completed / Accepted / Frozen；Task 2.3-A Semantic Bundle v2 Completed / Accepted / Frozen
-- Current Task：Task 2.3-B — Registry Attribution v2
-- Task Authorization：AUTHORIZED / NOT STARTED
+- Current Status：Phase 2.2 AI Discovery Dashboard v1.0 Completed / Accepted / Frozen；Task 2.3-A Semantic Bundle v2 and Task 2.3-B Registry Attribution v2 Completed / Accepted / Frozen
+- Current Task：None — awaiting explicit authorization for the next Phase 2.3 Gate
+- Task Authorization：NO NEXT GATE AUTHORIZED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Task 2.3-A Acceptance Governance Sync completed；Task 2.3-B Registry Attribution v2 is the next authorized Gate
+- Current Activity：Task 2.3-B Acceptance Governance Sync completed；no subsequent implementation Gate has been authorized
 - Not Started：
   - Cron
   - Worker
@@ -79,6 +80,17 @@ Task 2.3-A 已冻结：
 - Unknown / unsupported version：fail closed
 - Implementation Commit：`d0e9973d485e2b1a9db229e2fa66980800c71bd6`
 - Original Change Record Commit：`ba572290b75760957f630c57496722a9d6258725`
+
+Task 2.3-B 已冻结：
+
+- Registry Attribution v2 Contract
+- Registry Provenance Model
+- Version Binding Rules
+- Deterministic Serialization Rules
+- Domain-separated SHA-256 Digest Rules
+- v1 Compatibility and unknown/unsupported-version fail-closed behavior
+- Implementation Commit：`3daef132846de58af4708e543c76d6d036d5fc1f`
+- Original Change Record Commit：`c4a0f9a49e510e81fe898515108395fc920aabfe`
 
 Task 2.1.3-H-4 已完成并通过人工确认：
 
@@ -207,7 +219,11 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Governance Ledger：`docs/AI_INTELLIGENCE_PHASE_2_3_CONTRACT_EXTENSION_GOVERNANCE_LEDGER.md`
 - Implementation Commit：`d0e9973d485e2b1a9db229e2fa66980800c71bd6`
 - Original Change Record Commit：`ba572290b75760957f630c57496722a9d6258725`
-- Next Authorized Gate：Task 2.3-B — Registry Attribution v2
-- Task 2.3-B Status：Authorized / Not Started
-- Classifier v2、Snapshot v2 与 Manifest v2：Not Started / Not Authorized in Task 2.3-B
+- Task 2.3-B Registry Attribution v2：Completed / Accepted / Frozen
+- Contract：`docs/AI_INTELLIGENCE_PHASE_2_3_REGISTRY_ATTRIBUTION_V2_CONTRACT.md`
+- Implementation Commit：`3daef132846de58af4708e543c76d6d036d5fc1f`
+- Original Change Record Commit：`c4a0f9a49e510e81fe898515108395fc920aabfe`
+- Frozen in Task 2.3-B：Registry Attribution Contract、Registry Provenance Model、Version Binding、Serialization、Digest 与 v1 Compatibility Rules
+- Next Authorized Gate：None / Pending Human Authorization
+- Registry Signal Mapping、Classifier v2、Snapshot v2 与 Manifest v2：Not Started / Not Authorized
 - Schema、Migration、Database Types、RPC、Persistence API、Preview / Production data：Unchanged / Not Authorized

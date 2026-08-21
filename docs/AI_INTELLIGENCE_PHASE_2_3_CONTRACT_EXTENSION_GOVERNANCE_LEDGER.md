@@ -10,10 +10,11 @@ Date: 2026-08-21
 | --- | --- | --- |
 | Phase 2.3 Contract Extension Design | Completed | Design and governance preparation only |
 | Task 2.3-A Semantic Bundle v2 | Completed / Accepted / Frozen | Semantic Bundle identity, field matrix, ordering, serialization, digest, v1 compatibility, fail-closed rules |
-| Task 2.3-B Registry Attribution v2 | Authorized / Not Started | Attribution contract, Registry v3 attribution mapping and provenance, validation, deterministic serialization/digest integration, compatibility tests, Change Record |
-| Classifier Contract v2 | Not Started / Not Authorized in Task 2.3-B | Requires a separate Gate |
-| Snapshot Contract v2 | Not Started / Not Authorized in Task 2.3-B | Requires a separate Gate |
-| Manifest Contract v2 | Not Started / Not Authorized in Task 2.3-B | Requires a separate Gate |
+| Task 2.3-B Registry Attribution v2 | Completed / Accepted / Frozen | Attribution contract, Registry v3 attribution mapping and provenance, validation, deterministic serialization/digest integration, compatibility tests, Change Record |
+| Registry Signal Mapping v1 | Not Started / Not Authorized | Requires a separate Gate |
+| Classifier Contract v2 | Not Started / Not Authorized | Requires a separate Gate |
+| Snapshot Contract v2 | Not Started / Not Authorized | Requires a separate Gate |
+| Manifest Contract v2 | Not Started / Not Authorized | Requires a separate Gate |
 
 ## Task 2.3-A Traceability
 
@@ -35,17 +36,32 @@ The Implementation Commit above is the value verified from Git history. Historic
 - Historical v1 facts are not rewritten, re-digested, or supplied with invented Attribution.
 - Unknown or unsupported Bundle/domain versions fail closed without fallback or aliasing.
 
-## Task 2.3-B Authorized Boundary
+## Task 2.3-B Traceability
 
-Allowed:
+- Contract: `docs/AI_INTELLIGENCE_PHASE_2_3_REGISTRY_ATTRIBUTION_V2_CONTRACT.md`
+- Implementation Commit: `3daef132846de58af4708e543c76d6d036d5fc1f`
+- Original Change Record Commit: `c4a0f9a49e510e81fe898515108395fc920aabfe`
+- Change Record: `docs/change-records/2.3/task-2.3-b.md`
+- Golden Attribution Digest: `340fd53cbadbe0d75c081d1ab3d7897d7d4467730dab46b2b979f7e01e2fb749`
 
-- Registry Attribution v2 contract;
-- Registry Profile v3 to Attribution mapping;
-- Source Registry Version provenance;
-- Attribution validation;
-- deterministic serialization and digest integration;
-- compatibility tests;
-- Task 2.3-B Change Record.
+The Commit values above were verified from Git history. Historical Commit objects are not rewritten by this acceptance sync.
+
+## Frozen Task 2.3-B Semantics
+
+- Registry Attribution v2 Contract and exact contract identity;
+- Registry v3 provenance and Registry/Profile definition commitments;
+- exact Registry v3 Profile allowlist and frozen declaration order;
+- source Registry, Source Adapter, Source Artifact and execution provenance bindings;
+- Profile/Page/Item attribution, `selectedFrom`, `matchedProfileIds`, and GitHub Repository ID identity rules;
+- deterministic array ordering and canonical serialization;
+- domain-separated lowercase hexadecimal SHA-256 digest and Golden Digest;
+- v1 historical compatibility and unknown/unsupported-version fail-closed behavior.
+
+These rules are append-only and cannot be modified in place. Any semantic change requires a separately authorized new contract version.
+
+## Next Gate
+
+No subsequent implementation Gate is authorized by this acceptance. Registry Signal Mapping v1, Classifier Contract v2, Snapshot Contract v2, and Manifest Contract v2 remain pending separate human authorization.
 
 Not authorized:
 
@@ -72,4 +88,4 @@ Unchanged:
 
 ## Workspace Isolation
 
-The Registry v3 and classifier-compatibility draft changes that predate Task 2.3-A remain outside this governance sync. They must not be staged, modified, reset, stashed, discarded, or included in the Acceptance Commit.
+The Registry v3 and classifier-compatibility draft changes that predate Task 2.3-A remain outside this governance sync. They were not staged, modified, reset, stashed, discarded, merged, or included in the Task 2.3-B Acceptance Commit.

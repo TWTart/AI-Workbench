@@ -1,6 +1,6 @@
 # AI Intelligence Phase 2.3 Registry Attribution v2 Contract
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted / Frozen
 
 Task: 2.3-B — Registry Attribution v2
 

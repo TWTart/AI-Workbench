@@ -132,10 +132,12 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Frozen in Task 2.3-A：Canonical Field Matrix、Canonical Ordering、Canonical Serialization、SHA-256 Digest Rule、v1 Compatibility 与 unknown/unsupported version fail-closed 规则
 - Implementation Commit：`d0e9973d485e2b1a9db229e2fa66980800c71bd6`
 - Original Change Record Commit：`ba572290b75760957f630c57496722a9d6258725`
-- Next Gate：Task 2.3-B — Registry Attribution v2
-- Task 2.3-B：Authorized / Not Started
-- Task 2.3-B 允许：Attribution v2 Contract、Registry v3 Profile Attribution Mapping、Registry Version Provenance、Validation、Deterministic Serialization / Digest Integration、Compatibility Tests 与 Change Record
-- Task 2.3-B 禁止：Classifier/Snapshot/Manifest v2、Schema、Migration、Database Types、RPC、Persistence API 以及 Preview / Production 数据修改
+- Task 2.3-B Registry Attribution v2：Completed / Accepted / Frozen
+- Task 2.3-B Implementation Commit：`3daef132846de58af4708e543c76d6d036d5fc1f`
+- Task 2.3-B Original Change Record Commit：`c4a0f9a49e510e81fe898515108395fc920aabfe`
+- Task 2.3-B 已冻结：Attribution Contract、Registry Provenance、Version Binding、Deterministic Serialization、Digest 与 v1 Compatibility Rules
+- Next Gate：None / Pending Human Authorization
+- Registry Signal Mapping、Classifier v2、Snapshot v2 与 Manifest v2：Not Started / Not Authorized
 - Frozen Boundary：H-0～H-5、B-1～B-6、v1 Contracts、Ranking v1、Owner Isolation、Browser Write Boundary、Release Tags 与 Production Supabase 保持不变
 
 ## AI Discovery 后续规划

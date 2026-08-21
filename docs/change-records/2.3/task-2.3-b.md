@@ -1,6 +1,6 @@
 # Task 2.3-B Development Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted / Frozen
 
 Date: 2026-08-21
 
@@ -180,12 +180,14 @@ Unchanged:
 ## Commit Hash
 
 - Registry Attribution v2 implementation: `3daef132846de58af4708e543c76d6d036d5fc1f`.
-- Original Change Record: the separate documentation commit that adds this file; its immutable hash is reported in the Task 2.3-B Completion Report.
+- Original Change Record: `c4a0f9a49e510e81fe898515108395fc920aabfe`.
+- Acceptance Governance Commit: the documentation commit that records this section; its immutable hash is reported in the Task 2.3-B Acceptance Governance Sync Report.
 
 ## Acceptance Status
 
 - Implementation: Completed.
-- Human acceptance: Pending.
+- Human acceptance: Completed on 2026-08-21.
+- Freeze: Completed for the Registry Attribution v2 Contract, Registry Provenance Model, Version Binding Rules, Serialization Rules, Digest Rules, and v1 Compatibility.
 - No next Gate is started or authorized by this record.
 
 ## Rollback Method
