@@ -44,8 +44,8 @@ function fixture(
 ) {
   const artifactPayload: Json = {
     artifactVersion: "github-ai-source-artifact-v1",
-    sourceIdentifier: "github",
-    sourceVersion: "github-source-adapter-v1",
+    sourceIdentifier: "github-api",
+    sourceVersion: "github-ai-source-adapter-v1",
     registryVersion,
     collectedAt,
     executionContextReference: "11111111-1111-4111-8111-111111111111",

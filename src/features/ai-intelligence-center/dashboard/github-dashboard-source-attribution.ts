@@ -4,6 +4,11 @@ import { createHash } from "node:crypto";
 
 import type { AiDiscoveryCategoryId } from "@/features/ai-intelligence-center/intelligence/projection/ai-discovery-category-taxonomy";
 import { getGithubSearchProfileRegistry } from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry";
+import {
+  GITHUB_AI_SOURCE_ADAPTER_V1_VERSION,
+  GITHUB_AI_SOURCE_IDENTIFIER,
+} from "@/features/ai-intelligence-center/sources/github-source-adapter";
+import { GITHUB_AI_SOURCE_ARTIFACT_V1_VERSION } from "@/features/ai-intelligence-center/sources/github-source-artifact";
 import type { Json } from "@/lib/supabase/database.types";
 
 export type GithubDashboardSourceAttribution = Readonly<{
@@ -195,9 +200,9 @@ export function readGithubDashboardSourceAttribution(
       .digest("hex");
 
     if (
-      payload.artifactVersion !== "github-ai-source-artifact-v1" ||
-      payload.sourceIdentifier !== "github" ||
-      payload.sourceVersion !== "github-source-adapter-v1" ||
+      payload.artifactVersion !== GITHUB_AI_SOURCE_ARTIFACT_V1_VERSION ||
+      payload.sourceIdentifier !== GITHUB_AI_SOURCE_IDENTIFIER ||
+      payload.sourceVersion !== GITHUB_AI_SOURCE_ADAPTER_V1_VERSION ||
       payload.registryVersion !== input.registryVersion ||
       !sameInstant(payload.collectedAt, input.collectedAt) ||
       !Array.isArray(candidates) ||
