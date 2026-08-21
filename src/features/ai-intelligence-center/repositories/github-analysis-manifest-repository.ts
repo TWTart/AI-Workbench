@@ -115,6 +115,16 @@ function requireAnalysisDate(value: unknown, analysisAt: string) {
   return value;
 }
 
+function timestampIdentity(value: string) {
+  const epoch = Date.parse(value);
+
+  if (!Number.isFinite(epoch)) {
+    throw new GithubAiAnalysisManifestPersistenceError();
+  }
+
+  return new Date(epoch).toISOString();
+}
+
 function requireExactCreateFields(input: Record<string, unknown>) {
   if (
     Object.keys(input).length !== runningManifestCreateFields.size ||
@@ -231,9 +241,9 @@ function runningManifestIdentity(record: ManifestRow | ManifestInsert) {
     ranking_version: record.ranking_version,
     weight_version: record.weight_version,
     score_breakdown_version: record.score_breakdown_version,
-    analysis_at: record.analysis_at,
+    analysis_at: timestampIdentity(record.analysis_at),
     analysis_date: record.analysis_date,
-    started_at: record.started_at,
+    started_at: timestampIdentity(record.started_at),
   };
 }
 
@@ -294,7 +304,8 @@ async function requireCompatibleSourceRun(record: ManifestInsert) {
     !run ||
     !allowedStatus ||
     run.finished_at === null ||
-    run.scheduled_for !== record.analysis_at
+    timestampIdentity(run.scheduled_for) !==
+      timestampIdentity(record.analysis_at)
   ) {
     throw new GithubAiAnalysisManifestPersistenceError();
   }

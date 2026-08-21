@@ -577,6 +577,20 @@ describe("GitHub AI running Manifest base repository", () => {
     });
   });
 
+  it("accepts an equivalent PostgreSQL source Run timestamp offset", async () => {
+    api.runs[0] = {
+      ...runRow(runA1, ownerA),
+      scheduled_for: "2026-08-11T00:00:00+00:00",
+    };
+
+    await expect(
+      createRunningGithubAiAnalysisManifest(manifestInput()),
+    ).resolves.toMatchObject({
+      source_ingestion_run_id: runA1,
+      lifecycle_status: "running",
+    });
+  });
+
   it("writes every running Manifest artifact and terminal field as null", async () => {
     const row = await createRunningGithubAiAnalysisManifest(manifestInput());
 
