@@ -144,7 +144,10 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 
 ### Phase 3：Personal Intelligence Engine
 
-- Status：Planning Pending / Not Authorized for Implementation
+- Status：Architecture Planning Completed / Pending Human Review
+- Architecture：`PERSONAL_INTELLIGENCE_ENGINE_PHASE_3_ARCHITECTURE.md`
+- Architecture Status：Proposed / Planning Only
+- Implementation Status：Not Authorized
 - Position：个人 AI Workbench 的统一智能情报引擎，不是企业级数据治理平台
 - Domains：
   - AI Intelligence：AI 工具排行、新项目发现、热门趋势
@@ -153,8 +156,14 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Core Flow：Adapter → Normalization → Metrics → Score → Ranking → Trend → Dashboard
 - Shared Concepts：Entity / Metric / Snapshot / Score / Ranking / Trend
 - Governing Rules：`docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md`
-- Next Activity：Architecture Planning only after explicit human authorization
+- Architecture Decision：统一底层逻辑引擎 + AI / Finance / Creator 独立领域模块
+- Proposed Order：
+  - Phase 3-A：Minimum Shared Engine，以现有 AI 纵向链路验证最小通用契约与 Trend
+  - Phase 3-B：AI Intelligence Completion，完善个人 AI 日报、趋势与机会发现
+  - Phase 3-C：Finance Pilot 优先，其后仅选择一个 Creator 平台进行 Pilot
+- Next Activity：Human Architecture Review
 - Implementation Authorization：None
+- Database / Source / Scheduler / API / UI Authorization：None
 - Prohibited Direction：enterprise governance、multi-tenant permissions、complex lineage/audit、excessive version compatibility、distributed architecture without measured need
 
 ## AI Discovery 后续规划

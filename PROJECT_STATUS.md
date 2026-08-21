@@ -14,7 +14,7 @@
 ## 当前 Personal Intelligence Engine 战略状态
 
 - Product Direction：Personal Intelligence Engine（个人智能情报引擎）
-- Current Phase：Phase 3 Planning Pending / Not Authorized for Implementation
+- Current Phase：Phase 3 Architecture Planning
 - Completed：
   - `ai-intelligence-foundation-v2.1.1`
   - `ai-intelligence-ingestion-engine-v2.1.2`
@@ -54,15 +54,16 @@
   - Task 2.3-B Registry Attribution v2（Completed / Accepted / Frozen）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
 - Current Status：Phase 2.2 Dashboard and Task 2.3-A/B retained and frozen；the enterprise-oriented Phase 2.3 extension route is closed
-- Current Task：None — Personal Intelligence Engine Phase 3 architecture planning awaits explicit authorization
-- Task Authorization：NO NEXT GATE AUTHORIZED
+- Current Task：Personal Intelligence Engine Architecture v1
+- Planning Status：Planning Only / Architecture Draft Completed / Pending Human Review
+- Implementation Authorization：NOT AUTHORIZED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Project direction reset to Personal Intelligence Engine；Task 2.3-C stopped before implementation
+- Current Activity：Phase 3 Architecture v1 completed as a proposed planning document；Task 2.3-C remains stopped before implementation
 - Not Started：
   - Cron
   - Worker
@@ -247,9 +248,14 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 
 ### Phase 3：Personal Intelligence Engine
 
-- Status：Planning Pending / Not Authorized for Implementation
+- Status：Architecture Planning Completed / Pending Human Review
+- Architecture Document：`PERSONAL_INTELLIGENCE_ENGINE_PHASE_3_ARCHITECTURE.md`
+- Document Status：Proposed / Planning Only / Not Authorized for Implementation
 - Purpose：个人 AI Workbench 的数据采集、标准化、指标、评分、排名、趋势和 Dashboard 引擎
 - Domains：AI Intelligence / Finance Intelligence / Creator Intelligence
 - Shared Concepts：Entity / Metric / Snapshot / Score / Ranking / Trend
+- Architecture Decision：统一底层逻辑引擎 + 独立领域模块；先复用冻结 AI 能力，再以真实领域用例验证共享边界
+- Proposed Delivery Order：Phase 3-A Minimum Shared Engine → Phase 3-B AI Intelligence Completion → Phase 3-C Finance Pilot / Creator Pilot
 - Governing Rules：`docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md`
 - Implementation Authorization：None
+- Schema / Migration / Database Types / RPC / Persistence API / API / UI Authorization：None
