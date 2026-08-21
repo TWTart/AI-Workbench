@@ -22,6 +22,8 @@ import {
   type GithubAiRankingExclusion,
 } from "@/features/ai-intelligence-center/intelligence/ranking/github-ai-ranking-engine";
 import type { GithubAiTaxonomyVersion } from "@/features/ai-intelligence-center/intelligence/taxonomy/github-ai-taxonomy-registry";
+import { mapV3ProfilesToClassifierV1Signals } from "@/features/ai-intelligence-center/ingestion/github-search-profile-classifier-compatibility";
+import { GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3_VERSION } from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry-v3";
 import {
   getGithubSearchProfileRegistry,
   type GithubAiSearchProfileId,
@@ -366,11 +368,16 @@ function validateProfileAttribution(
 function validateClassificationReproduction(
   candidate: GithubAiSnapshotCandidate,
   matchedProfileIds: readonly GithubAiSearchProfileId[],
+  searchProfileRegistryVersion: GithubAiSearchProfileRegistryVersion,
 ) {
   const reproduced = classifyGithubAiRepository({
     taxonomyVersion: candidate.classification.taxonomyVersion,
     repository: candidate.repository,
-    matchedProfileIds,
+    matchedProfileIds:
+      searchProfileRegistryVersion ===
+      GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3_VERSION
+        ? mapV3ProfilesToClassifierV1Signals(matchedProfileIds)
+        : matchedProfileIds,
   });
 
   if (
@@ -471,6 +478,7 @@ function createSnapshot(
     const classification = validateClassificationReproduction(
       candidate,
       matchedProfileIds,
+      profileRegistry.version,
     );
     const repositoryFirstSeenAt = requireNormalizedTimestamp(
       candidate.repositoryFirstSeenAt,

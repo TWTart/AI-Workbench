@@ -16,14 +16,21 @@ import {
   GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2_VERSION,
   type GithubAiSearchProfileV2Id,
 } from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry-v2";
+import {
+  GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3,
+  GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3_VERSION,
+  type GithubAiSearchProfileV3Id,
+} from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry-v3";
 
 export type GithubAiSearchProfileRegistryVersion =
   | typeof GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1_VERSION
-  | typeof GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2_VERSION;
+  | typeof GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2_VERSION
+  | typeof GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3_VERSION;
 
 export type GithubAiSearchProfileId =
   | GithubAiSearchProfileV1Id
-  | GithubAiSearchProfileV2Id;
+  | GithubAiSearchProfileV2Id
+  | GithubAiSearchProfileV3Id;
 
 export type GithubSearchProfileRegistryErrorCode =
   | "GITHUB_SEARCH_PROFILE_REGISTRY_CONFIGURATION_ERROR"
@@ -59,6 +66,8 @@ const registries = Object.freeze({
     GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1,
   [GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2_VERSION]:
     GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2,
+  [GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3_VERSION]:
+    GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3,
 });
 
 function requirePositiveInteger(value: number, maximum: number) {
@@ -123,6 +132,7 @@ function validateRegistry(
 
 validateRegistry(GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1);
 validateRegistry(GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2);
+validateRegistry(GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3);
 
 function validateProfileIdsAreAppendOnly() {
   const publishedProfileIds = new Set<string>();

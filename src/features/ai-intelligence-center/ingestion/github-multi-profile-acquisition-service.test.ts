@@ -186,6 +186,48 @@ describe("GithubMultiProfileAcquisitionService", () => {
     ]);
   });
 
+  it("proves v3 high-signal coverage complete only from trusted totals", async () => {
+    const fetchRepositories = vi
+      .fn()
+      .mockResolvedValueOnce(page([snapshot(1)], { totalCount: 1 }))
+      .mockResolvedValueOnce(page([snapshot(2)], { totalCount: 1 }));
+    const service = new GithubMultiProfileAcquisitionService({
+      fetchRepositories,
+    });
+
+    const result = await service.acquire({
+      scheduledFor,
+      registryVersion: "github-ai-search-profiles-v3",
+      profileIds: ["llm-primary-v3", "llm-topic-supplement-v3"],
+    });
+
+    expect(result).toMatchObject({
+      registryVersion: "github-ai-search-profiles-v3",
+      profilesAttempted: 2,
+      pagesRequested: 2,
+      candidatesCount: 2,
+      coverageIncomplete: false,
+      profiles: [
+        {
+          profileId: "llm-primary-v3",
+          stopReason: "TRUSTED_TOTAL_COUNT_REACHED",
+          coverageIncomplete: false,
+        },
+        {
+          profileId: "llm-topic-supplement-v3",
+          stopReason: "TRUSTED_TOTAL_COUNT_REACHED",
+          coverageIncomplete: false,
+        },
+      ],
+    });
+    expect(
+      fetchRepositories.mock.calls.map(([request]) => request.query),
+    ).toEqual([
+      '"large language model" in:name,description stars:>=1500 pushed:>=2025-08-11 archived:false fork:false',
+      "llm in:name,description stars:>=10000 pushed:>=2025-08-11 archived:false fork:false",
+    ]);
+  });
+
   it("does not start the next profile before the current profile completes", async () => {
     let completeFirstRequest: (
       result: GithubRepositoryFetchResult,

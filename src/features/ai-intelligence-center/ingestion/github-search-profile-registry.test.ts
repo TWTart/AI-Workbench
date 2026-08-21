@@ -11,6 +11,7 @@ vi.mock("server-only", () => ({}));
 
 const registryVersion = "github-ai-search-profiles-v1";
 const coverageRegistryVersion = "github-ai-search-profiles-v2";
+const highSignalCoverageRegistryVersion = "github-ai-search-profiles-v3";
 const scheduledFor = "2026-08-11T08:30:00.000Z";
 
 describe("GitHub search profile registry", () => {
@@ -206,6 +207,7 @@ describe("GitHub search profile registry", () => {
     const registries = [
       getGithubSearchProfileRegistry(registryVersion),
       getGithubSearchProfileRegistry(coverageRegistryVersion),
+      getGithubSearchProfileRegistry(highSignalCoverageRegistryVersion),
     ];
 
     for (const registry of registries) {
@@ -296,6 +298,98 @@ describe("GitHub search profile registry", () => {
     expect(result.profiles.map(({ id }) => id)).toEqual([
       "agent-primary-v2",
       "ai-developer-tools-supplement-v2",
+    ]);
+  });
+
+  it("publishes v3 as a distinct append-only high-signal coverage registry", () => {
+    const v1 = getGithubSearchProfileRegistry(registryVersion);
+    const v2 = getGithubSearchProfileRegistry(coverageRegistryVersion);
+    const v3 = getGithubSearchProfileRegistry(
+      highSignalCoverageRegistryVersion,
+    );
+    const publishedIds = new Set(
+      [...v1.profiles, ...v2.profiles].map(({ id }) => id),
+    );
+
+    expect(v3.version).toBe(highSignalCoverageRegistryVersion);
+    expect(v3.profiles).toHaveLength(16);
+    expect(v3.profiles.every(({ id }) => !publishedIds.has(id))).toBe(true);
+    expect(
+      v3.profiles.every(
+        (profile) =>
+          profile.query.includes("in:name,description") &&
+          !profile.query.includes("readme") &&
+          profile.perPage === 100 &&
+          profile.pageLimit === 10 &&
+          profile.resultLimit === 1_000,
+      ),
+    ).toBe(true);
+    expect(new Set(v3.profiles.map(({ id }) => id)).size).toBe(16);
+    expect(Object.isFrozen(v3)).toBe(true);
+    expect(Object.isFrozen(v3.profiles)).toBe(true);
+    expect(
+      v3.profiles.every(
+        (profile) =>
+          Object.isFrozen(profile) && Object.isFrozen(profile.timeWindow),
+      ),
+    ).toBe(true);
+  });
+
+  it("resolves v3 high-signal profiles deterministically", () => {
+    const first = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion: highSignalCoverageRegistryVersion,
+    });
+    const second = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion: highSignalCoverageRegistryVersion,
+    });
+
+    expect(first).toEqual(second);
+    expect(first.registryVersion).toBe(highSignalCoverageRegistryVersion);
+    expect(first.profiles.map(({ id }) => id)).toEqual([
+      "llm-primary-v3",
+      "llm-topic-supplement-v3",
+      "agent-primary-v3",
+      "agentic-ai-supplement-v3",
+      "coding-ai-primary-v3",
+      "code-assistant-supplement-v3",
+      "image-generation-primary-v3",
+      "text-to-image-supplement-v3",
+      "video-generation-primary-v3",
+      "text-to-video-supplement-v3",
+      "audio-ai-primary-v3",
+      "text-to-speech-supplement-v3",
+      "ai-infrastructure-primary-v3",
+      "ml-framework-supplement-v3",
+      "ai-tools-primary-v3",
+      "ai-developer-tools-supplement-v3",
+    ]);
+    expect(first.profiles[0]).toEqual({
+      id: "llm-primary-v3",
+      query:
+        '"large language model" in:name,description stars:>=1500 pushed:>=2025-08-11 archived:false fork:false',
+      sort: "updated",
+      order: "desc",
+      perPage: 100,
+      pageLimit: 10,
+      resultLimit: 1_000,
+    });
+  });
+
+  it("allows a trusted v3 subset while preserving registry order", () => {
+    const result = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion: highSignalCoverageRegistryVersion,
+      profileIds: [
+        "ai-developer-tools-supplement-v3",
+        "agent-primary-v3",
+      ],
+    });
+
+    expect(result.profiles.map(({ id }) => id)).toEqual([
+      "agent-primary-v3",
+      "ai-developer-tools-supplement-v3",
     ]);
   });
 

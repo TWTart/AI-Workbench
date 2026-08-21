@@ -15,6 +15,7 @@ import type {
 } from "@/lib/supabase/database.types";
 import type { GithubAiRankingSnapshot } from "@/features/ai-intelligence-center/intelligence/snapshot/github-ai-ranking-snapshot";
 import type { GithubAiPublicationManifest } from "@/features/ai-intelligence-center/intelligence/manifest/github-ai-publication-manifest";
+import { classifyGithubAiRepository } from "@/features/ai-intelligence-center/intelligence/classification/github-ai-classifier";
 
 vi.mock("server-only", () => ({}));
 
@@ -33,6 +34,8 @@ function request(
     sourceCoverage?: "complete" | "partial";
     repositoryId?: number;
     missingCurrent?: boolean;
+    searchProfileRegistryVersion?: string;
+    matchedProfileIds?: readonly string[];
   }> = {},
 ): GithubAiIntelligencePersistenceIntegrationRequest {
   const id = options.repositoryId ?? 1;
@@ -57,7 +60,9 @@ function request(
     sourceCoverage,
     analysisContext: {
       semanticContractVersion: "github-ai-intelligence-semantics-v1",
-      searchProfileRegistryVersion: "github-ai-search-profiles-v1",
+      searchProfileRegistryVersion:
+        options.searchProfileRegistryVersion ??
+        "github-ai-search-profiles-v1",
       taxonomyVersion: "github-ai-taxonomy-v1",
       classifierVersion: "github-ai-classifier-v1",
       growthVersion: "github-ai-intelligence-semantics-v1",
@@ -87,7 +92,7 @@ function request(
           githubUpdatedAt: analysisAt,
           githubPushedAt: analysisAt,
         },
-        matchedProfileIds: ["coding-ai"],
+        matchedProfileIds: options.matchedProfileIds ?? ["coding-ai"],
         repositoryFirstSeenAt: "2026-08-01T00:00:00.000Z",
         metricsHistory: options.missingCurrent
           ? [baseline]
@@ -383,6 +388,33 @@ function integrationError(error: unknown) {
 }
 
 describe("Task 2.1.3-H-5 intelligence persistence integration", () => {
+  it("maps Registry v3 attribution only at the Classifier v1 input boundary", async () => {
+    const harness = persistenceHarness();
+    const classifyRepository = vi.fn(classifyGithubAiRepository);
+    const service = new GithubAiIntelligencePersistenceIntegrationService({
+      ...harness.dependencies,
+      classifyRepository,
+    });
+
+    await service.run(
+      request({
+        searchProfileRegistryVersion: "github-ai-search-profiles-v3",
+        matchedProfileIds: [
+          "coding-ai-primary-v3",
+          "code-assistant-supplement-v3",
+        ],
+      }),
+    );
+
+    expect(classifyRepository).toHaveBeenCalledWith(
+      expect.objectContaining({ matchedProfileIds: ["coding-ai"] }),
+    );
+    const [snapshot] = [...harness.snapshots.values()];
+    expect(snapshot.search_profile_registry_version).toBe(
+      "github-ai-search-profiles-v3",
+    );
+  });
+
   it("runs the complete deterministic pipeline and publishes with authoritative readback", async () => {
     const harness = persistenceHarness();
     const service = new GithubAiIntelligencePersistenceIntegrationService(

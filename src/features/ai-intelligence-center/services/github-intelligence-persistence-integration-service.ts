@@ -29,6 +29,8 @@ import {
   type GithubAiSnapshotCandidate,
 } from "@/features/ai-intelligence-center/intelligence/snapshot/github-ai-ranking-snapshot";
 import { getGithubAiTaxonomyRegistry } from "@/features/ai-intelligence-center/intelligence/taxonomy/github-ai-taxonomy-registry";
+import { mapV3ProfilesToClassifierV1Signals } from "@/features/ai-intelligence-center/ingestion/github-search-profile-classifier-compatibility";
+import { GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3_VERSION } from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry-v3";
 import { getGithubSearchProfileRegistry } from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry";
 import type {
   NormalizedGithubRepository,
@@ -424,7 +426,13 @@ export class GithubAiIntelligencePersistenceIntegrationService {
           classification = this.dependencies.classifyRepository({
             taxonomyVersion: request.analysisContext.taxonomyVersion,
             repository: candidate.repository,
-            matchedProfileIds: candidate.matchedProfileIds,
+            matchedProfileIds:
+              request.analysisContext.searchProfileRegistryVersion ===
+              GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3_VERSION
+                ? mapV3ProfilesToClassifierV1Signals(
+                    candidate.matchedProfileIds,
+                  )
+                : candidate.matchedProfileIds,
           });
         } catch {
           return stageError("GITHUB_AI_INTEGRATION_CLASSIFICATION_FAILED");
