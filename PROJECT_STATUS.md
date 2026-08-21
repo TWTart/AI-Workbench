@@ -1,6 +1,6 @@
 # AI 工作台项目状态
 
-更新时间：2026-08-13
+更新时间：2026-08-21
 
 ## 当前稳定基线
 
@@ -11,9 +11,9 @@
 - Phase 1（Unified Auth Foundation）：已完成、已合并、已部署并封板
 - Phase 2.1（AI Intelligence Center）：Completed / Frozen，Task 2.1.3-H 已由 `ai-intelligence-ingestion-v2.1.3` 正式冻结
 
-## 当前 Phase 2.2 开发状态
+## 当前 Phase 2.3 开发状态
 
-- Current Phase：Phase 2.2 Architecture / Implementation
+- Current Phase：Phase 2.3 Contract Extension
 - Completed：
   - `ai-intelligence-foundation-v2.1.1`
   - `ai-intelligence-ingestion-engine-v2.1.2`
@@ -49,23 +49,36 @@
   - Task 2.2.7 Dashboard API Implementation（Completed / Accepted）
   - Task 2.2.8 Dashboard UI Implementation（Completed / Accepted / Frozen）
   - Phase 2.2 AI Discovery Dashboard v1.0（Completed / Accepted / Frozen）
+  - Task 2.3-A Semantic Bundle v2（Completed / Accepted / Frozen）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Task 2.1.3-H Completed / Frozen；Phase 2.2 Architecture Completed / Proposed；Task 2.2.1、Task 2.2.2-P1 Migration、Claim Control Plane、Scheduler Runtime、Pipeline Execution、Task 2.2.3 与 Task 2.2.6～2.2.8 Completed / Accepted；Phase 2.2 AI Discovery Dashboard v1.0 Completed / Accepted / Frozen
-- Current Task：None；等待人工规划与授权下一 Gate
-- Task Authorization：NO NEXT GATE AUTHORIZED
+- Current Status：Phase 2.2 AI Discovery Dashboard v1.0 Completed / Accepted / Frozen；Task 2.3-A Semantic Bundle v2 Completed / Accepted / Frozen
+- Current Task：Task 2.3-B — Registry Attribution v2
+- Task Authorization：AUTHORIZED / NOT STARTED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：AI Intelligence Dashboard v1.0 Release Candidate approved；Phase 2.2 AI Discovery Dashboard v1.0 frozen under `ai-intelligence-dashboard-v1.0`
+- Current Activity：Task 2.3-A Acceptance Governance Sync completed；Task 2.3-B Registry Attribution v2 is the next authorized Gate
 - Not Started：
   - Cron
   - Worker
   - Queue
   - Pipeline Coordinator
   - Legacy Backfill
+
+Task 2.3-A 已冻结：
+
+- Semantic Bundle v2：`github-ai-semantic-bundle-v2`
+- Canonical Field Matrix
+- Canonical Ordering
+- Canonical Serialization：`github-ai-canonical-json-v1`
+- Digest Algorithm：SHA-256，64 位小写十六进制
+- v1 Compatibility：历史数据不改写、不重算 Digest、不补造 Attribution
+- Unknown / unsupported version：fail closed
+- Implementation Commit：`d0e9973d485e2b1a9db229e2fa66980800c71bd6`
+- Original Change Record Commit：`ba572290b75760957f630c57496722a9d6258725`
 
 Task 2.1.3-H-4 已完成并通过人工确认：
 
@@ -185,3 +198,16 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Category Projection Taxonomy v1、Classifier v1 与 Projection v1 保持不变；Dashboard API 只读、Owner-only 边界与 Dashboard UI read-only 消费边界已验收。
 - Phase 2.2 AI Discovery Dashboard v1.0 已完成、通过人工验收并正式冻结；Cron、Worker、Queue、Pipeline Coordinator 与自动调度仍未授权。
 - Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；当前没有下一 Gate 获得授权。
+
+### Phase 2.3：AI Intelligence Contract Extension
+
+- Phase 2.3 Contract Extension Design：Completed
+- Task 2.3-A Semantic Bundle v2：Completed / Accepted / Frozen
+- Contract：`docs/AI_INTELLIGENCE_PHASE_2_3_SEMANTIC_BUNDLE_V2_CONTRACT.md`
+- Governance Ledger：`docs/AI_INTELLIGENCE_PHASE_2_3_CONTRACT_EXTENSION_GOVERNANCE_LEDGER.md`
+- Implementation Commit：`d0e9973d485e2b1a9db229e2fa66980800c71bd6`
+- Original Change Record Commit：`ba572290b75760957f630c57496722a9d6258725`
+- Next Authorized Gate：Task 2.3-B — Registry Attribution v2
+- Task 2.3-B Status：Authorized / Not Started
+- Classifier v2、Snapshot v2 与 Manifest v2：Not Started / Not Authorized in Task 2.3-B
+- Schema、Migration、Database Types、RPC、Persistence API、Preview / Production data：Unchanged / Not Authorized

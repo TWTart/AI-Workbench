@@ -1,6 +1,6 @@
 # AI Workbench Roadmap
 
-更新时间：2026-08-13
+更新时间：2026-08-21
 
 ## 当前稳定版本
 
@@ -124,6 +124,19 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Dashboard UI Implementation：Completed / Accepted / Frozen；只读消费 Task 2.2.7 Dashboard API。
 - Cron、Worker、Queue 与 Pipeline Coordinator：Not Started / Not Authorized。
 - Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；当前没有下一 Gate 获得授权。
+
+### Phase 2.3：AI Intelligence Contract Extension
+
+- Contract Extension Design：Completed
+- Task 2.3-A Semantic Bundle v2：Completed / Accepted / Frozen
+- Frozen in Task 2.3-A：Canonical Field Matrix、Canonical Ordering、Canonical Serialization、SHA-256 Digest Rule、v1 Compatibility 与 unknown/unsupported version fail-closed 规则
+- Implementation Commit：`d0e9973d485e2b1a9db229e2fa66980800c71bd6`
+- Original Change Record Commit：`ba572290b75760957f630c57496722a9d6258725`
+- Next Gate：Task 2.3-B — Registry Attribution v2
+- Task 2.3-B：Authorized / Not Started
+- Task 2.3-B 允许：Attribution v2 Contract、Registry v3 Profile Attribution Mapping、Registry Version Provenance、Validation、Deterministic Serialization / Digest Integration、Compatibility Tests 与 Change Record
+- Task 2.3-B 禁止：Classifier/Snapshot/Manifest v2、Schema、Migration、Database Types、RPC、Persistence API 以及 Preview / Production 数据修改
+- Frozen Boundary：H-0～H-5、B-1～B-6、v1 Contracts、Ranking v1、Owner Isolation、Browser Write Boundary、Release Tags 与 Production Supabase 保持不变
 
 ## AI Discovery 后续规划
 

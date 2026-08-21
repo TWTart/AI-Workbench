@@ -1,6 +1,6 @@
 # Task 2.3-A Development Change Record
 
-Status: Completed / Pending Human Acceptance
+Status: Completed / Accepted / Frozen
 
 Date: 2026-08-21
 
@@ -116,6 +116,13 @@ Historical v1 contracts and data remain unchanged:
 ## Commit Hash
 
 - Semantic Bundle v2 contract implementation: `d0e9973d485e2b1a9db229e2fa66980800c71bd6`
+- Original Change Record: `ba572290b75760957f630c57496722a9d6258725`
+
+## Acceptance
+
+Task 2.3-A was accepted on 2026-08-21. The Semantic Bundle v2 identity, Canonical Field Matrix, Canonical Ordering, Canonical Serialization, SHA-256 Digest Rule, v1 Compatibility, and unknown/unsupported-version fail-closed behavior are frozen.
+
+The next authorized Gate is Task 2.3-B — Registry Attribution v2 (`Authorized / Not Started`). This acceptance does not authorize Classifier v2, Snapshot v2, Manifest v2, Schema, Migration, Database Types, RPC, Persistence API, or Preview/Production data changes.
 
 ## Rollback Method
 
