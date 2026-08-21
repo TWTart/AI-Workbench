@@ -280,6 +280,30 @@ describe("GitHub AI Personal daily refresh", () => {
     });
   });
 
+  it("preserves only a safe Artifact diagnostic code on persistence failure", async () => {
+    const { dependencies } = harness();
+    dependencies.persistSourceArtifact.mockRejectedValueOnce(
+      Object.assign(new Error("database password=secret"), {
+        code: "GITHUB_AI_SOURCE_ARTIFACT_INVALID_INPUT",
+      }),
+    );
+    const service = new GithubAiPersonalDailyRefreshService(dependencies);
+
+    let thrown: unknown;
+    try {
+      await service.execute({ scheduledFor });
+    } catch (error) {
+      thrown = error;
+    }
+
+    expect(thrown).toMatchObject({
+      code: "GITHUB_AI_DAILY_REFRESH_PERSISTENCE_FAILED",
+      diagnosticCode: "GITHUB_AI_SOURCE_ARTIFACT_INVALID_INPUT",
+    });
+    expect(JSON.stringify(thrown)).not.toContain("password");
+    expect(JSON.stringify(thrown)).not.toContain("secret");
+  });
+
   it("fails the Claim and sanitizes an upstream acquisition error", async () => {
     const { dependencies, runtime } = harness();
     dependencies.acquireSource.mockRejectedValueOnce(

@@ -177,6 +177,20 @@ function now(dependencies: DailyRefreshDependencies) {
   return value.toISOString();
 }
 
+function safeDiagnosticCode(error: unknown) {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    typeof error.code === "string" &&
+    /^GITHUB_AI_[A-Z0-9_]+$/.test(error.code)
+  ) {
+    return error.code;
+  }
+
+  return undefined;
+}
+
 function completionInput(
   source: Awaited<ReturnType<typeof acquireGithubIntelligenceSource>>,
   repositoriesPersisted: number,
@@ -230,7 +244,7 @@ export class GithubAiPersonalDailyRefreshService {
           diagnosticCode:
             error instanceof GithubAiSchedulerRuntimeError
               ? error.code
-              : undefined,
+              : safeDiagnosticCode(error),
         },
       );
     }
@@ -438,6 +452,7 @@ export class GithubAiPersonalDailyRefreshService {
           claimId: active.claimId,
           runId: run?.id,
           manifestId,
+          diagnosticCode: safeDiagnosticCode(error),
           recoveryRequired,
         },
       );

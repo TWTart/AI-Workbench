@@ -37,7 +37,7 @@ function safeRefreshFailure(error: unknown) {
       diagnosticCode:
         "diagnosticCode" in error &&
         typeof error.diagnosticCode === "string" &&
-        /^GITHUB_AI_SCHEDULER_[A-Z0-9_]+$/.test(error.diagnosticCode)
+        /^GITHUB_AI_[A-Z0-9_]+$/.test(error.diagnosticCode)
           ? error.diagnosticCode
           : null,
       recoveryRequired:
