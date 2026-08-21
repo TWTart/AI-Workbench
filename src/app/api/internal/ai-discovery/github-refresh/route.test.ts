@@ -1,22 +1,29 @@
 import "server-only";
 
 import { NextRequest } from "next/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET } from "@/app/api/internal/ai-discovery/github-refresh/route";
-import { refreshGitHubDiscoveryRanking } from "@/features/ai-discovery-center/services/github-discovery-service";
-import type { AiDiscoveryRankingData } from "@/features/ai-discovery-center/types/github-project";
+import { runGithubAiPersonalDailyRefresh } from "@/features/ai-intelligence-center/services/github-personal-daily-refresh-service";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/features/ai-discovery-center/services/github-discovery-service", () => ({
-  refreshGitHubDiscoveryRanking: vi.fn(),
+vi.mock("@/features/ai-intelligence-center/services/github-personal-daily-refresh-service", () => ({
+  runGithubAiPersonalDailyRefresh: vi.fn(),
 }));
 
 const cronSecret = "correct-cron-secret";
-const ranking: AiDiscoveryRankingData = {
-  label: "AI Discovery Ranking",
-  snapshotDate: "2026-08-09",
-  projects: [],
+const refreshResult = {
+  refreshVersion: "github-ai-personal-daily-refresh-v1" as const,
+  disposition: "executed" as const,
+  scheduledFor: "2026-08-21T00:00:00.000Z",
+  claimId: "11111111-1111-4111-8111-111111111111",
+  executionId: "11111111-1111-4111-8111-111111111111",
+  ingestionRunId: "22222222-2222-4222-8222-222222222222",
+  coverageStatus: "complete" as const,
+  lifecycleStatus: "published" as const,
+  snapshotId: "33333333-3333-4333-8333-333333333333",
+  snapshotDigest: "a".repeat(64),
+  manifestId: "44444444-4444-4444-8444-444444444444",
 };
 
 function request(headers?: HeadersInit) {
@@ -29,8 +36,14 @@ function request(headers?: HeadersInit) {
 describe("GET /api/internal/ai-discovery/github-refresh", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-08-21T03:00:00.000Z"));
     vi.stubEnv("CRON_SECRET", cronSecret);
-    vi.mocked(refreshGitHubDiscoveryRanking).mockResolvedValue(ranking);
+    vi.mocked(runGithubAiPersonalDailyRefresh).mockResolvedValue(refreshResult);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it.each([
@@ -51,10 +64,10 @@ describe("GET /api/internal/ai-discovery/github-refresh", () => {
       error: "Cron authorization failed.",
     });
     expect(JSON.stringify(body)).not.toContain(cronSecret);
-    expect(refreshGitHubDiscoveryRanking).not.toHaveBeenCalled();
+    expect(runGithubAiPersonalDailyRefresh).not.toHaveBeenCalled();
   });
 
-  it("allows the exact Cron secret to execute the legacy refresh", async () => {
+  it("allows the exact Cron secret to execute the personal daily refresh", async () => {
     const response = await GET(
       request({
         authorization: `Bearer ${cronSecret}`,
@@ -65,8 +78,10 @@ describe("GET /api/internal/ai-discovery/github-refresh", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
-    expect(await response.json()).toEqual({ data: ranking });
-    expect(refreshGitHubDiscoveryRanking).toHaveBeenCalledOnce();
+    expect(await response.json()).toEqual({ data: refreshResult });
+    expect(runGithubAiPersonalDailyRefresh).toHaveBeenCalledWith(
+      "2026-08-21T00:00:00.000Z",
+    );
   });
 
   it("fails closed when the server-side Cron secret is unavailable", async () => {
@@ -79,6 +94,24 @@ describe("GET /api/internal/ai-discovery/github-refresh", () => {
       code: "CRON_AUTH_UNAVAILABLE",
       error: "Cron authentication is unavailable.",
     });
-    expect(refreshGitHubDiscoveryRanking).not.toHaveBeenCalled();
+    expect(runGithubAiPersonalDailyRefresh).not.toHaveBeenCalled();
+  });
+
+  it("sanitizes daily refresh failures", async () => {
+    vi.mocked(runGithubAiPersonalDailyRefresh).mockRejectedValueOnce(
+      new Error("database password=secret Authorization: token"),
+    );
+
+    const response = await GET(
+      request({ authorization: `Bearer ${cronSecret}` }),
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(502);
+    expect(body).toEqual({
+      code: "AI_DISCOVERY_DAILY_REFRESH_FAILED",
+      error: "AI 项目排行榜每日刷新暂时不可用。",
+    });
+    expect(JSON.stringify(body)).not.toContain("secret");
   });
 });

@@ -1,13 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { refreshGitHubDiscoveryRanking } from "@/features/ai-discovery-center/services/github-discovery-service";
-import type { AiDiscoveryApiResponse } from "@/features/ai-discovery-center/types/github-project";
+import { runGithubAiPersonalDailyRefresh } from "@/features/ai-intelligence-center/services/github-personal-daily-refresh-service";
 import { authorizeCronRequest } from "@/lib/auth/cron";
 
 export const dynamic = "force-dynamic";
 
-function jsonResponse(body: AiDiscoveryApiResponse, status = 200) {
-  return NextResponse.json<AiDiscoveryApiResponse>(body, {
+function jsonResponse(body: unknown, status = 200) {
+  return NextResponse.json(body, {
     status,
     headers: { "Cache-Control": "no-store" },
   });
@@ -21,10 +20,16 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const data = await refreshGitHubDiscoveryRanking();
+    const scheduledFor = `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`;
+    const data = await runGithubAiPersonalDailyRefresh(scheduledFor);
     return jsonResponse({ data });
   } catch {
-    console.error("AI Discovery Ranking refresh failed.");
-    return jsonResponse({ error: "AI 项目发现刷新服务暂时不可用，请稍后重试。" }, 502);
+    return jsonResponse(
+      {
+        code: "AI_DISCOVERY_DAILY_REFRESH_FAILED",
+        error: "AI 项目排行榜每日刷新暂时不可用。",
+      },
+      502,
+    );
   }
 }
