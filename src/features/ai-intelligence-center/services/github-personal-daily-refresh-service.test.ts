@@ -14,6 +14,7 @@ const runId = "22222222-2222-4222-8222-222222222222";
 const snapshotId = "33333333-3333-4333-8333-333333333333";
 const manifestId = "44444444-4444-4444-8444-444444444444";
 const analysisAt = scheduledFor;
+const acquisitionObservedAt = "2026-08-21T03:00:00.000Z";
 
 function clock() {
   let second = 0;
@@ -91,7 +92,7 @@ function source() {
           stars: 5_000,
           forks: 400,
           openIssues: 20,
-          observedAt: analysisAt,
+          observedAt: acquisitionObservedAt,
         },
         selectedFrom: {
           profileId: "agent-primary-v3",
@@ -231,8 +232,31 @@ describe("GitHub AI Personal daily refresh", () => {
       expect.objectContaining({
         sourceIngestionRunId: runId,
         sourceCoverage: "complete",
+        candidates: [
+          expect.objectContaining({
+            metricsHistory: [
+              expect.objectContaining({ observedAt: analysisAt }),
+            ],
+          }),
+        ],
       }),
     );
+    expect(dependencies.persistSourceArtifact).toHaveBeenCalledWith(
+      expect.objectContaining({
+        repositoryCandidates: [
+          expect.objectContaining({
+            currentMetrics: expect.objectContaining({
+              observedAt: analysisAt,
+            }),
+          }),
+        ],
+      }),
+    );
+    expect(dependencies.persistAcquisition).toHaveBeenCalledWith([
+      expect.objectContaining({
+        metrics: expect.objectContaining({ observedAt: analysisAt }),
+      }),
+    ]);
     expect(runtime.completeExecution).toHaveBeenCalledOnce();
     expect(runtime.failExecution).not.toHaveBeenCalled();
   });

@@ -209,6 +209,27 @@ function completionInput(
   };
 }
 
+function normalizeDailyObservationTime(
+  source: Awaited<ReturnType<typeof acquireGithubIntelligenceSource>>,
+) {
+  const observedAt = source.analysisContext.analysisAt;
+
+  return Object.freeze({
+    ...source,
+    repositoryCandidates: Object.freeze(
+      source.repositoryCandidates.map((candidate) =>
+        Object.freeze({
+          ...candidate,
+          currentMetrics: Object.freeze({
+            ...candidate.currentMetrics,
+            observedAt,
+          }),
+        }),
+      ),
+    ),
+  });
+}
+
 function dailyResult(
   result: Omit<GithubAiPersonalDailyRefreshResult, "refreshVersion">,
 ): GithubAiPersonalDailyRefreshResult {
@@ -299,18 +320,20 @@ export class GithubAiPersonalDailyRefreshService {
         scheduled_for: scheduledFor,
         started_at: active.startedAt,
       });
-      source = await this.dependencies.acquireSource({
-        registryVersion: GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3.version,
-        profileIds: GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3.profiles.map(
-          ({ id }) => id,
-        ),
-        analysisContext: {
-          scheduledFor,
-          analysisAt: scheduledFor,
-          analysisDate: scheduledFor.slice(0, 10),
-        },
-        executionMetadata: { executionId: active.executionId },
-      });
+      source = normalizeDailyObservationTime(
+        await this.dependencies.acquireSource({
+          registryVersion: GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3.version,
+          profileIds: GITHUB_AI_SEARCH_PROFILE_REGISTRY_V3.profiles.map(
+            ({ id }) => id,
+          ),
+          analysisContext: {
+            scheduledFor,
+            analysisAt: scheduledFor,
+            analysisDate: scheduledFor.slice(0, 10),
+          },
+          executionMetadata: { executionId: active.executionId },
+        }),
+      );
 
       failureCode = "GITHUB_AI_DAILY_REFRESH_PERSISTENCE_FAILED";
       await this.dependencies.persistSourceArtifact(source);
