@@ -303,6 +303,25 @@ describe("AI Discovery Category Ranking Projection", () => {
     fetchSpy.mockRestore();
   });
 
+  it("normalizes an equivalent PostgreSQL timestamp offset for Dashboard output", () => {
+    const fixture = snapshotFixture(agentSpecs(1));
+    const evidence = [
+      {
+        ...fixture.evidence[0],
+        githubUpdatedAt: "2026-08-13T00:00:00+00:00",
+      },
+    ];
+    const result = buildAiDiscoveryCategoryProjection(
+      projectionInput(fixture.snapshot, evidence),
+    );
+    const agent = result.categories.find(
+      ({ categoryId }) => categoryId === "agent",
+    );
+
+    expect(agent?.repositories[0].repositoryUpdatedAt).toBe(analysisAt);
+    expect(evidence[0].githubUpdatedAt).toBe("2026-08-13T00:00:00+00:00");
+  });
+
   it("does not rank Source evidence that has no persisted Snapshot score", () => {
     const fixture = snapshotFixture(agentSpecs(1));
     const extra: AiDiscoveryProjectionRepositoryEvidence = {

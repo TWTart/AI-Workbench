@@ -235,6 +235,11 @@ function validateEvidence(
   evidence: AiDiscoveryProjectionRepositoryEvidence,
   analysisAt: string,
 ) {
+  const githubUpdatedAtEpoch =
+    typeof evidence?.githubUpdatedAt === "string"
+      ? Date.parse(evidence.githubUpdatedAt)
+      : Number.NaN;
+
   if (
     !isRecord(evidence) ||
     !Number.isSafeInteger(evidence.githubRepositoryId) ||
@@ -251,8 +256,7 @@ function validateEvidence(
     !Array.isArray(evidence.topics) ||
     (evidence.metadata !== undefined && !Array.isArray(evidence.metadata)) ||
     typeof evidence.githubUpdatedAt !== "string" ||
-    new Date(evidence.githubUpdatedAt).toISOString() !==
-      evidence.githubUpdatedAt ||
+    !Number.isFinite(githubUpdatedAtEpoch) ||
     evidence.observedAt !== analysisAt
   ) {
     return invalidInput();
@@ -261,7 +265,10 @@ function validateEvidence(
   requireRepositoryUrl(evidence.repositoryUrl);
   requireNonNegativeInteger(evidence.stars);
   requireNonNegativeInteger(evidence.forks);
-  return evidence;
+  return Object.freeze({
+    ...evidence,
+    githubUpdatedAt: new Date(githubUpdatedAtEpoch).toISOString(),
+  });
 }
 
 function evidenceByRepository(
