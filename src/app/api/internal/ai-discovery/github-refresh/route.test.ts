@@ -98,6 +98,7 @@ describe("GET /api/internal/ai-discovery/github-refresh", () => {
   });
 
   it("sanitizes daily refresh failures", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(runGithubAiPersonalDailyRefresh).mockRejectedValueOnce(
       new Error("database password=secret Authorization: token"),
     );
@@ -113,5 +114,10 @@ describe("GET /api/internal/ai-discovery/github-refresh", () => {
       error: "AI 项目排行榜每日刷新暂时不可用。",
     });
     expect(JSON.stringify(body)).not.toContain("secret");
+    expect(consoleError).toHaveBeenCalledWith(
+      "AI Discovery daily refresh failed.",
+      { code: "AI_DISCOVERY_DAILY_REFRESH_UNEXPECTED_FAILURE" },
+    );
+    expect(JSON.stringify(consoleError.mock.calls)).not.toContain("password");
   });
 });
