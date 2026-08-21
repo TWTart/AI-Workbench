@@ -10,6 +10,11 @@ const countFormatter = new Intl.NumberFormat("zh-CN", {
 });
 
 const preciseFormatter = new Intl.NumberFormat("zh-CN");
+const updatedAtFormatter = new Intl.DateTimeFormat("zh-CN", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Asia/Shanghai",
+});
 
 function RankBadge({ rank }: Readonly<{ rank: number }>) {
   const podium = rank <= 3;
@@ -49,13 +54,14 @@ function RepositoryIdentity({ item }: Readonly<{ item: DashboardRankingItem }>) 
 export function DashboardRankingList({ rankings }: DashboardRankingListProps) {
   return (
     <div>
-      <div className="hidden grid-cols-[3.5rem_minmax(16rem,2fr)_minmax(5rem,.65fr)_minmax(5rem,.65fr)_minmax(6rem,.8fr)_minmax(6rem,.7fr)_minmax(6.5rem,.8fr)] items-center gap-4 border-b border-white/[0.07] px-4 pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-600 lg:grid">
+      <div className="hidden grid-cols-[3.5rem_minmax(15rem,2fr)_repeat(2,minmax(4.5rem,.55fr))_minmax(5rem,.65fr)_minmax(6rem,.65fr)_minmax(8rem,.85fr)_minmax(6.5rem,.75fr)] items-center gap-3 border-b border-white/[0.07] px-4 pb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-600 lg:grid">
         <span>排名</span>
         <span>项目</span>
         <span>Stars</span>
         <span>Forks</span>
         <span>语言</span>
         <span>Score</span>
+        <span>GitHub 更新</span>
         <span>快照日期</span>
       </div>
 
@@ -65,7 +71,7 @@ export function DashboardRankingList({ rankings }: DashboardRankingListProps) {
             className="group px-1 py-4 transition hover:bg-white/[0.025] sm:px-4"
             key={`${item.category}-${item.rank}-${item.repositoryUrl}`}
           >
-            <div className="hidden grid-cols-[3.5rem_minmax(16rem,2fr)_minmax(5rem,.65fr)_minmax(5rem,.65fr)_minmax(6rem,.8fr)_minmax(6rem,.7fr)_minmax(6.5rem,.8fr)] items-center gap-4 lg:grid">
+            <div className="hidden grid-cols-[3.5rem_minmax(15rem,2fr)_repeat(2,minmax(4.5rem,.55fr))_minmax(5rem,.65fr)_minmax(6rem,.65fr)_minmax(8rem,.85fr)_minmax(6.5rem,.75fr)] items-center gap-3 lg:grid">
               <RankBadge rank={item.rank} />
               <RepositoryIdentity item={item} />
               <span className="font-mono text-xs text-zinc-300" title={preciseFormatter.format(item.stars)}>
@@ -78,6 +84,9 @@ export function DashboardRankingList({ rankings }: DashboardRankingListProps) {
               <span className="font-mono text-sm font-semibold text-cyan-200">
                 {item.score.toFixed(2)}
               </span>
+              <time className="font-mono text-[10px] text-zinc-500" dateTime={item.repositoryUpdatedAt}>
+                {updatedAtFormatter.format(new Date(item.repositoryUpdatedAt))}
+              </time>
               <span className="font-mono text-[11px] text-zinc-500">{item.snapshotDate}</span>
             </div>
 
@@ -99,7 +108,10 @@ export function DashboardRankingList({ rankings }: DashboardRankingListProps) {
                     {item.language || "未标注"}
                   </span>
                 </div>
-                <p className="mt-2 font-mono text-[10px] text-zinc-600">快照 {item.snapshotDate}</p>
+                <p className="mt-2 font-mono text-[10px] leading-5 text-zinc-600">
+                  GitHub 更新 {updatedAtFormatter.format(new Date(item.repositoryUpdatedAt))}<br />
+                  快照 {item.snapshotDate}
+                </p>
               </div>
             </div>
           </article>

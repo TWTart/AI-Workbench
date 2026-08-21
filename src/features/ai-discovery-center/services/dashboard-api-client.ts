@@ -43,6 +43,15 @@ function isDate(value: unknown): value is string {
   );
 }
 
+function isTimestamp(value: unknown): value is string {
+  if (typeof value !== "string") {
+    return false;
+  }
+
+  const epoch = Date.parse(value);
+  return Number.isFinite(epoch) && new Date(epoch).toISOString() === value;
+}
+
 function boundedString(value: unknown, maximumLength: number) {
   return typeof value === "string" && value.length <= maximumLength;
 }
@@ -72,6 +81,7 @@ function rankingItem(
     Number.isSafeInteger(value.forks) &&
     (value.forks as number) >= 0 &&
     (value.language === null || boundedString(value.language, 100)) &&
+    isTimestamp(value.repositoryUpdatedAt) &&
     value.category === category &&
     typeof value.score === "number" &&
     Number.isFinite(value.score) &&

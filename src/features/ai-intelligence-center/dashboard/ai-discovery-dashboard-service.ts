@@ -190,6 +190,7 @@ function rankingResponse(
           stars: repository.stars,
           forks: repository.forks,
           language: repository.language,
+          repositoryUpdatedAt: repository.repositoryUpdatedAt,
           category: category.categoryId,
           score: repository.persistedScore,
           snapshotDate: projection.analysisDate,

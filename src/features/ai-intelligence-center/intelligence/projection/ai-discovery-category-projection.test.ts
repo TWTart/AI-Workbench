@@ -116,6 +116,7 @@ function fixtureCandidate(
       metadata: Object.freeze([]),
       stars: currentMetrics.stars,
       forks: currentMetrics.forks,
+      githubUpdatedAt: repository.githubUpdatedAt,
       observedAt: currentMetrics.observedAt,
     }),
   });
@@ -314,6 +315,7 @@ describe("AI Discovery Category Ranking Projection", () => {
       metadata: [],
       stars: 999_999,
       forks: 50_000,
+      githubUpdatedAt: analysisAt,
       observedAt: analysisAt,
     };
     const result = buildAiDiscoveryCategoryProjection(

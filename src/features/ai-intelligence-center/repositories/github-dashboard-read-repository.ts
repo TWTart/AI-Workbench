@@ -338,7 +338,7 @@ async function findRepositoryRows(ownerId: string, repositoryIds: readonly numbe
     const chunk = repositoryIds.slice(offset, offset + repositoryChunkSize);
     const { data, error } = await client
       .from("github_ai_repositories")
-      .select("id,owner_id,github_repository_id,repository_name,html_url,description,language,github_topics")
+      .select("id,owner_id,github_repository_id,repository_name,html_url,description,language,github_topics,github_updated_at")
       .eq("owner_id", ownerId)
       .in("github_repository_id", chunk);
 
@@ -387,6 +387,7 @@ export async function getAiDiscoveryDashboardProjectionEvidence(
         topics: Object.freeze([...row.github_topics]),
         stars: metrics.stars,
         forks: metrics.forks,
+        githubUpdatedAt: row.github_updated_at,
         observedAt: metrics.observedAt,
       });
     });

@@ -28,6 +28,7 @@ export type AiDiscoveryProjectionRepositoryEvidence = Readonly<{
   metadata?: readonly string[];
   stars: number;
   forks: number;
+  githubUpdatedAt: string;
   observedAt: string;
 }>;
 
@@ -60,6 +61,7 @@ export type AiDiscoveryProjectedRepository = Readonly<{
   language: string | null;
   stars: number;
   forks: number;
+  repositoryUpdatedAt: string;
   sourceCategory: string;
   sourceRank: number;
   persistedScore: number;
@@ -248,6 +250,9 @@ function validateEvidence(
         evidence.language.length > 100)) ||
     !Array.isArray(evidence.topics) ||
     (evidence.metadata !== undefined && !Array.isArray(evidence.metadata)) ||
+    typeof evidence.githubUpdatedAt !== "string" ||
+    new Date(evidence.githubUpdatedAt).toISOString() !==
+      evidence.githubUpdatedAt ||
     evidence.observedAt !== analysisAt
   ) {
     return invalidInput();
@@ -328,6 +333,7 @@ function projectedRepository(
     language: prepared.evidence.language,
     stars: prepared.evidence.stars,
     forks: prepared.evidence.forks,
+    repositoryUpdatedAt: prepared.evidence.githubUpdatedAt,
     sourceCategory: prepared.source.sourceCategory,
     sourceRank: prepared.source.repository.rank,
     persistedScore: prepared.source.repository.score,

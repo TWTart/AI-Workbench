@@ -21,6 +21,7 @@ const rankingResponse = {
       stars: 5000,
       forks: 400,
       language: "TypeScript",
+      repositoryUpdatedAt: "2026-08-12T23:30:00.000Z",
       category: "agent",
       score: 88.25,
       snapshotDate: "2026-08-13",

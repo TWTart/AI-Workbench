@@ -45,6 +45,7 @@ export type AiDiscoveryDashboardRankingItem = Readonly<{
   stars: number;
   forks: number;
   language: string | null;
+  repositoryUpdatedAt: string;
   category: AiDiscoveryCategoryId;
   score: number;
   snapshotDate: string;
