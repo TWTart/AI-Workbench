@@ -16,9 +16,10 @@
 
 ### 3. AI Discovery Center
 
-- 状态：v1.0 已封板
-- Tag：`ai-discovery-v1.0`
-- 当前能力：GitHub AI 项目发现、每日候选池快照、Star 增长、统一排名算法、Top 10 展示和 Vercel Cron 更新
+- 状态：AI Intelligence Center Personal v1.0 Completed / Accepted / Frozen
+- 历史 Tag：`ai-discovery-v1.0`、`ai-intelligence-dashboard-v1.0`
+- 最终 Tag：`ai-intelligence-center-personal-v1.0`
+- 当前能力：Owner-only GitHub AI 八分类排行、每类 Top 10、每日 Published Snapshot、历史 Snapshot、基础排名变化和 Vercel Cron 更新
 
 ### 4. Platform Auth Foundation
 
@@ -56,9 +57,8 @@
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：AI Intelligence Dashboard v1.0 Release Candidate approved；Phase 2.2 AI Discovery Dashboard v1.0 frozen under `ai-intelligence-dashboard-v1.0`
+- Current Activity：AI Intelligence Center Personal v1.0 Production acceptance passed and final freeze completed
 - Not Started：
-  - Cron
   - Worker
   - Queue
   - Pipeline Coordinator
@@ -72,7 +72,7 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 
 - Architecture：Completed / Proposed
 - Architecture Document：`AI_INTELLIGENCE_PHASE_2_2_ARCHITECTURE.md`
-- Implementation：In Progress
+- Implementation：Completed / Accepted / Frozen
 - Task 2.2.1 GitHub Source Adapter：Completed / Accepted
 - Task 2.2.1 Implementation Commit：`96258452a1b83afb14fdeb56b9de366f0c273a75`
 - Task 2.2.1 Change Record Commit：`bab1baeec56e89f11add9317f27c8350545ffaa2`
@@ -122,8 +122,10 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Category Projection Implementation：Completed / Accepted；Taxonomy v1、Classifier v1 和 Projection v1 已固定为八类只读 Top10 展示投影，不修改冻结 Ranking 或 Snapshot 语义。
 - Dashboard API Implementation：Completed / Accepted；Owner-only、server-only、read-only。
 - Dashboard UI Implementation：Completed / Accepted / Frozen；只读消费 Task 2.2.7 Dashboard API。
-- Cron、Worker、Queue 与 Pipeline Coordinator：Not Started / Not Authorized。
-- Phase 2.2 Architecture 总体保持 `Proposed / Not Authorized for Implementation`；当前没有下一 Gate 获得授权。
+- Daily Cron：Enabled，`0 0 * * *` 调用现有 server-only refresh endpoint。
+- Worker、Queue 与额外 Pipeline Coordinator：Not Started / Not Authorized。
+- Production Acceptance：Phase 2 migrations applied；首次 Production Pipeline published successfully；8 category Dashboard and read-only APIs passed。
+- Final Release：`ai-intelligence-center-personal-v1.0`；AI module development stopped after freeze。
 
 ### Phase 2.3：AI Intelligence Contract Extension
 
@@ -142,9 +144,9 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Next Phase 2.3 Gate：None
 - Frozen Boundary：H-0～H-5、B-1～B-6、v1 Contracts、Ranking v1、Owner Isolation、Browser Write Boundary、Release Tags 与 Production Supabase 保持不变
 
-### Phase 3：Personal Intelligence Engine
+### Phase 3：Personal Intelligence Engine（Deferred）
 
-- Status：Architecture Planning Completed / Pending Human Review
+- Status：Planning artifact retained / implementation not authorized
 - Architecture：`PERSONAL_INTELLIGENCE_ENGINE_PHASE_3_ARCHITECTURE.md`
 - Architecture Status：Proposed / Planning Only
 - Implementation Status：Not Authorized
@@ -161,7 +163,7 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
   - Phase 3-A：Minimum Shared Engine，以现有 AI 纵向链路验证最小通用契约与 Trend
   - Phase 3-B：AI Intelligence Completion，完善个人 AI 日报、趋势与机会发现
   - Phase 3-C：Finance Pilot 优先，其后仅选择一个 Creator 平台进行 Pilot
-- Next Activity：Human Architecture Review
+- Next Activity：None for AI module；Hospital Center requires a separate authorization
 - Implementation Authorization：None
 - Database / Source / Scheduler / API / UI Authorization：None
 - Prohibited Direction：enterprise governance、multi-tenant permissions、complex lineage/audit、excessive version compatibility、distributed architecture without measured need

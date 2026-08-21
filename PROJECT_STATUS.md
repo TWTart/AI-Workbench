@@ -11,10 +11,11 @@
 - Phase 1（Unified Auth Foundation）：已完成、已合并、已部署并封板
 - Phase 2.1（AI Intelligence Center）：Completed / Frozen，Task 2.1.3-H 已由 `ai-intelligence-ingestion-v2.1.3` 正式冻结
 
-## 当前 Personal Intelligence Engine 战略状态
+## AI Intelligence Center Personal v1.0 Release 状态
 
-- Product Direction：Personal Intelligence Engine（个人智能情报引擎）
-- Current Phase：Phase 3 Architecture Planning
+- Product Direction：AI Intelligence Center Personal（个人 GitHub AI 分类排行榜）
+- Current Mode：Completion Mode / AI module development stopped after release
+- Current Phase：AI Intelligence Center Personal v1.0 Release
 - Completed：
   - `ai-intelligence-foundation-v2.1.1`
   - `ai-intelligence-ingestion-engine-v2.1.2`
@@ -53,24 +54,39 @@
   - Task 2.3-A Semantic Bundle v2（Completed / Accepted / Frozen）
   - Task 2.3-B Registry Attribution v2（Completed / Accepted / Frozen）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Phase 2.2 Dashboard and Task 2.3-A/B retained and frozen；the enterprise-oriented Phase 2.3 extension route is closed
-- Current Task：Personal Intelligence Engine Architecture v1
-- Planning Status：Planning Only / Architecture Draft Completed / Pending Human Review
-- Implementation Authorization：NOT AUTHORIZED
+- Current Status：COMPLETED / ACCEPTED / FROZEN
+- Current Task：AI Intelligence Center Personal v1.0 Release completed
+- Production Deployment：`https://ai-workbench-sooty.vercel.app`
+- Production Database：Phase 2 existing migration chain applied; no new migration or schema design
+- Production Pipeline：GitHub Acquisition → Source Artifact → Ingestion → Published Manifest → Ranking Snapshot completed
+- Production Dashboard：8 category views verified; each category displays Top 10 or the actual count when fewer than 10 exist
+- Daily Snapshot：Vercel Cron enabled at `0 0 * * *` for `/api/internal/ai-discovery/github-refresh`
+- Implementation Authorization：CLOSED / AI module frozen
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
 - Release Blockers：NONE（P1-1 / P1-2 CLOSED）
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Phase 3 Architecture v1 completed as a proposed planning document；Task 2.3-C remains stopped before implementation
+- Current Activity：AI Intelligence Center frozen；next product focus may move to Hospital Center only after separate human authorization
 - Not Started：
-  - Cron
   - Worker
   - Queue
   - Pipeline Coordinator
   - Legacy Backfill
   - Personal Intelligence Engine Phase 3 implementation
+
+Production acceptance evidence：
+
+- Deployment：`dpl_7dQwgYP1guRhpD5SAy2NdkQgxcZn` / READY
+- Daily Claim：`89b0e85f-bed9-4c41-b3e9-45e04754ba35` / succeeded
+- Ingestion Run：`d2ba6b89-c827-4dbd-9613-849e1a84247d` / succeeded
+- Published Manifest：`e9907fc1-374c-48cb-9554-23ea34d09a9f` / published / complete / eligible
+- Ranking Snapshot：`affec673-34f5-462b-9706-d5b84bd210a5`
+- Repository / Metrics：679 / 679
+- Category results：Agent 10、LLM 9、Coding AI 10、Image AI 10、Video AI 10、Audio AI 3、Framework 2、Developer Tools 5
+- Dashboard Rankings API / Snapshots API：Production HTTP 200
+- Regression：62 test files / 724 tests PASS；TypeScript、ESLint、Production Build、`git diff --check` PASS
 
 Task 2.3-A 已冻结：
 
@@ -130,6 +146,7 @@ Task 2.1.3-H-4 已完成并通过人工确认：
 | AI Intelligence Foundation | v2.1.1 | `ai-intelligence-foundation-v2.1.1` | `83a2b9213fb91db6f501b6ab5bf0daf7a060036d` | 已封板 |
 | GitHub Ingestion Engine | v2.1.2 | `ai-intelligence-ingestion-engine-v2.1.2` | `35e14967f7872d95a38b199b9fcba2d7bb24e898` | Task 2.1.2-A 已封板 |
 | AI Intelligence Persistence Integration | v2.1.3 | `ai-intelligence-ingestion-v2.1.3` | `58048cb95706d8d62d05e33357680591f4eeb125` | Task 2.1.3-H 已封板 |
+| AI Intelligence Center Personal | v1.0 | `ai-intelligence-center-personal-v1.0` | 本次 Release Freeze Commit | Completed / Accepted / Frozen |
 
 ## Phase 1：Unified Auth Foundation
 
@@ -246,9 +263,9 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Next Phase 2.3 Gate：None
 - Schema、Migration、Database Types、RPC、Persistence API、Preview / Production data：Unchanged / Not Authorized
 
-### Phase 3：Personal Intelligence Engine
+### Phase 3：Personal Intelligence Engine（Deferred）
 
-- Status：Architecture Planning Completed / Pending Human Review
+- Status：Planning artifact retained / implementation not authorized
 - Architecture Document：`PERSONAL_INTELLIGENCE_ENGINE_PHASE_3_ARCHITECTURE.md`
 - Document Status：Proposed / Planning Only / Not Authorized for Implementation
 - Purpose：个人 AI Workbench 的数据采集、标准化、指标、评分、排名、趋势和 Dashboard 引擎
@@ -257,5 +274,5 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Architecture Decision：统一底层逻辑引擎 + 独立领域模块；先复用冻结 AI 能力，再以真实领域用例验证共享边界
 - Proposed Delivery Order：Phase 3-A Minimum Shared Engine → Phase 3-B AI Intelligence Completion → Phase 3-C Finance Pilot / Creator Pilot
 - Governing Rules：`docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md`
-- Implementation Authorization：None
+- Implementation Authorization：None；AI Intelligence Center Personal v1.0 已冻结，不进入 Phase 3 implementation
 - Schema / Migration / Database Types / RPC / Persistence API / API / UI Authorization：None
