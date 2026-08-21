@@ -11,6 +11,7 @@ import {
 import { persistGithubAiSourceArtifact } from "@/features/ai-intelligence-center/repositories/github-source-artifact-repository";
 import {
   GithubAiDailyPipelineSchedulerRuntime,
+  GithubAiSchedulerRuntimeError,
 } from "@/features/ai-intelligence-center/services/github-daily-pipeline-scheduler-runtime";
 import {
   GithubAiIntelligencePersistenceIntegrationError,
@@ -63,6 +64,7 @@ export class GithubAiPersonalDailyRefreshError extends Error {
   readonly claimId: string | null;
   readonly runId: string | null;
   readonly manifestId: string | null;
+  readonly diagnosticCode: string | null;
   readonly recoveryRequired: boolean;
 
   constructor(
@@ -71,6 +73,7 @@ export class GithubAiPersonalDailyRefreshError extends Error {
       claimId?: string;
       runId?: string;
       manifestId?: string;
+      diagnosticCode?: string;
       recoveryRequired?: boolean;
     }> = {},
   ) {
@@ -80,6 +83,7 @@ export class GithubAiPersonalDailyRefreshError extends Error {
     this.claimId = options.claimId ?? null;
     this.runId = options.runId ?? null;
     this.manifestId = options.manifestId ?? null;
+    this.diagnosticCode = options.diagnosticCode ?? null;
     this.recoveryRequired = options.recoveryRequired ?? false;
   }
 
@@ -91,6 +95,7 @@ export class GithubAiPersonalDailyRefreshError extends Error {
       claimId: this.claimId,
       runId: this.runId,
       manifestId: this.manifestId,
+      diagnosticCode: this.diagnosticCode,
       recoveryRequired: this.recoveryRequired,
     };
   }
@@ -218,9 +223,15 @@ export class GithubAiPersonalDailyRefreshService {
 
     try {
       claim = await this.dependencies.runtime.claimExecution(created);
-    } catch {
+    } catch (error) {
       throw new GithubAiPersonalDailyRefreshError(
         "GITHUB_AI_DAILY_REFRESH_CLAIM_FAILED",
+        {
+          diagnosticCode:
+            error instanceof GithubAiSchedulerRuntimeError
+              ? error.code
+              : undefined,
+        },
       );
     }
 

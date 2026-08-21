@@ -4,6 +4,7 @@ import {
   GithubAiPersonalDailyRefreshError,
   GithubAiPersonalDailyRefreshService,
 } from "@/features/ai-intelligence-center/services/github-personal-daily-refresh-service";
+import { GithubAiSchedulerRuntimeError } from "@/features/ai-intelligence-center/services/github-daily-pipeline-scheduler-runtime";
 
 vi.mock("server-only", () => ({}));
 
@@ -260,6 +261,23 @@ describe("GitHub AI Personal daily refresh", () => {
     });
     expect(dependencies.acquireSource).not.toHaveBeenCalled();
     expect(dependencies.createRun).not.toHaveBeenCalled();
+  });
+
+  it("preserves only the safe Scheduler diagnostic code when Claim acquisition fails", async () => {
+    const { dependencies, runtime } = harness();
+    runtime.claimExecution.mockRejectedValueOnce(
+      new GithubAiSchedulerRuntimeError(
+        "GITHUB_AI_SCHEDULER_OWNER_MISMATCH",
+      ),
+    );
+    const service = new GithubAiPersonalDailyRefreshService(dependencies);
+
+    await expect(service.execute({ scheduledFor })).rejects.toMatchObject({
+      code: "GITHUB_AI_DAILY_REFRESH_CLAIM_FAILED",
+      diagnosticCode: "GITHUB_AI_SCHEDULER_OWNER_MISMATCH",
+      claimId: null,
+      recoveryRequired: false,
+    });
   });
 
   it("fails the Claim and sanitizes an upstream acquisition error", async () => {
