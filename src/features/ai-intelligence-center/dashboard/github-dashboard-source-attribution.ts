@@ -90,7 +90,11 @@ function sameInstant(left: unknown, right: string) {
 }
 
 function categoryForProfile(profileId: string): AiDiscoveryCategoryId {
-  if (profileId === "agent" || profileId.startsWith("agent-")) {
+  if (
+    profileId === "agent" ||
+    profileId.startsWith("agent-") ||
+    profileId.startsWith("agentic-ai-")
+  ) {
     return "agent";
   }
 

@@ -32,6 +32,7 @@ function fixture(
   registryVersion = "github-ai-search-profiles-v3",
   matchedProfileIds: readonly string[] = [
     "agent-primary-v3",
+    "agentic-ai-supplement-v3",
     "llm-primary-v3",
     "coding-ai-primary-v3",
     "image-generation-primary-v3",
