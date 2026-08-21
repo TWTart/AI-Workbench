@@ -1,8 +1,10 @@
 # AI Intelligence Center Phase 2 Development Rules
 
-Status: Active
+Status: Historical / Phase 2 Frozen
 
 Scope: AI Intelligence Center Phase 2
+
+Transition Notice: Phase 2 enterprise-oriented expansion ended on 2026-08-21. This document remains authoritative historical evidence for frozen Phase 2 work only. Future Intelligence planning is governed by `docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md`. It does not authorize Task 2.3-C or any later enterprise-oriented contract extension.
 
 Frozen Tag: `ai-intelligence-foundation-v2.1.1`
 

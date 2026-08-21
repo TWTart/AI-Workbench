@@ -11,9 +11,10 @@
 - Phase 1（Unified Auth Foundation）：已完成、已合并、已部署并封板
 - Phase 2.1（AI Intelligence Center）：Completed / Frozen，Task 2.1.3-H 已由 `ai-intelligence-ingestion-v2.1.3` 正式冻结
 
-## 当前 Phase 2.3 开发状态
+## 当前 Personal Intelligence Engine 战略状态
 
-- Current Phase：Phase 2.3 Contract Extension
+- Product Direction：Personal Intelligence Engine（个人智能情报引擎）
+- Current Phase：Phase 3 Planning Pending / Not Authorized for Implementation
 - Completed：
   - `ai-intelligence-foundation-v2.1.1`
   - `ai-intelligence-ingestion-engine-v2.1.2`
@@ -52,8 +53,8 @@
   - Task 2.3-A Semantic Bundle v2（Completed / Accepted / Frozen）
   - Task 2.3-B Registry Attribution v2（Completed / Accepted / Frozen）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
-- Current Status：Phase 2.2 AI Discovery Dashboard v1.0 Completed / Accepted / Frozen；Task 2.3-A Semantic Bundle v2 and Task 2.3-B Registry Attribution v2 Completed / Accepted / Frozen
-- Current Task：None — awaiting explicit authorization for the next Phase 2.3 Gate
+- Current Status：Phase 2.2 Dashboard and Task 2.3-A/B retained and frozen；the enterprise-oriented Phase 2.3 extension route is closed
+- Current Task：None — Personal Intelligence Engine Phase 3 architecture planning awaits explicit authorization
 - Task Authorization：NO NEXT GATE AUTHORIZED
 - Phase 2.1 Implementation：COMPLETE
 - Final Audit：COMPLETED / PASS（Round 2）
@@ -61,13 +62,14 @@
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：Task 2.3-B Acceptance Governance Sync completed；no subsequent implementation Gate has been authorized
+- Current Activity：Project direction reset to Personal Intelligence Engine；Task 2.3-C stopped before implementation
 - Not Started：
   - Cron
   - Worker
   - Queue
   - Pipeline Coordinator
   - Legacy Backfill
+  - Personal Intelligence Engine Phase 3 implementation
 
 Task 2.3-A 已冻结：
 
@@ -91,6 +93,19 @@ Task 2.3-B 已冻结：
 - v1 Compatibility and unknown/unsupported-version fail-closed behavior
 - Implementation Commit：`3daef132846de58af4708e543c76d6d036d5fc1f`
 - Original Change Record Commit：`c4a0f9a49e510e81fe898515108395fc920aabfe`
+
+Phase 2.3 路线收口：
+
+- Task 2.3-C Registry Signal Mapping v1：Stopped Before Implementation
+- Classifier Contract v2 / Snapshot Contract v2 / Manifest Contract v2：Cancelled in the Phase 2.3 enterprise-oriented route
+- 无 Task 2.3-C Implementation Commit，无 Schema / Migration / RPC / Persistence / Preview / Production 变化
+- 后续开发依据：`docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md`
+
+Personal Intelligence Engine 长期领域：
+
+- AI Intelligence：GitHub、Hugging Face 与 AI 项目发现、排名和趋势
+- Finance Intelligence：股票、财报、新闻与市场数据的个人投资分析
+- Creator Intelligence：B 站、小红书、抖音、YouTube 与 X 的内容、创作者和赛道趋势
 
 Task 2.1.3-H-4 已完成并通过人工确认：
 
@@ -213,7 +228,7 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 
 ### Phase 2.3：AI Intelligence Contract Extension
 
-- Phase 2.3 Contract Extension Design：Completed
+- Phase 2.3 Contract Extension Design：Completed / Historical
 - Task 2.3-A Semantic Bundle v2：Completed / Accepted / Frozen
 - Contract：`docs/AI_INTELLIGENCE_PHASE_2_3_SEMANTIC_BUNDLE_V2_CONTRACT.md`
 - Governance Ledger：`docs/AI_INTELLIGENCE_PHASE_2_3_CONTRACT_EXTENSION_GOVERNANCE_LEDGER.md`
@@ -224,6 +239,17 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Implementation Commit：`3daef132846de58af4708e543c76d6d036d5fc1f`
 - Original Change Record Commit：`c4a0f9a49e510e81fe898515108395fc920aabfe`
 - Frozen in Task 2.3-B：Registry Attribution Contract、Registry Provenance Model、Version Binding、Serialization、Digest 与 v1 Compatibility Rules
-- Next Authorized Gate：None / Pending Human Authorization
-- Registry Signal Mapping、Classifier v2、Snapshot v2 与 Manifest v2：Not Started / Not Authorized
+- Task 2.3-C Registry Signal Mapping v1：Stopped Before Implementation
+- Classifier v2、Snapshot v2 与 Manifest v2：Cancelled in Phase 2.3 / Not Implemented
+- Phase 2.3 Enterprise-oriented Extension Route：Closed
+- Next Phase 2.3 Gate：None
 - Schema、Migration、Database Types、RPC、Persistence API、Preview / Production data：Unchanged / Not Authorized
+
+### Phase 3：Personal Intelligence Engine
+
+- Status：Planning Pending / Not Authorized for Implementation
+- Purpose：个人 AI Workbench 的数据采集、标准化、指标、评分、排名、趋势和 Dashboard 引擎
+- Domains：AI Intelligence / Finance Intelligence / Creator Intelligence
+- Shared Concepts：Entity / Metric / Snapshot / Score / Ranking / Trend
+- Governing Rules：`docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md`
+- Implementation Authorization：None

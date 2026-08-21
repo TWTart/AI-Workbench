@@ -1,6 +1,6 @@
 # AI Intelligence Phase 2.3 Contract Extension Governance Ledger
 
-Status: Active
+Status: Closed / Historical
 
 Date: 2026-08-21
 
@@ -11,10 +11,10 @@ Date: 2026-08-21
 | Phase 2.3 Contract Extension Design | Completed | Design and governance preparation only |
 | Task 2.3-A Semantic Bundle v2 | Completed / Accepted / Frozen | Semantic Bundle identity, field matrix, ordering, serialization, digest, v1 compatibility, fail-closed rules |
 | Task 2.3-B Registry Attribution v2 | Completed / Accepted / Frozen | Attribution contract, Registry v3 attribution mapping and provenance, validation, deterministic serialization/digest integration, compatibility tests, Change Record |
-| Registry Signal Mapping v1 | Not Started / Not Authorized | Requires a separate Gate |
-| Classifier Contract v2 | Not Started / Not Authorized | Requires a separate Gate |
-| Snapshot Contract v2 | Not Started / Not Authorized | Requires a separate Gate |
-| Manifest Contract v2 | Not Started / Not Authorized | Requires a separate Gate |
+| Task 2.3-C Registry Signal Mapping v1 | Stopped Before Implementation | Enterprise-oriented extension route closed; no implementation Commit |
+| Classifier Contract v2 | Cancelled in Phase 2.3 | Not implemented; must not be resumed by implication |
+| Snapshot Contract v2 | Cancelled in Phase 2.3 | Not implemented; must not be resumed by implication |
+| Manifest Contract v2 | Cancelled in Phase 2.3 | Not implemented; must not be resumed by implication |
 
 ## Task 2.3-A Traceability
 
@@ -61,7 +61,9 @@ These rules are append-only and cannot be modified in place. Any semantic change
 
 ## Next Gate
 
-No subsequent implementation Gate is authorized by this acceptance. Registry Signal Mapping v1, Classifier Contract v2, Snapshot Contract v2, and Manifest Contract v2 remain pending separate human authorization.
+There is no next Phase 2.3 Gate. Task 2.3-C and the remaining enterprise-oriented contract-extension route were stopped before implementation.
+
+Personal Intelligence Engine Phase 3 planning is pending and is not authorized for implementation. Any useful future capability must be re-evaluated under `docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md` and the Personal Value Gate.
 
 Not authorized:
 
@@ -88,4 +90,4 @@ Unchanged:
 
 ## Workspace Isolation
 
-The Registry v3 and classifier-compatibility draft changes that predate Task 2.3-A remain outside this governance sync. They were not staged, modified, reset, stashed, discarded, merged, or included in the Task 2.3-B Acceptance Commit.
+The Registry v3 and classifier-compatibility draft changes that predate Task 2.3-A remain outside this governance update. They were not staged, modified, reset, stashed, discarded, or merged. The uncommitted Task 2.3-C implementation file created after authorization was removed before any Commit when the route was stopped.

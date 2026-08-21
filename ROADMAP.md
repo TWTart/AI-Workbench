@@ -127,7 +127,7 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 
 ### Phase 2.3：AI Intelligence Contract Extension
 
-- Contract Extension Design：Completed
+- Contract Extension Design：Completed / Historical
 - Task 2.3-A Semantic Bundle v2：Completed / Accepted / Frozen
 - Frozen in Task 2.3-A：Canonical Field Matrix、Canonical Ordering、Canonical Serialization、SHA-256 Digest Rule、v1 Compatibility 与 unknown/unsupported version fail-closed 规则
 - Implementation Commit：`d0e9973d485e2b1a9db229e2fa66980800c71bd6`
@@ -136,9 +136,26 @@ Task 2.1.3-H-1～H-5 仅增加已授权的 Snapshot / Manifest Persistence Exten
 - Task 2.3-B Implementation Commit：`3daef132846de58af4708e543c76d6d036d5fc1f`
 - Task 2.3-B Original Change Record Commit：`c4a0f9a49e510e81fe898515108395fc920aabfe`
 - Task 2.3-B 已冻结：Attribution Contract、Registry Provenance、Version Binding、Deterministic Serialization、Digest 与 v1 Compatibility Rules
-- Next Gate：None / Pending Human Authorization
-- Registry Signal Mapping、Classifier v2、Snapshot v2 与 Manifest v2：Not Started / Not Authorized
+- Task 2.3-C Registry Signal Mapping v1：Stopped Before Implementation
+- Classifier v2、Snapshot v2 与 Manifest v2：Cancelled in Phase 2.3 / Not Implemented
+- Enterprise-oriented Phase 2.3 Extension Route：Closed
+- Next Phase 2.3 Gate：None
 - Frozen Boundary：H-0～H-5、B-1～B-6、v1 Contracts、Ranking v1、Owner Isolation、Browser Write Boundary、Release Tags 与 Production Supabase 保持不变
+
+### Phase 3：Personal Intelligence Engine
+
+- Status：Planning Pending / Not Authorized for Implementation
+- Position：个人 AI Workbench 的统一智能情报引擎，不是企业级数据治理平台
+- Domains：
+  - AI Intelligence：AI 工具排行、新项目发现、热门趋势
+  - Finance Intelligence：股票排行、行业热度、公司和市场趋势
+  - Creator Intelligence：创作者排行、爆款内容、赛道竞争和机会发现
+- Core Flow：Adapter → Normalization → Metrics → Score → Ranking → Trend → Dashboard
+- Shared Concepts：Entity / Metric / Snapshot / Score / Ranking / Trend
+- Governing Rules：`docs/PERSONAL_INTELLIGENCE_ENGINE_DEVELOPMENT_RULES.md`
+- Next Activity：Architecture Planning only after explicit human authorization
+- Implementation Authorization：None
+- Prohibited Direction：enterprise governance、multi-tenant permissions、complex lineage/audit、excessive version compatibility、distributed architecture without measured need
 
 ## AI Discovery 后续规划
 
