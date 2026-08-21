@@ -45,6 +45,7 @@ describe("AI Discovery Dashboard UI", () => {
             forks: 400,
             language: "TypeScript",
             repositoryUpdatedAt: "2026-08-12T23:30:00.000Z",
+            rankingChange: { status: "up", positions: 2 },
             category: "agent",
             score: 88.25,
             snapshotDate: "2026-08-13",
@@ -58,6 +59,7 @@ describe("AI Discovery Dashboard UI", () => {
             forks: 200,
             language: null,
             repositoryUpdatedAt: "2026-08-12T22:00:00.000Z",
+            rankingChange: { status: "new", positions: null },
             category: "agent",
             score: 80,
             snapshotDate: "2026-08-13",
@@ -72,6 +74,8 @@ describe("AI Discovery Dashboard UI", () => {
     expect(markup).toContain("AI agent runtime");
     expect(markup).toContain("88.25");
     expect(markup).toContain("TypeScript");
+    expect(markup).toContain("↑2");
+    expect(markup).toContain("New");
     expect(markup).toContain("2026-08-13");
     expect(markup).toContain("该项目暂未提供简介。");
     expect(markup).toContain("未标注");

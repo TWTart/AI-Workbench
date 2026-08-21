@@ -16,18 +16,42 @@ const updatedAtFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai",
 });
 
-function RankBadge({ rank }: Readonly<{ rank: number }>) {
+function RankingChange({ item }: Readonly<{ item: DashboardRankingItem }>) {
+  const { status, positions } = item.rankingChange;
+  const label =
+    status === "new"
+      ? "New"
+      : status === "up"
+        ? `↑${positions}`
+        : status === "down"
+          ? `↓${Math.abs(positions ?? 0)}`
+          : "—";
+  const tone =
+    status === "up" || status === "new"
+      ? "text-emerald-300"
+      : status === "down"
+        ? "text-rose-300"
+        : "text-zinc-600";
+
+  return <span className={`font-mono text-[10px] font-semibold ${tone}`}>{label}</span>;
+}
+
+function RankBadge({ item }: Readonly<{ item: DashboardRankingItem }>) {
+  const { rank } = item;
   const podium = rank <= 3;
 
   return (
-    <span
-      className={`grid size-9 place-items-center rounded-xl font-mono text-xs font-bold ${
-        podium
-          ? "bg-gradient-to-br from-violet-300 to-cyan-300 text-zinc-950 shadow-lg shadow-violet-500/15"
-          : "border border-white/10 bg-white/[0.04] text-zinc-400"
-      }`}
-    >
-      {String(rank).padStart(2, "0")}
+    <span className="flex flex-col items-center gap-1">
+      <span
+        className={`grid size-9 place-items-center rounded-xl font-mono text-xs font-bold ${
+          podium
+            ? "bg-gradient-to-br from-violet-300 to-cyan-300 text-zinc-950 shadow-lg shadow-violet-500/15"
+            : "border border-white/10 bg-white/[0.04] text-zinc-400"
+        }`}
+      >
+        {String(rank).padStart(2, "0")}
+      </span>
+      <RankingChange item={item} />
     </span>
   );
 }
@@ -72,7 +96,7 @@ export function DashboardRankingList({ rankings }: DashboardRankingListProps) {
             key={`${item.category}-${item.rank}-${item.repositoryUrl}`}
           >
             <div className="hidden grid-cols-[3.5rem_minmax(15rem,2fr)_repeat(2,minmax(4.5rem,.55fr))_minmax(5rem,.65fr)_minmax(6rem,.65fr)_minmax(8rem,.85fr)_minmax(6.5rem,.75fr)] items-center gap-3 lg:grid">
-              <RankBadge rank={item.rank} />
+              <RankBadge item={item} />
               <RepositoryIdentity item={item} />
               <span className="font-mono text-xs text-zinc-300" title={preciseFormatter.format(item.stars)}>
                 ★ {countFormatter.format(item.stars)}
@@ -91,7 +115,7 @@ export function DashboardRankingList({ rankings }: DashboardRankingListProps) {
             </div>
 
             <div className="flex items-start gap-3 lg:hidden">
-              <RankBadge rank={item.rank} />
+              <RankBadge item={item} />
               <div className="min-w-0 flex-1">
                 <RepositoryIdentity item={item} />
                 <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] sm:grid-cols-4">

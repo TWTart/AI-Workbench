@@ -10,6 +10,7 @@ import {
   parseAiDiscoveryDashboardRankingQuery,
   parseAiDiscoveryDashboardSnapshotQuery,
 } from "@/features/ai-intelligence-center/dashboard/ai-discovery-dashboard-service";
+import type { AiDiscoveryCategoryProjectionResult } from "@/features/ai-intelligence-center/intelligence/projection/ai-discovery-category-projection";
 
 vi.mock("server-only", () => ({}));
 
@@ -36,7 +37,7 @@ function published() {
   } as never;
 }
 
-function projection() {
+function projection(): AiDiscoveryCategoryProjectionResult {
   const empty = (categoryId: string, categoryName: string) => ({
     categoryId,
     categoryName,
@@ -92,18 +93,22 @@ function projection() {
       empty("framework", "AI Framework"),
       empty("developer_tools", "Developer Tools"),
     ],
-  } as never;
+  } as unknown as AiDiscoveryCategoryProjectionResult;
 }
 
 function harness() {
   const repository = {
     getLatest: vi.fn().mockResolvedValue(published()),
     findByDate: vi.fn().mockResolvedValue(published()),
-    list: vi.fn().mockResolvedValue([
-      { analysisDate: "2026-08-13" },
-      { analysisDate: "2026-08-12" },
-      { analysisDate: "2026-08-11" },
-    ]),
+    list: vi.fn(async (_ownerId, options) =>
+      options.limit === 1
+        ? []
+        : [
+            { analysisDate: "2026-08-13" },
+            { analysisDate: "2026-08-12" },
+            { analysisDate: "2026-08-11" },
+          ],
+    ),
     getEvidence: vi.fn().mockResolvedValue({
       sourceArtifactDigest: sourceDigest,
       collectedAt: analysisAt,
@@ -199,12 +204,77 @@ describe("AiDiscoveryDashboardService", () => {
           forks: 400,
           language: "TypeScript",
           repositoryUpdatedAt: "2026-08-12T23:30:00.000Z",
+          rankingChange: { status: "new", positions: null },
           category: "agent",
           score: 88.25,
           snapshotDate: analysisDate,
         },
       ],
     });
+  });
+
+  it("compares the previous Published Snapshot as up, down, new, or unchanged", async () => {
+    const { service, repository, buildProjection } = harness();
+    const base = projection();
+    const template = base.categories[0].repositories[0];
+    const projectedRepository = (id: number, rank: number) => ({
+      ...template,
+      githubRepositoryId: id,
+      projectionRank: rank,
+      repositoryName: `repository-${id}`,
+      repositoryUrl: `https://github.com/example/repository-${id}`,
+    });
+    const current = {
+      ...base,
+      categories: [
+        {
+          ...base.categories[0],
+          repositories: [
+            projectedRepository(1, 1),
+            projectedRepository(2, 2),
+            projectedRepository(3, 3),
+            projectedRepository(4, 4),
+          ],
+        },
+        ...base.categories.slice(1),
+      ],
+    } as unknown as AiDiscoveryCategoryProjectionResult;
+    const previous = {
+      ...base,
+      analysisDate: "2026-08-12",
+      categories: [
+        {
+          ...base.categories[0],
+          repositories: [
+            projectedRepository(2, 1),
+            projectedRepository(3, 3),
+            projectedRepository(1, 4),
+          ],
+        },
+        ...base.categories.slice(1),
+      ],
+    } as unknown as AiDiscoveryCategoryProjectionResult;
+    repository.list.mockResolvedValueOnce([
+      { analysisDate: "2026-08-12" },
+    ]);
+    buildProjection.mockReset();
+    buildProjection.mockReturnValueOnce(current).mockReturnValueOnce(previous);
+
+    const result = await service.rankings(
+      ownerId,
+      new URLSearchParams("category=agent"),
+    );
+
+    expect(result.rankings.map(({ rankingChange }) => rankingChange)).toEqual([
+      { status: "up", positions: 3 },
+      { status: "down", positions: -1 },
+      { status: "unchanged", positions: 0 },
+      { status: "new", positions: null },
+    ]);
+    expect(repository.findByDate).toHaveBeenCalledWith(
+      ownerId,
+      "2026-08-12",
+    );
   });
 
   it("selects an exact historical date without latest fallback", async () => {

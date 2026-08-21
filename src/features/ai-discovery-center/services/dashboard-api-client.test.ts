@@ -22,6 +22,7 @@ const rankingResponse = {
       forks: 400,
       language: "TypeScript",
       repositoryUpdatedAt: "2026-08-12T23:30:00.000Z",
+      rankingChange: { status: "new", positions: null },
       category: "agent",
       score: 88.25,
       snapshotDate: "2026-08-13",
@@ -93,6 +94,15 @@ describe("Dashboard API Client", () => {
     { ...rankingResponse, contractVersion: "unknown" },
     { ...rankingResponse, rankings: [{ ...rankingResponse.rankings[0], rank: 2 }] },
     { ...rankingResponse, rankings: [{ ...rankingResponse.rankings[0], score: null }] },
+    {
+      ...rankingResponse,
+      rankings: [
+        {
+          ...rankingResponse.rankings[0],
+          rankingChange: { status: "up", positions: 0 },
+        },
+      ],
+    },
     {
       ...rankingResponse,
       rankings: [

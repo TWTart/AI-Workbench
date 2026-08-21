@@ -46,6 +46,10 @@ export type AiDiscoveryDashboardRankingItem = Readonly<{
   forks: number;
   language: string | null;
   repositoryUpdatedAt: string;
+  rankingChange: Readonly<{
+    status: "up" | "down" | "new" | "unchanged";
+    positions: number | null;
+  }>;
   category: AiDiscoveryCategoryId;
   score: number;
   snapshotDate: string;

@@ -158,6 +158,7 @@ function snapshotPayload(published: GithubAiLastKnownGood) {
 function rankingResponse(
   selection: DashboardRankingSelection,
   projection: AiDiscoveryCategoryProjectionResult,
+  previousProjection: AiDiscoveryCategoryProjectionResult | null,
 ): AiDiscoveryDashboardRankingResponse {
   const category = projection.categories.find(
     ({ categoryId }) => categoryId === selection.category,
@@ -168,6 +169,16 @@ function rankingResponse(
       "AI_DISCOVERY_DASHBOARD_DATA_UNAVAILABLE",
     );
   }
+
+  const previousCategory = previousProjection?.categories.find(
+    ({ categoryId }) => categoryId === selection.category,
+  );
+  const previousRankByRepositoryId = new Map(
+    (previousCategory?.repositories ?? []).map((repository) => [
+      repository.githubRepositoryId,
+      repository.projectionRank,
+    ]),
+  );
 
   return Object.freeze({
     contractVersion: AI_DISCOVERY_DASHBOARD_V1_VERSION,
@@ -181,8 +192,24 @@ function rankingResponse(
       label: category.categoryName,
     }),
     rankings: Object.freeze(
-      category.repositories.map((repository) =>
-        Object.freeze({
+      category.repositories.map((repository) => {
+        const previousRank = previousRankByRepositoryId.get(
+          repository.githubRepositoryId,
+        );
+        const positions =
+          previousRank === undefined
+            ? null
+            : previousRank - repository.projectionRank;
+        const status =
+          positions === null
+            ? "new"
+            : positions > 0
+              ? "up"
+              : positions < 0
+                ? "down"
+                : "unchanged";
+
+        return Object.freeze({
           rank: repository.projectionRank,
           repositoryName: repository.repositoryName,
           repositoryUrl: repository.repositoryUrl,
@@ -191,12 +218,13 @@ function rankingResponse(
           forks: repository.forks,
           language: repository.language,
           repositoryUpdatedAt: repository.repositoryUpdatedAt,
+          rankingChange: Object.freeze({ status, positions }),
           category: category.categoryId,
           score: repository.persistedScore,
           snapshotDate: projection.analysisDate,
-        }),
+        });
+      }),
       ),
-    ),
   });
 }
 
@@ -215,6 +243,36 @@ export class AiDiscoveryDashboardService {
 
   constructor(dependencies: DashboardServiceDependencies = defaultDependencies) {
     this.dependencies = dependencies;
+  }
+
+  private async buildPublishedProjection(
+    authorizedOwnerId: string,
+    published: GithubAiLastKnownGood,
+  ) {
+    const snapshot = snapshotPayload(published);
+    const evidence = await this.dependencies.repository.getEvidence(
+      authorizedOwnerId,
+      snapshot,
+    );
+
+    return this.dependencies.buildProjection({
+      authorizedOwnerId,
+      publication: {
+        ownerId: published.manifest.owner_id,
+        lifecycleStatus: "published",
+        coverageStatus: "complete",
+        publicationStatus: "eligible",
+        snapshotDigest: published.snapshot.snapshot_digest,
+      },
+      snapshot,
+      sourceEvidence: {
+        ownerId: published.snapshot.owner_id,
+        sourceArtifactDigest: evidence.sourceArtifactDigest,
+        coverageStatus: "complete",
+        collectedAt: evidence.collectedAt,
+        repositories: evidence.repositories,
+      },
+    });
   }
 
   async rankings(
@@ -240,31 +298,28 @@ export class AiDiscoveryDashboardService {
         );
       }
 
-      const snapshot = snapshotPayload(published);
-      const evidence = await this.dependencies.repository.getEvidence(
+      const projection = await this.buildPublishedProjection(
         authorizedOwnerId,
-        snapshot,
+        published,
       );
-      const projection = this.dependencies.buildProjection({
+      const previousDates = await this.dependencies.repository.list(
         authorizedOwnerId,
-        publication: {
-          ownerId: published.manifest.owner_id,
-          lifecycleStatus: "published",
-          coverageStatus: "complete",
-          publicationStatus: "eligible",
-          snapshotDigest: published.snapshot.snapshot_digest,
-        },
-        snapshot,
-        sourceEvidence: {
-          ownerId: published.snapshot.owner_id,
-          sourceArtifactDigest: evidence.sourceArtifactDigest,
-          coverageStatus: "complete",
-          collectedAt: evidence.collectedAt,
-          repositories: evidence.repositories,
-        },
-      });
+        { limit: 1, before: projection.analysisDate },
+      );
+      const previousPublished = previousDates[0]
+        ? await this.dependencies.repository.findByDate(
+            authorizedOwnerId,
+            previousDates[0].analysisDate,
+          )
+        : null;
+      const previousProjection = previousPublished
+        ? await this.buildPublishedProjection(
+            authorizedOwnerId,
+            previousPublished,
+          )
+        : null;
 
-      return rankingResponse(selection, projection);
+      return rankingResponse(selection, projection, previousProjection);
     } catch (error) {
       return dataUnavailable(error);
     }

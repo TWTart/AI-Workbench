@@ -66,6 +66,22 @@ function rankingItem(
     return false;
   }
 
+  const change = value.rankingChange;
+
+  if (
+    !isRecord(change) ||
+    !["up", "down", "new", "unchanged"].includes(String(change.status)) ||
+    (change.positions !== null && !Number.isSafeInteger(change.positions)) ||
+    (change.status === "new"
+      ? change.positions !== null
+      : typeof change.positions !== "number") ||
+    (change.status === "up" && (change.positions as number) <= 0) ||
+    (change.status === "down" && (change.positions as number) >= 0) ||
+    (change.status === "unchanged" && change.positions !== 0)
+  ) {
+    return false;
+  }
+
   return (
     value.rank === expectedRank &&
     Number.isSafeInteger(value.rank) &&
