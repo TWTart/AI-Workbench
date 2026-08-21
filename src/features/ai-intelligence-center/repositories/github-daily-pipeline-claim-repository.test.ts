@@ -363,6 +363,23 @@ describe("GitHub AI daily pipeline Claim Repository", () => {
     ).resolves.toBeNull();
   });
 
+  it("normalizes PostgreSQL timestamptz output before runtime identity checks", async () => {
+    const own = api.seed(ownerA);
+    own.scheduled_for = "2026-08-14T00:00:00+00:00";
+    own.triggered_at = "2026-08-13T00:00:01+00:00";
+    own.started_at = "2026-08-13T00:00:02+00:00";
+    own.created_at = "2026-08-13T00:00:02+00:00";
+    own.updated_at = "2026-08-13T00:00:02+00:00";
+
+    await expect(findGithubAiDailyPipelineClaimById(own.id)).resolves.toMatchObject({
+      scheduled_for: "2026-08-14T00:00:00.000Z",
+      triggered_at: "2026-08-13T00:00:01.000Z",
+      started_at: "2026-08-13T00:00:02.000Z",
+      created_at: "2026-08-13T00:00:02.000Z",
+      updated_at: "2026-08-13T00:00:02.000Z",
+    });
+  });
+
   it("heartbeats and completes a fenced running Claim", async () => {
     const claim = api.seed(ownerA);
 

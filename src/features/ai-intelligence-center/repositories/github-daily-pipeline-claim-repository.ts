@@ -255,7 +255,17 @@ function nullableTimestamp(value: unknown) {
     );
   }
 
-  return value;
+  return new Date(value).toISOString();
+}
+
+function databaseTimestamp(value: unknown) {
+  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) {
+    throw new GithubAiDailyPipelineClaimError(
+      "GITHUB_AI_CLAIM_TRANSACTION_FAILED",
+    );
+  }
+
+  return new Date(value).toISOString();
 }
 
 function parseClaim(value: unknown): GithubAiDailyPipelineClaim {
@@ -290,10 +300,16 @@ function parseClaim(value: unknown): GithubAiDailyPipelineClaim {
     );
   }
 
-  nullableTimestamp(value.recovery_required_at);
-  nullableTimestamp(value.finished_at);
-
-  return value as unknown as GithubAiDailyPipelineClaim;
+  return Object.freeze({
+    ...value,
+    scheduled_for: databaseTimestamp(value.scheduled_for),
+    triggered_at: databaseTimestamp(value.triggered_at),
+    started_at: databaseTimestamp(value.started_at),
+    recovery_required_at: nullableTimestamp(value.recovery_required_at),
+    finished_at: nullableTimestamp(value.finished_at),
+    created_at: databaseTimestamp(value.created_at),
+    updated_at: databaseTimestamp(value.updated_at),
+  }) as unknown as GithubAiDailyPipelineClaim;
 }
 
 function parseAcquisition(value: unknown): GithubAiDailyPipelineClaimAcquisition {
