@@ -10,6 +10,7 @@ import {
 vi.mock("server-only", () => ({}));
 
 const registryVersion = "github-ai-search-profiles-v1";
+const coverageRegistryVersion = "github-ai-search-profiles-v2";
 const scheduledFor = "2026-08-11T08:30:00.000Z";
 
 describe("GitHub search profile registry", () => {
@@ -131,7 +132,7 @@ describe("GitHub search profile registry", () => {
   });
 
   it("keeps the published registry deeply immutable at runtime", () => {
-    const registry = getGithubSearchProfileRegistry();
+    const registry = getGithubSearchProfileRegistry(registryVersion);
 
     expect(Object.isFrozen(registry)).toBe(true);
     expect(Object.isFrozen(registry.profiles)).toBe(true);
@@ -150,8 +151,14 @@ describe("GitHub search profile registry", () => {
   });
 
   it("resolves deterministic server-side acquisition input with its version", () => {
-    const first = resolveGithubSearchProfileAcquisition({ scheduledFor });
-    const second = resolveGithubSearchProfileAcquisition({ scheduledFor });
+    const first = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion,
+    });
+    const second = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion,
+    });
 
     expect(first).toEqual(second);
     expect(first.registryVersion).toBe(registryVersion);
@@ -184,6 +191,7 @@ describe("GitHub search profile registry", () => {
   it("selects only trusted profile IDs while preserving registry order", () => {
     const result = resolveGithubSearchProfileAcquisition({
       scheduledFor,
+      registryVersion,
       profileIds: ["ai-tools", "ai-llm"],
     });
 
@@ -195,13 +203,100 @@ describe("GitHub search profile registry", () => {
   });
 
   it("keeps discovery profiles independent from category semantics", () => {
-    const registry = getGithubSearchProfileRegistry();
+    const registries = [
+      getGithubSearchProfileRegistry(registryVersion),
+      getGithubSearchProfileRegistry(coverageRegistryVersion),
+    ];
 
-    for (const profile of registry.profiles) {
-      expect(profile).not.toHaveProperty("category");
-      expect(profile).not.toHaveProperty("categorySlug");
-      expect(profile).not.toHaveProperty("primaryCategory");
+    for (const registry of registries) {
+      for (const profile of registry.profiles) {
+        expect(profile).not.toHaveProperty("category");
+        expect(profile).not.toHaveProperty("categorySlug");
+        expect(profile).not.toHaveProperty("primaryCategory");
+      }
     }
+  });
+
+  it("publishes v2 as an append-only coverage registry", () => {
+    const v1 = getGithubSearchProfileRegistry(registryVersion);
+    const v2 = getGithubSearchProfileRegistry(coverageRegistryVersion);
+    const v1ProfileIds = new Set(v1.profiles.map(({ id }) => id));
+
+    expect(v2.version).toBe(coverageRegistryVersion);
+    expect(v2.profiles).toHaveLength(16);
+    expect(v2.profiles.every(({ id }) => !v1ProfileIds.has(id))).toBe(true);
+    expect(
+      v2.profiles.every(
+        (profile) =>
+          profile.perPage === 100 &&
+          profile.pageLimit === 10 &&
+          profile.resultLimit === 1_000,
+      ),
+    ).toBe(true);
+    expect(new Set(v2.profiles.map(({ id }) => id)).size).toBe(16);
+    expect(Object.isFrozen(v2)).toBe(true);
+    expect(Object.isFrozen(v2.profiles)).toBe(true);
+    expect(
+      v2.profiles.every(
+        (profile) =>
+          Object.isFrozen(profile) && Object.isFrozen(profile.timeWindow),
+      ),
+    ).toBe(true);
+  });
+
+  it("resolves v2 primary and supplemental profiles deterministically", () => {
+    const first = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion: coverageRegistryVersion,
+    });
+    const second = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion: coverageRegistryVersion,
+    });
+
+    expect(first).toEqual(second);
+    expect(first.registryVersion).toBe(coverageRegistryVersion);
+    expect(first.profiles.map(({ id }) => id)).toEqual([
+      "llm-primary-v2",
+      "llm-topic-supplement-v2",
+      "agent-primary-v2",
+      "agentic-ai-supplement-v2",
+      "coding-ai-primary-v2",
+      "code-assistant-supplement-v2",
+      "image-generation-primary-v2",
+      "text-to-image-supplement-v2",
+      "video-generation-primary-v2",
+      "text-to-video-supplement-v2",
+      "audio-ai-primary-v2",
+      "text-to-speech-supplement-v2",
+      "ai-infrastructure-primary-v2",
+      "ml-framework-supplement-v2",
+      "ai-tools-primary-v2",
+      "ai-developer-tools-supplement-v2",
+    ]);
+    expect(first.profiles[0]).toEqual({
+      id: "llm-primary-v2",
+      query:
+        '"large language model" in:name,description,readme stars:>=1500 pushed:>=2025-08-11 archived:false fork:false',
+      sort: "updated",
+      order: "desc",
+      perPage: 100,
+      pageLimit: 10,
+      resultLimit: 1_000,
+    });
+  });
+
+  it("allows a trusted v2 subset while preserving registry order", () => {
+    const result = resolveGithubSearchProfileAcquisition({
+      scheduledFor,
+      registryVersion: coverageRegistryVersion,
+      profileIds: ["ai-developer-tools-supplement-v2", "agent-primary-v2"],
+    });
+
+    expect(result.profiles.map(({ id }) => id)).toEqual([
+      "agent-primary-v2",
+      "ai-developer-tools-supplement-v2",
+    ]);
   });
 
   it.each([

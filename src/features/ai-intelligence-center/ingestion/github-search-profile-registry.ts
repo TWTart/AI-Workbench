@@ -11,11 +11,19 @@ import {
   GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1_VERSION,
   type GithubAiSearchProfileV1Id,
 } from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry-v1";
+import {
+  GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2,
+  GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2_VERSION,
+  type GithubAiSearchProfileV2Id,
+} from "@/features/ai-intelligence-center/ingestion/github-search-profile-registry-v2";
 
 export type GithubAiSearchProfileRegistryVersion =
-  typeof GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1_VERSION;
+  | typeof GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1_VERSION
+  | typeof GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2_VERSION;
 
-export type GithubAiSearchProfileId = GithubAiSearchProfileV1Id;
+export type GithubAiSearchProfileId =
+  | GithubAiSearchProfileV1Id
+  | GithubAiSearchProfileV2Id;
 
 export type GithubSearchProfileRegistryErrorCode =
   | "GITHUB_SEARCH_PROFILE_REGISTRY_CONFIGURATION_ERROR"
@@ -49,6 +57,8 @@ export const ACTIVE_GITHUB_AI_SEARCH_PROFILE_REGISTRY_VERSION =
 const registries = Object.freeze({
   [GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1_VERSION]:
     GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1,
+  [GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2_VERSION]:
+    GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2,
 });
 
 function requirePositiveInteger(value: number, maximum: number) {
@@ -112,6 +122,25 @@ function validateRegistry(
 }
 
 validateRegistry(GITHUB_AI_SEARCH_PROFILE_REGISTRY_V1);
+validateRegistry(GITHUB_AI_SEARCH_PROFILE_REGISTRY_V2);
+
+function validateProfileIdsAreAppendOnly() {
+  const publishedProfileIds = new Set<string>();
+
+  for (const registry of Object.values(registries)) {
+    for (const profile of registry.profiles) {
+      if (publishedProfileIds.has(profile.id)) {
+        throw new GithubSearchProfileRegistryError(
+          "GITHUB_SEARCH_PROFILE_REGISTRY_CONFIGURATION_ERROR",
+        );
+      }
+
+      publishedProfileIds.add(profile.id);
+    }
+  }
+}
+
+validateProfileIdsAreAppendOnly();
 
 export function getGithubSearchProfileRegistry(
   version: string = ACTIVE_GITHUB_AI_SEARCH_PROFILE_REGISTRY_VERSION,
@@ -160,7 +189,6 @@ function resolveProfile(
     scheduledFor,
     profile.timeWindow.lookbackDays,
   );
-
   return Object.freeze({
     id: profile.id,
     query: [
