@@ -55,6 +55,8 @@
   - Task 2.3-B Registry Attribution v2（Completed / Accepted / Frozen）
 - Current Branch：`feature/ai-intelligence-ingestion-v2.1.2`
 - Current Status：COMPLETED / ACCEPTED / FROZEN
+- AI Module Mode：READ ONLY / NO FURTHER EXPANSION
+- Next Development Target：Hospital Center
 - Current Task：AI Intelligence Center Personal v1.0 Release completed
 - Production Deployment：`https://ai-workbench-sooty.vercel.app`
 - Production Database：Phase 2 existing migration chain applied; no new migration or schema design
@@ -68,7 +70,7 @@
 - Task 2.1.3-H Freeze Status：COMPLETED / FROZEN
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`
 - Freeze Target：`58048cb95706d8d62d05e33357680591f4eeb125`
-- Current Activity：AI Intelligence Center frozen；next product focus may move to Hospital Center only after separate human authorization
+- Current Activity：AI Intelligence Center remains read-only；next development target is Hospital Center
 - Not Started：
   - Worker
   - Queue
