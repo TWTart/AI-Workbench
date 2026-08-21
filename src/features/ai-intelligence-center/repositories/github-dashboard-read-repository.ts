@@ -1,5 +1,6 @@
 import "server-only";
 
+import { readGithubDashboardSourceAttribution } from "@/features/ai-intelligence-center/dashboard/github-dashboard-source-attribution";
 import { createGithubAiPublicationManifest } from "@/features/ai-intelligence-center/intelligence/manifest/github-ai-publication-manifest";
 import type {
   AiDiscoveryProjectionRepositoryEvidence,
@@ -309,25 +310,42 @@ function rankedRepositoryEvidence(snapshot: GithubAiRankingSnapshot) {
   return selected;
 }
 
-async function findSourceArtifactDigest(
+async function findSourceArtifactAttribution(
   ownerId: string,
   snapshot: GithubAiRankingSnapshot,
+  repositoryIds: readonly number[],
 ) {
   const client = createSupabaseAdminClient();
   const { data, error } = await client
     .from("github_ai_ingestion_source_artifacts")
-    .select("payload_digest,collected_at,coverage_status,candidate_count")
+    .select("payload_digest,collected_at,coverage_status,candidate_count,registry_version,artifact_payload")
     .eq("owner_id", ownerId)
     .eq("collected_at", snapshot.analysisAt)
     .eq("coverage_status", "complete")
     .eq("candidate_count", snapshot.candidateCount)
     .limit(2);
 
-  if (error || data?.length !== 1 || !digestPattern.test(data[0].payload_digest)) {
+  if (
+    error ||
+    data?.length !== 1 ||
+    !digestPattern.test(data[0].payload_digest) ||
+    data[0].registry_version !== snapshot.searchProfileRegistryVersion
+  ) {
     return readFailed();
   }
 
-  return data[0].payload_digest;
+  try {
+    return readGithubDashboardSourceAttribution({
+      artifactPayload: data[0].artifact_payload,
+      payloadDigest: data[0].payload_digest,
+      registryVersion: data[0].registry_version,
+      collectedAt: data[0].collected_at,
+      candidateCount: data[0].candidate_count,
+      requestedRepositoryIds: repositoryIds,
+    });
+  } catch {
+    return readFailed();
+  }
 }
 
 async function findRepositoryRows(ownerId: string, repositoryIds: readonly number[]) {
@@ -360,7 +378,11 @@ export async function getAiDiscoveryDashboardProjectionEvidence(
     const ownerId = requireOwner(authorizedOwnerId);
     const rankedEvidence = rankedRepositoryEvidence(snapshot);
     const repositoryIds = [...rankedEvidence.keys()].sort((left, right) => left - right);
-    const sourceArtifactDigest = await findSourceArtifactDigest(ownerId, snapshot);
+    const sourceAttribution = await findSourceArtifactAttribution(
+      ownerId,
+      snapshot,
+      repositoryIds,
+    );
     const rows = await findRepositoryRows(ownerId, repositoryIds);
 
     if (rows.length !== repositoryIds.length) {
@@ -369,10 +391,15 @@ export async function getAiDiscoveryDashboardProjectionEvidence(
 
     const repositories = rows.map((row) => {
       const metrics = rankedEvidence.get(row.github_repository_id);
+      const sourceCategoryAttributions =
+        sourceAttribution.categoriesByRepositoryId.get(
+          row.github_repository_id,
+        );
 
       if (
         row.owner_id !== ownerId ||
         !metrics ||
+        !sourceCategoryAttributions ||
         !Array.isArray(row.github_topics)
       ) {
         return readFailed();
@@ -385,6 +412,7 @@ export async function getAiDiscoveryDashboardProjectionEvidence(
         description: row.description,
         language: row.language,
         topics: Object.freeze([...row.github_topics]),
+        sourceCategoryAttributions,
         stars: metrics.stars,
         forks: metrics.forks,
         githubUpdatedAt: row.github_updated_at,
@@ -393,7 +421,7 @@ export async function getAiDiscoveryDashboardProjectionEvidence(
     });
 
     return Object.freeze({
-      sourceArtifactDigest,
+      sourceArtifactDigest: sourceAttribution.sourceArtifactDigest,
       collectedAt: snapshot.analysisAt,
       repositories: Object.freeze(repositories),
     });

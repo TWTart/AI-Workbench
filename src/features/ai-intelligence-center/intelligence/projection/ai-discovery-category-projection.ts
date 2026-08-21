@@ -8,6 +8,7 @@ import {
 import {
   AI_DISCOVERY_CATEGORY_PROJECTION_TAXONOMY_V1_VERSION,
   AI_DISCOVERY_CATEGORY_PROJECTION_V1_VERSION,
+  AI_DISCOVERY_CATEGORY_IDS,
   type AiDiscoveryCategoryId,
   getAiDiscoveryCategoryProjectionTaxonomy,
 } from "@/features/ai-intelligence-center/intelligence/projection/ai-discovery-category-taxonomy";
@@ -26,10 +27,29 @@ export type AiDiscoveryProjectionRepositoryEvidence = Readonly<{
   language: string | null;
   topics: readonly string[];
   metadata?: readonly string[];
+  sourceCategoryAttributions?: readonly AiDiscoveryCategoryId[];
   stars: number;
   forks: number;
   githubUpdatedAt: string;
   observedAt: string;
+}>;
+
+const AI_DISCOVERY_DASHBOARD_SOURCE_ATTRIBUTION_V1_VERSION =
+  "ai-discovery-dashboard-source-attribution-v1" as const;
+const AI_DISCOVERY_DASHBOARD_SOURCE_ATTRIBUTION_REASON =
+  "DASHBOARD_CATEGORY_SOURCE_PROFILE_ATTRIBUTION" as const;
+
+type AiDiscoveryProjectionClassification = Readonly<{
+  category: AiDiscoveryCategoryId;
+  confidence: number;
+  confidenceBand: AiDiscoveryCategoryClassification["confidenceBand"];
+  reasonCode:
+    | AiDiscoveryCategoryClassification["reasonCode"]
+    | typeof AI_DISCOVERY_DASHBOARD_SOURCE_ATTRIBUTION_REASON;
+  matchedRules: readonly string[];
+  classifierVersion:
+    | AiDiscoveryCategoryClassification["classifierVersion"]
+    | typeof AI_DISCOVERY_DASHBOARD_SOURCE_ATTRIBUTION_V1_VERSION;
 }>;
 
 export type AiDiscoveryPublishedSnapshotProjectionInput = Readonly<{
@@ -67,10 +87,10 @@ export type AiDiscoveryProjectedRepository = Readonly<{
   persistedScore: number;
   rankingConfidence: GithubAiRankingConfidence;
   classificationConfidence: number;
-  confidenceBand: AiDiscoveryCategoryClassification["confidenceBand"];
-  reasonCode: AiDiscoveryCategoryClassification["reasonCode"];
+  confidenceBand: AiDiscoveryProjectionClassification["confidenceBand"];
+  reasonCode: AiDiscoveryProjectionClassification["reasonCode"];
   matchedRules: readonly string[];
-  classifierVersion: AiDiscoveryCategoryClassification["classifierVersion"];
+  classifierVersion: AiDiscoveryProjectionClassification["classifierVersion"];
 }>;
 
 export type AiDiscoveryCategoryRanking = Readonly<{
@@ -110,7 +130,7 @@ type RankedSource = Readonly<{
 type PreparedProjection = Readonly<{
   source: RankedSource;
   evidence: AiDiscoveryProjectionRepositoryEvidence;
-  classification: AiDiscoveryCategoryClassification;
+  classification: AiDiscoveryProjectionClassification;
 }>;
 
 const uuidPattern =
@@ -239,6 +259,10 @@ function validateEvidence(
     typeof evidence?.githubUpdatedAt === "string"
       ? Date.parse(evidence.githubUpdatedAt)
       : Number.NaN;
+  const sourceCategoryAttributions =
+    evidence?.sourceCategoryAttributions === undefined
+      ? Object.freeze([] as AiDiscoveryCategoryId[])
+      : evidence.sourceCategoryAttributions;
 
   if (
     !isRecord(evidence) ||
@@ -255,6 +279,13 @@ function validateEvidence(
         evidence.language.length > 100)) ||
     !Array.isArray(evidence.topics) ||
     (evidence.metadata !== undefined && !Array.isArray(evidence.metadata)) ||
+    !Array.isArray(sourceCategoryAttributions) ||
+    sourceCategoryAttributions.length > AI_DISCOVERY_CATEGORY_IDS.length ||
+    new Set(sourceCategoryAttributions).size !==
+      sourceCategoryAttributions.length ||
+    sourceCategoryAttributions.some(
+      (category) => !AI_DISCOVERY_CATEGORY_IDS.includes(category),
+    ) ||
     typeof evidence.githubUpdatedAt !== "string" ||
     !Number.isFinite(githubUpdatedAtEpoch) ||
     evidence.observedAt !== analysisAt
@@ -267,6 +298,11 @@ function validateEvidence(
   requireNonNegativeInteger(evidence.forks);
   return Object.freeze({
     ...evidence,
+    sourceCategoryAttributions: Object.freeze(
+      AI_DISCOVERY_CATEGORY_IDS.filter((category) =>
+        sourceCategoryAttributions.includes(category),
+      ),
+    ),
     githubUpdatedAt: new Date(githubUpdatedAtEpoch).toISOString(),
   });
 }
@@ -436,7 +472,32 @@ function buildProjection(
       metadata: repositoryEvidence.metadata,
     });
 
-    for (const categoryClassification of classification.classifications) {
+    const classifications: AiDiscoveryProjectionClassification[] = [
+      ...classification.classifications,
+    ];
+    const classifiedCategories = new Set(
+      classifications.map(({ category }) => category),
+    );
+
+    for (const category of repositoryEvidence.sourceCategoryAttributions ?? []) {
+      if (!classifiedCategories.has(category)) {
+        classifications.push(
+          Object.freeze({
+            category,
+            confidence: taxonomy.membershipThreshold,
+            confidenceBand: "qualified" as const,
+            reasonCode: AI_DISCOVERY_DASHBOARD_SOURCE_ATTRIBUTION_REASON,
+            matchedRules: Object.freeze([
+              `${category}.source-profile-attribution.v1`,
+            ]),
+            classifierVersion:
+              AI_DISCOVERY_DASHBOARD_SOURCE_ATTRIBUTION_V1_VERSION,
+          }),
+        );
+      }
+    }
+
+    for (const categoryClassification of classifications) {
       preparedByCategory.get(categoryClassification.category)?.push(
         Object.freeze({
           source,

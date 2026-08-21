@@ -288,6 +288,38 @@ describe("AI Discovery Category Ranking Projection", () => {
     ).toBe(50);
   });
 
+  it("admits exact Source Profile attribution without recalculating score", () => {
+    const fixture = snapshotFixture([
+      {
+        id: 51,
+        repositoryName: "plain-repository",
+        description: "A general purpose utility",
+        topics: [],
+        stars: 1_234,
+      },
+    ]);
+    const evidence = [
+      {
+        ...fixture.evidence[0],
+        sourceCategoryAttributions: ["llm" as const],
+      },
+    ];
+    const result = buildAiDiscoveryCategoryProjection(
+      projectionInput(fixture.snapshot, evidence),
+    );
+    const llm = result.categories.find(
+      ({ categoryId }) => categoryId === "llm",
+    );
+
+    expect(llm?.repositories).toHaveLength(1);
+    expect(llm?.repositories[0]).toMatchObject({
+      githubRepositoryId: 51,
+      persistedScore: maximumPersistedScore(fixture.snapshot, 51),
+      reasonCode: "DASHBOARD_CATEGORY_SOURCE_PROFILE_ATTRIBUTION",
+      classifierVersion: "ai-discovery-dashboard-source-attribution-v1",
+    });
+  });
+
   it("is deterministic and independent from evidence input order and network", () => {
     const fixture = snapshotFixture(agentSpecs(4));
     const fetchSpy = vi.spyOn(globalThis, "fetch");
@@ -400,6 +432,33 @@ describe("AI Discovery Category Ranking Projection", () => {
         projectionInput(fixture.snapshot, [
           { ...fixture.evidence[0], stars: 1 },
           fixture.evidence[1],
+        ]),
+      ),
+    ).toThrow(AiDiscoveryCategoryProjectionError);
+  });
+
+  it("rejects duplicate or unsupported Source category attribution", () => {
+    const fixture = snapshotFixture(agentSpecs(1));
+
+    expect(() =>
+      buildAiDiscoveryCategoryProjection(
+        projectionInput(fixture.snapshot, [
+          {
+            ...fixture.evidence[0],
+            sourceCategoryAttributions: ["agent", "agent"],
+          },
+        ]),
+      ),
+    ).toThrow(AiDiscoveryCategoryProjectionError);
+    expect(() =>
+      buildAiDiscoveryCategoryProjection(
+        projectionInput(fixture.snapshot, [
+          {
+            ...fixture.evidence[0],
+            sourceCategoryAttributions: [
+              "unsupported",
+            ] as unknown as readonly (typeof AI_DISCOVERY_CATEGORY_IDS)[number][],
+          },
         ]),
       ),
     ).toThrow(AiDiscoveryCategoryProjectionError);
