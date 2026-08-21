@@ -101,9 +101,14 @@ class SourceArtifactApi {
   readonly methods: string[] = [];
   private sequence = 0;
   private failNextRequest = false;
+  private offsetTimestampResponse = false;
 
   failNext() {
     this.failNextRequest = true;
+  }
+
+  respondWithOffsetTimestamp() {
+    this.offsetTimestampResponse = true;
   }
 
   readonly fetch: typeof fetch = async (input, init) => {
@@ -183,7 +188,9 @@ class SourceArtifactApi {
       source_identifier: String(value.source_identifier),
       source_version: String(value.source_version),
       registry_version: String(value.registry_version),
-      collected_at: String(value.collected_at),
+      collected_at: this.offsetTimestampResponse
+        ? String(value.collected_at).replace(".000Z", "+00:00")
+        : String(value.collected_at),
       coverage_status: String(value.coverage_status),
       candidate_count: Number(value.candidate_count),
       payload_digest: String(value.payload_digest),
@@ -240,6 +247,17 @@ describe("GitHub AI Source Artifact Repository", () => {
     const first = await persistGithubAiSourceArtifact(sourceResult());
     const second = await persistGithubAiSourceArtifact(sourceResult());
 
+    expect(second.record.id).toBe(first.record.id);
+    expect(api.rows).toHaveLength(1);
+  });
+
+  it("treats equivalent PostgreSQL timestamptz text as the same immutable instant", async () => {
+    api.respondWithOffsetTimestamp();
+
+    const first = await persistGithubAiSourceArtifact(sourceResult());
+    const second = await persistGithubAiSourceArtifact(sourceResult());
+
+    expect(first.record.collected_at).toBe("2026-08-13T00:00:00+00:00");
     expect(second.record.id).toBe(first.record.id);
     expect(api.rows).toHaveLength(1);
   });

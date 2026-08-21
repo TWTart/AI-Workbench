@@ -87,6 +87,16 @@ function sameJson(left: Json, right: Json) {
     JSON.stringify(canonicalJson(right));
 }
 
+function timestampIdentity(value: string) {
+  const epoch = Date.parse(value);
+
+  if (!Number.isFinite(epoch)) {
+    throw new GithubAiSourceArtifactPersistenceError();
+  }
+
+  return new Date(epoch).toISOString();
+}
+
 function artifactRecord(
   ownerId: string,
   artifact: GithubAiSourceArtifact,
@@ -115,7 +125,7 @@ function immutableIdentity(row: SourceArtifactInsert | GithubAiSourceArtifactRow
     source_identifier: row.source_identifier,
     source_version: row.source_version,
     registry_version: row.registry_version,
-    collected_at: row.collected_at,
+    collected_at: timestampIdentity(row.collected_at),
     coverage_status: row.coverage_status,
     candidate_count: row.candidate_count,
     payload_digest: row.payload_digest,
