@@ -103,7 +103,7 @@ export function DoctorManager({ initialCreate = false, initialWatchFilter = "all
     });
   }, [departmentId, directory.doctors, hospitalId, search, watchFilter]);
 
-  if (isAuthLoading) return <div className="grid min-h-[70vh] place-items-center text-sm text-zinc-400">正在确认登录状态…</div>;
+  if (isAuthLoading) return <div className="grid min-h-[70vh] place-items-center text-sm text-muted">正在确认登录状态…</div>;
   if (!session) return <AuthPanel client={client} />;
 
   async function handleCreate(input: DoctorInput) {
@@ -175,51 +175,51 @@ export function DoctorManager({ initialCreate = false, initialWatchFilter = "all
   return (
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Link className="text-sm text-zinc-500 transition hover:text-cyan-300" href="/hospital-registration">← 返回医院管理</Link>
-        <button className="text-left text-xs text-zinc-500 transition hover:text-white" onClick={() => void client.auth.signOut()} type="button">退出 {session.user.email ?? "当前账户"}</button>
+        <Link className="text-sm text-muted transition hover:text-accent" href="/hospital-registration">← 返回医院管理</Link>
+        <button className="text-left text-xs text-muted transition hover:text-ink" onClick={() => void client.auth.signOut()} type="button">退出 {session.user.email ?? "当前账户"}</button>
       </div>
 
-      <header className="mt-7 flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
-        <div><p className="text-sm font-medium text-cyan-300">SPECIALIST DIRECTORY</p><h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">专家管理</h1><p className="mt-3 text-sm leading-6 text-zinc-400">按医院和科室整理专家、出诊与放号信息。</p></div>
-        <button className="h-11 rounded-xl bg-cyan-300 px-5 text-sm font-medium text-zinc-950 transition hover:bg-cyan-200" onClick={() => setIsFormOpen(true)} type="button">＋ 新增专家</button>
+      <header className="mt-7 flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div><p className="text-sm font-medium text-accent">SPECIALIST DIRECTORY</p><h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">专家管理</h1><p className="mt-3 text-sm leading-6 text-muted">按医院和科室整理专家、出诊与放号信息。</p></div>
+        <button className="h-11 rounded-sm bg-gold px-5 text-sm font-medium text-ink transition hover:bg-gold" onClick={() => setIsFormOpen(true)} type="button">＋ 新增专家</button>
       </header>
 
-      <section className="mt-7 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+      <section className="mt-7 rounded-md border border-line bg-soft p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_220px_220px_180px_auto]">
-          <input className="h-11 rounded-xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-cyan-300/40" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索专家姓名" aria-label="搜索专家姓名" />
-          <select className="h-11 rounded-xl border border-white/10 bg-zinc-900 px-4 text-sm text-zinc-200 outline-none" value={hospitalId} onChange={(event) => { setHospitalId(event.target.value); setDepartmentId("all"); }} aria-label="按医院筛选">
+          <input className="h-11 rounded-sm border border-line bg-soft px-4 text-sm text-ink outline-none placeholder:text-muted focus:border-accent/30" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索专家姓名" aria-label="搜索专家姓名" />
+          <select className="h-11 rounded-sm border border-line bg-soft px-4 text-sm text-ink outline-none" value={hospitalId} onChange={(event) => { setHospitalId(event.target.value); setDepartmentId("all"); }} aria-label="按医院筛选">
             <option value="all">全部医院</option>
             {directory.hospitals.map((hospital) => <option key={hospital.id} value={hospital.id}>{hospital.name}</option>)}
           </select>
-          <select className="h-11 rounded-xl border border-white/10 bg-zinc-900 px-4 text-sm text-zinc-200 outline-none" value={departmentId} onChange={(event) => setDepartmentId(event.target.value)} aria-label="按科室筛选">
+          <select className="h-11 rounded-sm border border-line bg-soft px-4 text-sm text-ink outline-none" value={departmentId} onChange={(event) => setDepartmentId(event.target.value)} aria-label="按科室筛选">
             <option value="all">全部科室</option>
             {availableDepartments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
           </select>
-          <select className="h-11 rounded-xl border border-white/10 bg-zinc-900 px-4 text-sm text-zinc-200 outline-none" value={watchFilter} onChange={(event) => setWatchFilter(event.target.value)} aria-label="按关注状态筛选">
+          <select className="h-11 rounded-sm border border-line bg-soft px-4 text-sm text-ink outline-none" value={watchFilter} onChange={(event) => setWatchFilter(event.target.value)} aria-label="按关注状态筛选">
             <option value="all">全部关注状态</option><option value="watched">重点关注</option><option value="normal">普通</option>
           </select>
-          <button className="h-11 rounded-xl border border-white/10 px-4 text-sm text-zinc-300 transition hover:bg-white/5" onClick={() => void load()} type="button">刷新</button>
+          <button className="h-11 rounded-sm border border-line px-4 text-sm text-ink transition hover:bg-soft" onClick={() => void load()} type="button">刷新</button>
         </div>
       </section>
 
-      {error ? <p className="mt-5 rounded-xl border border-rose-300/20 bg-rose-300/10 px-4 py-3 text-sm text-rose-200" role="alert">{error}</p> : null}
-      {notice ? <p className="mt-5 rounded-xl border border-emerald-300/20 bg-emerald-300/10 px-4 py-3 text-sm text-emerald-200" role="status">{notice}</p> : null}
+      {error ? <p className="mt-5 rounded-sm border border-negative/30 bg-negative/10 px-4 py-3 text-sm text-negative" role="alert">{error}</p> : null}
+      {notice ? <p className="mt-5 rounded-sm border border-positive/30 bg-positive/10 px-4 py-3 text-sm text-positive" role="status">{notice}</p> : null}
 
       <section className="mt-6 grid gap-4 lg:grid-cols-2" aria-busy={isLoading}>
-        {isLoading ? <p className="text-sm text-zinc-500">正在加载专家…</p> : null}
-        {!isLoading && visibleDoctors.length === 0 ? <div className="col-span-full rounded-2xl border border-dashed border-white/10 px-6 py-16 text-center text-sm text-zinc-500">暂时没有匹配的专家</div> : null}
+        {isLoading ? <p className="text-sm text-muted">正在加载专家…</p> : null}
+        {!isLoading && visibleDoctors.length === 0 ? <div className="col-span-full rounded-md border border-dashed border-line px-6 py-16 text-center text-sm text-muted">暂时没有匹配的专家</div> : null}
         {visibleDoctors.map((doctor) => (
-          <article className={`rounded-2xl border p-5 shadow-xl shadow-black/10 ${doctor.is_watched ? "border-amber-300/25 bg-gradient-to-br from-amber-300/[0.08] to-white/[0.025]" : "border-white/10 bg-white/[0.04]"}`} key={doctor.id}>
+          <article className={`rounded-md border p-5 shadow-sm  ${doctor.is_watched ? "border-warning/30 bg-panel" : "border-line bg-soft"}`} key={doctor.id}>
             <div className="flex items-start justify-between gap-4">
-              <div><p className="text-xs text-cyan-300">{doctor.hospital_name} · {doctor.department_name}</p><h2 className="mt-2 text-xl font-medium text-white">{doctor.name} <span className="text-sm font-normal text-zinc-500">{doctor.title}</span></h2></div>
-              {doctor.is_watched ? <span className="shrink-0 rounded-full bg-amber-300/10 px-2.5 py-1 text-xs text-amber-200 ring-1 ring-amber-300/20">★ 重点关注</span> : null}
+              <div><p className="text-xs text-accent">{doctor.hospital_name} · {doctor.department_name}</p><h2 className="mt-2 text-xl font-medium text-ink">{doctor.name} <span className="text-sm font-normal text-muted">{doctor.title}</span></h2></div>
+              {doctor.is_watched ? <span className="shrink-0 rounded-full bg-warning/10 px-2.5 py-1 text-xs text-warning ring-1 ring-warning/30">★ 重点关注</span> : null}
             </div>
-            <p className="mt-4 text-sm leading-6 text-zinc-400"><span className="text-zinc-600">擅长：</span>{doctor.specialties || "未填写"}</p>
+            <p className="mt-4 text-sm leading-6 text-muted"><span className="text-muted">擅长：</span>{doctor.specialties || "未填写"}</p>
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl bg-black/15 p-3"><p className="text-xs text-zinc-600">出诊时间</p><p className="mt-1 text-zinc-300">{doctor.clinic_schedule || "未填写"}</p></div>
-              <div className="rounded-xl bg-black/15 p-3"><p className="text-xs text-zinc-600">放号时间</p><p className="mt-1 text-zinc-300">{doctor.release_time?.slice(0, 5) || "未填写"}</p></div>
+              <div className="rounded-sm bg-soft p-3"><p className="text-xs text-muted">出诊时间</p><p className="mt-1 text-ink">{doctor.clinic_schedule || "未填写"}</p></div>
+              <div className="rounded-sm bg-soft p-3"><p className="text-xs text-muted">放号时间</p><p className="mt-1 text-ink">{doctor.release_time?.slice(0, 5) || "未填写"}</p></div>
             </div>
-            <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
+            <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
               <select
                 className={`rounded-full border-0 px-2.5 py-1 text-xs outline-none ring-1 disabled:opacity-50 ${doctorStatusClasses[doctor.current_status]}`}
                 value={doctor.current_status}
@@ -227,14 +227,14 @@ export function DoctorManager({ initialCreate = false, initialWatchFilter = "all
                 onChange={(event) => void handleStatusChange(doctor, event.target.value as AvailabilityStatus)}
                 aria-label={`修改${doctor.name}的挂号状态`}
               >
-                {doctorStatusOptions.map((option) => <option className="bg-zinc-900 text-zinc-200" key={option.value} value={option.value}>{option.label}</option>)}
+                {doctorStatusOptions.map((option) => <option className="bg-soft text-ink" key={option.value} value={option.value}>{option.label}</option>)}
               </select>
-              {doctor.registration_url ? <a className="text-xs text-cyan-300 hover:text-cyan-200" href={doctor.registration_url} target="_blank" rel="noreferrer">官方挂号 ↗</a> : null}
+              {doctor.registration_url ? <a className="text-xs text-accent hover:text-accent" href={doctor.registration_url} target="_blank" rel="noreferrer">官方挂号 ↗</a> : null}
             </div>
             <div className="mt-4 flex gap-2">
-              <button className={`rounded-lg px-3 py-2 text-xs transition disabled:opacity-50 ${doctor.is_watched ? "border border-amber-300/20 text-amber-200 hover:bg-amber-300/10" : "border border-white/10 text-zinc-300 hover:bg-white/5"}`} disabled={watchingDoctorId === doctor.id} onClick={() => void handleWatchToggle(doctor)} type="button">{watchingDoctorId === doctor.id ? "更新中…" : doctor.is_watched ? "取消重点" : "☆ 重点关注"}</button>
-              <button className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 transition hover:bg-white/5" onClick={() => setEditingDoctor(doctor)} type="button">编辑</button>
-              <button className="rounded-lg border border-rose-300/15 px-3 py-2 text-xs text-rose-300 transition hover:bg-rose-300/10 disabled:opacity-50" disabled={deletingDoctorId === doctor.id} onClick={() => void handleDelete(doctor)} type="button">{deletingDoctorId === doctor.id ? "检查预约…" : "删除"}</button>
+              <button className={`rounded-lg px-3 py-2 text-xs transition disabled:opacity-50 ${doctor.is_watched ? "border border-warning/30 text-warning hover:bg-warning/10" : "border border-line text-ink hover:bg-soft"}`} disabled={watchingDoctorId === doctor.id} onClick={() => void handleWatchToggle(doctor)} type="button">{watchingDoctorId === doctor.id ? "更新中…" : doctor.is_watched ? "取消重点" : "☆ 重点关注"}</button>
+              <button className="rounded-lg border border-line px-3 py-2 text-xs text-ink transition hover:bg-soft" onClick={() => setEditingDoctor(doctor)} type="button">编辑</button>
+              <button className="rounded-lg border border-negative/30 px-3 py-2 text-xs text-negative transition hover:bg-negative/10 disabled:opacity-50" disabled={deletingDoctorId === doctor.id} onClick={() => void handleDelete(doctor)} type="button">{deletingDoctorId === doctor.id ? "检查预约…" : "删除"}</button>
             </div>
           </article>
         ))}

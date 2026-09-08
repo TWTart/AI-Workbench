@@ -9,6 +9,16 @@
 - `src/lib/supabase`：唯一的 Supabase 客户端封装位置。
 - `supabase/migrations`：可追踪、可重复执行的数据库变更。
 
+## 共享视觉层（2026-09-08）
+
+- `src/components/layout/workbench-shell.tsx`：受保护页面的统一导航壳层，仍在 Owner 校验成功后渲染。
+- `src/components/layout/auth-scene.tsx`：登录与密码恢复页面的共享背景和面板。
+- `src/components/ui/crest.tsx`：原创 SVG 导航与章节徽章。
+- `src/app/globals.css`：米白、深蓝、金色的手册主题；使用 `ink`、`muted`、`panel`、`accent`、`line` 等语义化色彩，业务组件不依赖具体色值。
+- `public/journey-landscape.svg`：本地原创矢量背景，无外部游戏素材或新增运行依赖。
+
+本次仅调整呈现层，Center 数据服务、权限、排名、定时任务和数据库契约沿用原实现。
+
 新增模块时，在 `src/features` 创建独立目录，并在 `src/modules/registry.ts` 注册其页面元数据；不应修改其他模块内部代码。
 
 ## Finance Center

@@ -11,9 +11,9 @@ export const doctorStatusOptions: ReadonlyArray<{ value: AvailabilityStatus; lab
 export const doctorStatusLabels = Object.fromEntries(doctorStatusOptions.map((option) => [option.value, option.label])) as Record<AvailabilityStatus, string>;
 
 export const doctorStatusClasses: Record<AvailabilityStatus, string> = {
-  not_checked: "bg-zinc-400/10 text-zinc-300 ring-zinc-400/20",
-  available_today: "bg-emerald-400/10 text-emerald-300 ring-emerald-400/20",
-  unavailable_today: "bg-rose-400/10 text-rose-300 ring-rose-400/20",
-  booked: "bg-cyan-400/10 text-cyan-300 ring-cyan-400/20",
-  completed: "bg-violet-400/10 text-violet-300 ring-violet-400/20",
+  not_checked: "bg-soft text-ink ring-line",
+  available_today: "bg-positive/10 text-positive ring-positive/30",
+  unavailable_today: "bg-negative/10 text-negative ring-negative/30",
+  booked: "bg-accent/10 text-accent ring-accent/30",
+  completed: "bg-accent/10 text-accent ring-accent/30",
 };

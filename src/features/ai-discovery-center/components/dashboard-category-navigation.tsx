@@ -25,10 +25,10 @@ export function DashboardCategoryNavigation({
           return (
             <button
               aria-selected={active}
-              className={`group rounded-2xl border px-3 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300/70 disabled:cursor-wait disabled:opacity-60 ${
+              className={`group rounded-md border px-3 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 disabled:cursor-wait disabled:opacity-60 ${
                 active
-                  ? "border-violet-300/40 bg-violet-300/[0.12] shadow-[0_12px_36px_rgba(139,92,246,0.12)]"
-                  : "border-white/[0.08] bg-white/[0.025] hover:border-white/15 hover:bg-white/[0.05]"
+                  ? "border-accent bg-gold/30 shadow-sm"
+                  : "border-line bg-soft hover:border-line hover:bg-soft"
               }`}
               disabled={disabled}
               key={category.id}
@@ -39,16 +39,16 @@ export function DashboardCategoryNavigation({
               <span
                 className={`inline-flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 font-mono text-[10px] font-semibold ${
                   active
-                    ? "bg-violet-300 text-violet-950"
-                    : "bg-white/[0.06] text-zinc-400 group-hover:text-zinc-200"
+                    ? "bg-gold text-ink"
+                    : "bg-soft text-muted group-hover:text-ink"
                 }`}
               >
                 {category.mark}
               </span>
-              <span className={`mt-3 block text-xs font-semibold ${active ? "text-white" : "text-zinc-300"}`}>
+              <span className={`mt-3 block text-xs font-semibold ${active ? "text-ink" : "text-ink"}`}>
                 {category.label}
               </span>
-              <span className="mt-0.5 block text-[10px] text-zinc-600">
+              <span className="mt-0.5 block text-[10px] text-muted">
                 {category.caption}
               </span>
             </button>

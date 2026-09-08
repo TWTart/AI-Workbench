@@ -71,9 +71,8 @@ describe("ProtectedLayout", () => {
       userId: "11111111-1111-4111-8111-111111111111",
     });
 
-    await expect(ProtectedLayout({ children: protectedChildren })).resolves.toBe(
-      protectedChildren,
-    );
+    const layout = await ProtectedLayout({ children: protectedChildren });
+    expect(layout.props.children).toBe(protectedChildren);
 
     expect(requireOwner).toHaveBeenCalledOnce();
     expect(redirect).not.toHaveBeenCalled();

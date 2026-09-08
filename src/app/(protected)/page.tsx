@@ -1,40 +1,45 @@
 import Link from "next/link";
-
+import { Crest } from "@/components/ui/crest";
 import { HospitalDashboard } from "@/features/hospital-registration/components/hospital-dashboard";
 import { modules } from "@/modules/registry";
 
+const chapterNames: Record<string, string> = {
+  "hospital-registration": "生活之章",
+  "finance-center": "财富之章",
+  "ai-discovery": "探索之章",
+  "reserved-3": "未完待续",
+};
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_right,_#1f2937_0%,_transparent_31%),linear-gradient(135deg,_#09090b_0%,_#111827_100%)] px-5 py-10 sm:px-8 lg:px-12">
-      <section className="mx-auto max-w-6xl">
-        <div className="mb-12 flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-xl bg-cyan-400/15 text-lg text-cyan-300 ring-1 ring-cyan-300/30">✦</div>
-          <p className="text-sm font-medium tracking-[0.2em] text-zinc-400">PERSONAL WORKBENCH</p>
+    <main className="journal-home">
+      <section className="journey-banner" aria-labelledby="home-title">
+        <div className="banner-copy">
+          <p className="chapter-eyebrow">AD ASTRA · 向着新的日常</p>
+          <h1 id="home-title">欢迎回来，旅行者。</h1>
+          <p className="banner-description">把灵感与生活，写进同一本手册。<br />今天，也从一件值得做的小事开始。</p>
+          <Link className="journey-button" href="/ai-discovery"><span aria-hidden="true">✧</span> 探索今日 AI 项目 <span aria-hidden="true">→</span></Link>
         </div>
-
-        <div className="max-w-2xl">
-          <p className="mb-3 text-sm font-medium text-cyan-300">欢迎回来</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">AI 创作与生活工作台</h1>
-          <p className="mt-5 text-base leading-7 text-zinc-400">将创作、生活与常用工具集中在一个属于你的空间中。</p>
-        </div>
-
-        <HospitalDashboard />
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {modules.map((module) => (
-            <Link className={module.status === "active" ? "block" : "pointer-events-none block"} href={module.status === "active" ? module.href : "#"} key={module.id} aria-disabled={module.status !== "active"}>
-            <article className="group min-h-48 rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/10 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[0.07]">
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-zinc-800 px-2.5 py-1 text-xs text-zinc-300">{module.status === "active" ? "可使用" : "开发中"}</span>
-                <span className="text-zinc-600 transition group-hover:text-cyan-300">→</span>
-              </div>
-              <h2 className="mt-9 text-xl font-medium text-zinc-100">{module.name}</h2>
-              <p className="mt-3 text-sm leading-6 text-zinc-500">{module.description}</p>
-            </article>
-            </Link>
-          ))}
+        <div className="banner-compass" aria-hidden="true"><Crest /><span>探索 · 记录 · 创造</span></div>
+        <div className="banner-caption" aria-hidden="true">THE EVERYDAY ADVENTURE</div>
+      </section>
+      <section className="chapter-section" aria-labelledby="chapters-title">
+        <div className="chapter-heading"><h2 id="chapters-title"><span aria-hidden="true">✧</span> 手册目录</h2><span>选择一个章节，继续探索</span></div>
+        <div className="chapter-grid">
+          {modules.map((module, index) => {
+            const active = module.status === "active";
+            const content = <>
+              <div className="chapter-card-top"><span>{chapterNames[module.id]}</span><span>{String(index + 1).padStart(2, "0")}</span></div>
+              <div className="chapter-emblem"><Crest kind={module.id} /></div>
+              <h3>{active ? module.name : "下一段旅程"}</h3>
+              <p>{active ? module.description : "为未来的灵感，留一页空白"}</p>
+              <div className="chapter-card-bottom"><span>{active ? "进入章节" : "敬请期待"}</span><span aria-hidden="true">{active ? "→" : "◇"}</span></div>
+            </>;
+            return active ? <Link className="chapter-card" href={module.href} key={module.id}>{content}</Link> : <article className="chapter-card chapter-locked" key={module.id}>{content}</article>;
+          })}
         </div>
       </section>
+      <HospitalDashboard />
     </main>
   );
 }

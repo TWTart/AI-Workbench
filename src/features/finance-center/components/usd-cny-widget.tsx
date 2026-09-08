@@ -84,20 +84,20 @@ export function UsdCnyWidget() {
   }, []);
 
   return (
-    <article className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-300/[0.09] via-white/[0.045] to-blue-500/[0.08] p-5 shadow-2xl shadow-black/20 sm:p-7" aria-labelledby="usd-cny-title">
-      <div className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-cyan-300/10 blur-3xl" />
+    <article className="relative overflow-hidden rounded-md border border-line bg-panel p-5 shadow-sm  sm:p-7" aria-labelledby="usd-cny-title">
+      <div className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-accent/10 blur-3xl" />
 
       <div className="relative flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-cyan-300/10 px-2.5 py-1 text-xs font-medium text-cyan-200 ring-1 ring-cyan-300/20">参考汇率</span>
-            <span className="text-xs text-zinc-500">USD / CNY</span>
+            <span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent ring-1 ring-accent/30">参考汇率</span>
+            <span className="text-xs text-muted">USD / CNY</span>
           </div>
-          <h2 className="mt-5 text-xl font-semibold text-white" id="usd-cny-title">美元兑人民币</h2>
+          <h2 className="mt-5 text-xl font-semibold text-ink" id="usd-cny-title">美元兑人民币</h2>
         </div>
 
         <button
-          className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-lg text-zinc-300 transition hover:border-cyan-300/30 hover:bg-white/[0.08] hover:text-cyan-200 disabled:cursor-wait disabled:opacity-60"
+          className="grid size-10 shrink-0 place-items-center rounded-sm border border-line bg-soft text-lg text-ink transition hover:border-accent/30 hover:bg-soft hover:text-accent disabled:cursor-wait disabled:opacity-60"
           type="button"
           onClick={refreshRate}
           disabled={isLoading}
@@ -110,19 +110,19 @@ export function UsdCnyWidget() {
       <div className="relative mt-8" aria-live="polite">
         {quote ? (
           <>
-            <p className="font-mono text-sm tracking-wide text-zinc-400">
-              1 USD = <span className="text-zinc-100">{rateFormatter.format(quote.rate)} CNY</span>
+            <p className="font-mono text-sm tracking-wide text-muted">
+              1 USD = <span className="text-ink">{rateFormatter.format(quote.rate)} CNY</span>
             </p>
 
-            <div className="mt-5 rounded-2xl border border-cyan-300/15 bg-black/20 p-5 sm:p-6">
-              <p className="text-sm text-zinc-500">{baseAmount} USD</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                <span className="mr-2 text-xl font-normal text-cyan-300">≈</span>
+            <div className="mt-5 rounded-md border border-accent/30 bg-soft p-5 sm:p-6">
+              <p className="text-sm text-muted">{baseAmount} USD</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                <span className="mr-2 text-xl font-normal text-accent">≈</span>
                 {cnyFormatter.format(baseAmount * quote.rate)}
               </p>
             </div>
 
-            <div className="mt-5 space-y-1 text-xs leading-5 text-zinc-500">
+            <div className="mt-5 space-y-1 text-xs leading-5 text-muted">
               <p>更新时间：{timeFormatter.format(new Date(quote.fetchedAt))}</p>
               <p>参考汇率日期：{quote.sourceDate}</p>
             </div>
@@ -131,17 +131,17 @@ export function UsdCnyWidget() {
 
         {isLoading && !quote ? (
           <div className="space-y-4" role="status">
-            <p className="text-sm text-zinc-400">正在获取最新参考汇率…</p>
-            <div className="h-28 animate-pulse rounded-2xl bg-white/[0.05]" />
+            <p className="text-sm text-muted">正在获取最新参考汇率…</p>
+            <div className="h-28 animate-pulse rounded-md bg-soft" />
           </div>
         ) : null}
 
-        {isLoading && quote ? <p className="mt-4 text-xs text-cyan-200">正在刷新最新参考汇率…</p> : null}
+        {isLoading && quote ? <p className="mt-4 text-xs text-accent">正在刷新最新参考汇率…</p> : null}
 
         {error ? (
-          <div className="rounded-2xl border border-rose-300/15 bg-rose-300/[0.06] p-4 text-sm text-rose-200" role="alert">
+          <div className="rounded-md border border-negative/30 bg-negative/10 p-4 text-sm text-negative" role="alert">
             <p>{error}</p>
-            <button className="mt-3 text-xs font-medium text-rose-100 underline decoration-rose-200/40 underline-offset-4" type="button" onClick={refreshRate}>
+            <button className="mt-3 text-xs font-medium text-negative underline decoration-rose-200/40 underline-offset-4" type="button" onClick={refreshRate}>
               再试一次
             </button>
           </div>

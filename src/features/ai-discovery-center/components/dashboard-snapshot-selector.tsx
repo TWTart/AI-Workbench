@@ -27,20 +27,20 @@ export function DashboardSnapshotSelector({
   onChange,
 }: DashboardSnapshotSelectorProps) {
   return (
-    <label className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2">
-      <span className="text-[11px] font-medium tracking-wide text-zinc-500">快照</span>
+    <label className="flex items-center gap-3 rounded-sm border border-line bg-soft px-3 py-2">
+      <span className="text-[11px] font-medium tracking-wide text-muted">快照</span>
       <select
         aria-label="选择榜单快照"
-        className="min-w-32 bg-transparent text-xs font-medium text-zinc-200 outline-none disabled:cursor-wait disabled:text-zinc-500"
+        className="min-w-32 bg-transparent text-xs font-medium text-ink outline-none disabled:cursor-wait disabled:text-muted"
         disabled={isLoading}
         onChange={(event) => onChange(event.target.value)}
         value={value}
       >
-        <option className="bg-zinc-950" value="latest">
+        <option className="bg-soft" value="latest">
           最新发布
         </option>
         {history?.snapshots.map(({ snapshotDate }) => (
-          <option className="bg-zinc-950" key={snapshotDate} value={snapshotDate}>
+          <option className="bg-soft" key={snapshotDate} value={snapshotDate}>
             {dateLabel(snapshotDate)}
           </option>
         ))}

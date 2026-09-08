@@ -36,12 +36,12 @@ export function ForgotPasswordForm() {
   return (
     <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
       <div>
-        <label className="block text-sm text-zinc-300" htmlFor="email">
+        <label className="block text-sm text-ink" htmlFor="email">
           邮箱
         </label>
         <input
           autoComplete="email"
-          className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-white outline-none transition placeholder:text-zinc-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+          className="mt-2 h-12 w-full rounded-sm border border-line bg-soft px-4 text-ink outline-none transition placeholder:text-muted focus:border-accent/30 focus:ring-2 focus:ring-accent/30"
           disabled={pending || submitted}
           id="email"
           name="email"
@@ -52,7 +52,7 @@ export function ForgotPasswordForm() {
       </div>
 
       <button
-        className="h-12 w-full rounded-xl bg-cyan-300 font-medium text-zinc-950 transition hover:bg-cyan-200 disabled:cursor-wait disabled:opacity-60"
+        className="h-12 w-full rounded-sm bg-gold font-medium text-ink transition hover:bg-gold disabled:cursor-wait disabled:opacity-60"
         disabled={pending || submitted}
         type="submit"
       >
@@ -61,7 +61,7 @@ export function ForgotPasswordForm() {
 
       {submitted ? (
         <p
-          className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-4 py-3 text-sm text-cyan-100"
+          className="rounded-sm border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-accent"
           role="status"
         >
           {genericResult}
@@ -69,7 +69,7 @@ export function ForgotPasswordForm() {
       ) : null}
 
       <Link
-        className="block text-center text-sm text-zinc-400 transition hover:text-white"
+        className="block text-center text-sm text-muted transition hover:text-ink"
         href="/login"
       >
         返回登录

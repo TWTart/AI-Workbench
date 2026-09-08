@@ -13,7 +13,7 @@ function SubmitButton() {
 
   return (
     <button
-      className="h-12 w-full rounded-xl bg-cyan-300 font-medium text-zinc-950 transition hover:bg-cyan-200 disabled:cursor-wait disabled:opacity-60"
+      className="h-12 w-full rounded-sm bg-gold font-medium text-ink transition hover:bg-gold disabled:cursor-wait disabled:opacity-60"
       disabled={pending}
       type="submit"
     >
@@ -28,12 +28,12 @@ export function ResetPasswordForm() {
   return (
     <form action={formAction} className="mt-8 space-y-5">
       <div>
-        <label className="block text-sm text-zinc-300" htmlFor="password">
+        <label className="block text-sm text-ink" htmlFor="password">
           新密码
         </label>
         <input
           autoComplete="new-password"
-          className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-white outline-none transition focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+          className="mt-2 h-12 w-full rounded-sm border border-line bg-soft px-4 text-ink outline-none transition focus:border-accent/30 focus:ring-2 focus:ring-accent/30"
           id="password"
           minLength={8}
           name="password"
@@ -44,14 +44,14 @@ export function ResetPasswordForm() {
 
       <div>
         <label
-          className="block text-sm text-zinc-300"
+          className="block text-sm text-ink"
           htmlFor="passwordConfirmation"
         >
           确认新密码
         </label>
         <input
           autoComplete="new-password"
-          className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-white outline-none transition focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+          className="mt-2 h-12 w-full rounded-sm border border-line bg-soft px-4 text-ink outline-none transition focus:border-accent/30 focus:ring-2 focus:ring-accent/30"
           id="passwordConfirmation"
           minLength={8}
           name="passwordConfirmation"
@@ -64,7 +64,7 @@ export function ResetPasswordForm() {
 
       {state.status === "error" ? (
         <p
-          className="rounded-xl border border-rose-300/20 bg-rose-300/10 px-4 py-3 text-sm text-rose-200"
+          className="rounded-sm border border-negative/30 bg-negative/10 px-4 py-3 text-sm text-negative"
           role="alert"
         >
           {state.message}

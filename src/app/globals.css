@@ -1,19 +1,189 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #eee9df;
+  --foreground: #344054;
+  --paper: #eee9df;
+  --panel: #faf6ec;
+  --ink: #344054;
+  --muted: #6b6e73;
+  --accent: #806334;
+  --line: #d9cfba;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-soft: #e9e3d6;
+  --color-gold: #dfc998;
+  --color-positive: #28684f;
+  --color-negative: #a43f43;
+  --color-negative-soft: #f0cbca;
+  --color-warning: #876018;
+  --font-sans: "PingFang SC", "Microsoft YaHei", var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+  button:not(:disabled), select { cursor: pointer; }
+  input, textarea, select { accent-color: var(--accent); color-scheme: light; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  ::selection { background: #dfc998; color: #263447; }
+}
+
+.page-ground { background: transparent; }
+.workbench-shell { min-height: 100vh; }
+.skip-link { position: fixed; top: -100px; left: 24px; z-index: 100; padding: 12px 20px; background: var(--panel); }
+.skip-link:focus { top: 12px; }
+.journal-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 30; width: 236px; padding: 36px 19px 20px; background: #29374b; color: #e5ddc9; border-right: 3px double #b9a77780; display: flex; flex-direction: column; }
+.journal-brand { display: flex; align-items: center; gap: 13px; padding: 0 9px; font-family: "Songti SC", Georgia, serif; font-size: 24px; letter-spacing: .12em; }
+.brand-crest { width: 44px; flex-shrink: 0; color: #d8c398; }
+.journal-brand small { display: block; font: 8px var(--font-sans); letter-spacing: .16em; margin-top: 8px; color: #bcbbaa; }
+.sidebar-rule { display: flex; align-items: center; gap: 10px; color: #a89976; font-size: 8px; margin: 32px 10px; }
+.sidebar-rule::before, .sidebar-rule::after { content: ""; height: 1px; flex: 1; background: #a8997645; }
+.sidebar-caption { padding: 0 16px; margin-bottom: 16px; font-size: 10px; letter-spacing: .2em; color: #adb5be; }
+.journal-nav { display: grid; gap: 10px; }
+.journal-nav a { min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 11px 14px; border: 1px solid transparent; border-radius: 3px; transition: background .18s, border-color .18s; font-size: 14px; }
+.journal-nav a:hover { background: #ffffff09; border-color: #d8c39855; }
+.journal-nav a[aria-current] { background: #ebe3d0; color: #344054; border-color: #e8d4a7; box-shadow: 0 0 0 3px #ebe3d00b; }
+.journal-nav a[aria-current]::before { content: ""; position: absolute; left: 9px; width: 4px; height: 22px; background: #d8c398; }
+.nav-crest { width: 27px; height: 27px; flex-shrink: 0; }
+.journal-nav small { margin-left: auto; font: 10px Georgia, serif; opacity: .6; }
+.sidebar-bottom { margin-top: auto; text-align: center; padding-top: 36px; }
+.sidebar-watermark { display: block; margin: 0 auto 20px; width: 115px; color: #b9a777; opacity: .16; }
+.sidebar-bottom > p { font-family: "Songti SC", Georgia, serif; color: #b7bac1; font-size: 12px; letter-spacing: .15em; }
+.sidebar-account { display: flex; align-items: center; gap: 10px; border-top: 1px solid #b9a77740; margin-top: 30px; padding-top: 20px; font-size: 12px; text-align: left; }
+.account-seal { display: grid; place-items: center; border: 1px solid #b9a777; border-radius: 50%; width: 36px; height: 36px; font-family: "Songti SC", serif; color: #dfc998; }
+.sidebar-account small { display: block; font-size: 9px; color: #acb1ba; margin-top: 4px; }
+.sidebar-account form { margin-left: auto; }
+.journal-logout { font-size: 10px; color: #c5c5be; padding: 8px 0; }
+.journal-logout:hover { color: #fff4d5; }
+.journal-body { margin-left: 236px; min-width: 0; background-image: radial-gradient(#aa92711c .6px, transparent .6px); background-size: 6px 6px; }
+.journal-body > main { min-height: calc(100vh - 190px); }
+.journal-topbar { height: 70px; padding: 0 38px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.journal-topbar i { margin: 0 12px; font-style: normal; color: #b9a783; }
+.topbar-motto { font-size: 11px; letter-spacing: .1em; }
+.topbar-motto b { font-size: 24px; margin-left: 20px; font-weight: 400; color: var(--accent); }
+.mobile-account { display: none; }
+.journal-home { max-width: 1440px; margin: auto; padding: 30px 38px 10px; }
+.journey-banner { position: relative; overflow: hidden; min-height: 305px; border: 1px solid #bcb18f; border-radius: 5px; background: linear-gradient(90deg, #f4efe4 0%, #f4efe4ed 30%, #f4efe455 69%, #d7e0d200 100%), url('/journey-landscape.svg') center 49% / cover; }
+.journey-banner::after { content: ""; position: absolute; inset: 9px; border: 1px solid #aa96675c; pointer-events: none; border-radius: 2px; }
+.banner-copy { position: relative; z-index: 1; padding: 35px 35px 38px; }
+.chapter-eyebrow { font: 10px var(--font-sans); letter-spacing: .21em; color: #806c45; }
+.banner-copy h1 { font-size: clamp(28px, 2.8vw, 40px); letter-spacing: .035em; margin: 18px 0 14px; font-weight: 600; color: #344054; }
+.banner-description { font-size: 13px; line-height: 1.95; color: #626976; }
+.journey-button { display: inline-flex; align-items: center; gap: 14px; margin-top: 23px; padding: 10px 21px; min-height: 42px; font-size: 12px; border: 1px solid #c7b183; border-radius: 22px; background: #344054; color: #f1e9d6; box-shadow: inset 0 0 0 3px #f5ecd012; transition: background .2s; }
+.journey-button:hover { background: #48576a; }
+.journey-button > span:first-child { color: #e4cc91; font-size: 18px; }
+.banner-compass { position: absolute; right: 10%; top: 40px; width: 160px; color: #fcf4d9; filter: drop-shadow(0 2px 8px #34405433); text-align: center; }
+.banner-compass svg { width: 100%; }
+.banner-compass span { display: block; margin-top: 22px; font: 12px "Songti SC", serif; letter-spacing: .2em; }
+.banner-caption { position: absolute; bottom: 25px; right: 26px; color: #f9f4e5; font: 8px Georgia, serif; letter-spacing: .28em; }
+.chapter-section { margin-top: 32px; }
+.chapter-heading { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.chapter-heading::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.chapter-heading h2 { font-size: 21px; white-space: nowrap; }
+.chapter-heading h2 span { color: #ac8e50; margin-right: 8px; }
+.chapter-heading > span { font-size: 11px; color: var(--muted); }
+.chapter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+.chapter-card { position: relative; padding: 16px 20px 0; border: 1px solid #d2c5ac; border-radius: 4px; background: #faf6ec; box-shadow: 0 3px 9px #5e51470a; transition: border-color .2s, background .2s, transform .2s; }
+.chapter-card::before { content: ""; position: absolute; inset: 5px; border: 1px solid #d8cdb566; border-bottom: 0; pointer-events: none; }
+.chapter-card:is(a):hover { background: #fffaf0; border-color: #a98b51; transform: translateY(-3px); }
+.chapter-card-top { display: flex; justify-content: space-between; font-size: 9px; color: #8b7857; letter-spacing: .12em; }
+.chapter-card-top span:last-child { font: 13px Georgia, serif; }
+.chapter-emblem { display: grid; place-items: center; height: 93px; color: #9c8251; }
+.chapter-emblem svg { width: 53px; height: 53px; }
+.chapter-card h3 { text-align: center; font-size: 19px; font-weight: 600; letter-spacing: .06em; }
+.chapter-card > p { margin: 9px auto 20px; text-align: center; max-width: 180px; font-size: 11px; line-height: 1.85; min-height: 41px; color: var(--muted); }
+.chapter-card-bottom { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 12px 0; color: #806334; font-size: 11px; }
+.chapter-locked { background: #e9e4da; }
+.chapter-locked .chapter-emblem { opacity: .5; }
+.chapter-locked .chapter-card-bottom { color: var(--muted); }
+.journal-footer { padding: 28px 20px; text-align: center; color: #907d5c; font-size: 10px; letter-spacing: .16em; }
+.journal-footer > span { color: #baa77e; }
+.journal-footer p { margin-top: 10px; color: var(--muted); font-size: 10px; }
+
+/* Shared authentication composition; the forms retain their existing actions. */
+.auth-scene { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-items: center; grid-template-columns: 1fr minmax(360px, 440px); gap: 70px; padding: 90px max(7vw, 24px); background: linear-gradient(90deg,#273c5366,#243b521a), url('/journey-landscape.svg') center / cover; }
+.auth-scene::after { content: ""; position: absolute; inset: 22px; border: 1px solid #f2e4ba66; pointer-events: none; z-index: -1; }
+.auth-intro { color: #fffae8; align-self: center; padding-bottom: 80px; text-shadow: 0 2px 16px #1c374c55; }
+.auth-intro .auth-crest { width: 76px; color: #f4e7bf; margin-bottom: 26px; }
+.auth-intro > p:first-of-type { font-size: 11px; letter-spacing: .35em; }
+.auth-intro h2 { font-size: clamp(40px, 5vw, 65px); letter-spacing: .15em; margin: 20px 0; }
+.auth-intro > p:last-child { font: 16px/2 "Songti SC", Georgia, serif; letter-spacing: .12em; }
+.auth-panel { position: relative; width: 100%; padding: 37px; border-radius: 5px; border: 1px solid #d3c299; background: #f8f2e7f5; box-shadow: 0 18px 60px #26384930; }
+.auth-panel::before { content: ""; position: absolute; inset: 8px; border: 1px solid #c6b38888; border-radius: 2px; pointer-events: none; }
+.auth-panel > * { position: relative; }
+.auth-panel input { border-radius: 3px; background: #e9e4d9; box-shadow: inset 0 1px 3px #3d404c08; }
+.auth-panel button[type=submit] { border-radius: 26px; background: #344054; color: #f6eedb; border: 1px solid #c4ac7b; box-shadow: inset 0 0 0 3px #f2dfb015; }
+.auth-panel button[type=submit]:hover { background: #48566b; }
+.auth-footnote { position: absolute; bottom: 40px; left: 0; right: 0; text-align: center; color: #f4ebd1; font-size: 10px; letter-spacing: .25em; }
+
+@media (min-width: 1024px) and (max-width: 1380px) {
+  .journal-sidebar { width: 210px; padding-inline: 14px; }
+  .journal-body { margin-left: 210px; }
+  .journal-home { padding-inline: 26px; }
+  .chapter-grid { gap: 12px; }
+  .chapter-card { padding-inline: 14px; }
+}
+@media (max-width: 1023px) {
+  .journal-sidebar { position: relative; width: 100%; padding: 18px 24px 12px; border-right: 0; border-bottom: 3px double #b9a77780; }
+  .journal-brand { font-size: 21px; padding: 0; }
+  .brand-crest { width: 34px; }
+  .sidebar-rule, .sidebar-caption, .sidebar-bottom { display: none; }
+  .journal-nav { display: flex; gap: 8px; margin-top: 18px; overflow-x: auto; }
+  .journal-nav a { flex: 1; white-space: nowrap; min-height: 46px; padding: 8px 12px; font-size: 12px; justify-content: center; }
+  .journal-nav a[aria-current]::before, .journal-nav small { display: none; }
+  .nav-crest { width: 22px; height: 22px; }
+  .journal-body { margin-left: 0; }
+  .mobile-account { display: block; }
+  .topbar-motto { display: none; }
+  .journal-topbar { height: 52px; padding-inline: 25px; }
+  .journal-home { padding: 24px; }
+  .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .auth-scene { gap: 30px; padding: 65px 6vw; grid-template-columns: 1fr minmax(320px, 400px); }
+  .auth-intro h2 { font-size: 40px; }
+}
+@media (max-width: 640px) {
+  .journal-sidebar { padding: 15px 14px 10px; }
+  .journal-nav { gap: 4px; }
+  .journal-nav a { gap: 5px; padding: 9px 6px; font-size: 11px; }
+  .nav-crest { width: 19px; height: 19px; }
+  .topbar-motto { display: none; }
+  .journal-topbar { padding-inline: 18px; }
+  .journal-home { padding: 18px 14px; }
+  .journey-banner { min-height: 308px; background-position: center, 65% center; }
+  .banner-copy { padding: 30px 24px; }
+  .banner-copy h1 { font-size: 28px; }
+  .banner-description { max-width: 260px; font-size: 12px; }
+  .banner-compass { width: 100px; right: -25px; top: 30px; opacity: .22; }
+  .banner-compass span, .banner-caption { display: none; }
+  .chapter-heading { gap: 10px; }
+  .chapter-heading h2 { font-size: 19px; }
+  .chapter-heading > span { font-size: 10px; }
+  .chapter-heading::after { display: none; }
+  .chapter-grid { gap: 12px; }
+  .chapter-card { padding: 14px 13px 0; }
+  .chapter-card h3 { font-size: 17px; }
+  .chapter-emblem { height: 82px; }
+  .chapter-card > p { font-size: 10px; }
+  .auth-scene { grid-template-columns: 1fr; gap: 26px; padding: 48px 24px 90px; }
+  .auth-scene::after { inset: 10px; }
+  .auth-intro { text-align: center; padding: 0; }
+  .auth-intro .auth-crest { width: 48px; margin: 0 auto 16px; }
+  .auth-intro h2 { font-size: 32px; margin: 12px 0 6px; }
+  .auth-intro > p:last-child { font-size: 12px; }
+  .auth-panel { max-width: 440px; margin: auto; padding: 30px; }
+  .auth-footnote { bottom: 32px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

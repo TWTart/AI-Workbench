@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 
 import { OwnerAccessError, requireOwner } from "@/lib/auth/owner";
+import { WorkbenchShell } from "@/components/layout/workbench-shell";
 
 type ProtectedLayoutProps = Readonly<{
   children: React.ReactNode;
@@ -22,5 +23,5 @@ export default async function ProtectedLayout({ children }: ProtectedLayoutProps
     throw error;
   }
 
-  return children;
+  return <WorkbenchShell>{children}</WorkbenchShell>;
 }

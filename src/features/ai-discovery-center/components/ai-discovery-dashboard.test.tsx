@@ -110,6 +110,6 @@ describe("AI Discovery Dashboard UI", () => {
 
     expect(markup).toContain("正在读取榜单");
     expect(markup).toContain("AI Agent Top 10");
-    expect(markup).toContain("READ ONLY");
+    expect(markup).toContain("每日榜单");
   });
 });
