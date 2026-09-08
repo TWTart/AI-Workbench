@@ -2,7 +2,7 @@
 
 Date: 2026-09-08
 
-Status: Governance repair complete; Creator implementation stopped at source-access / critical-design gate. No production deployment.
+Status: Governance repair complete. Weibo source gate below is Historical / Superseded by the user's Bilibili search-sampling direction. Current gate: Bilibili platform-terms restriction identified during real unsigned browser feasibility checks; see the current addendum below. No production deployment.
 
 ## Change record
 
@@ -87,4 +87,60 @@ Protected Creator page → Owner-only read API → persisted last successful ana
 
 ## Next gate
 
+Historical / Superseded by the Bilibili direction below:
+
 User must choose an authorized source-validation route. Preferred next step: verify current official Weibo product availability and advanced-search entitlement without assuming payment or asking for secrets in chat; credentials, if later approved, are configured server-only. If unavailable, separately evaluate one alternative platform before changing the source. Complete remaining external discovery and review before formal implementation. No deployment, migration, source fetch, account login, publishing or business code has been performed.
+
+## Current addendum — Bilibili unsigned search feasibility (2026-09-08)
+
+### Authorization and scope
+
+User selected Bilibili public webpage search, zero API cost, fixed keywords/sorts/windows/sample limits; no unofficial internal API or paid/proxy/cookie service. A minimal Mac local collector is explicitly authorized in principle, with independent persistent profile and user-operated login only if unsigned access proves insufficient. Vercel must not control the Mac browser. This supersedes the previous browser-automation exclusion only for the bounded Bilibili collector. Discovery / Planning / Creation Assist scope and existing module freezes remain unchanged.
+
+### Actual browser verification
+
+Microsoft Edge's existing normal Bilibili session was already logged in, so those results were not counted as unsigned evidence. A separate Edge InPrivate window was opened in the existing browser instance; its search page visibly displayed “登录” and the InPrivate indicator. No logout, password entry, login, cookie extraction, security bypass, internal API request or video detail-page crawl was performed.
+
+- Public searches for `ACG` and `鸣潮` returned results without login or CAPTCHA in this short session.
+- Latest-publication sorting was clicked and the visible URL changed to `order=pubdate`; the resulting page contained recent video cards in minute-scale publication order.
+- More filters exposed 最近一天、最近一周、最近半年 and custom start/end date controls. 最近一天 was clicked; the URL included explicit `pubtime_begin_s` and `pubtime_end_s` bounds. These bounds must be decoded/validated before treating the UI preset as a rolling 24h window.
+- Most-played was clicked and URL changed to `order=click` while preserving date bounds. The resulting list was not fully audited before the terms stop.
+- Most-favorited was visibly available but not exercised. One-week selection, pagination, repeated independent runs, durability and automated DOM extraction remain unverified. A single session is not evidence of long-term stability.
+- Actual latest-publication card example: video `BV1bBYJ69E4z`, title `【鸣潮】静静欣赏全气动角色待机动作！谁是你最爱？（截至3.6版本）`, uploader `蒙德守村人`, uploader ID `3546608903916477`, visible counts `33` and `0`, publication label `11分钟前`. These are one-time page observations, not a production snapshot or a trend conclusion. Metric-icon semantics still require parser-level validation.
+
+### Field and metric implications
+
+| Field / desired metric | Evidence and boundary |
+| --- | --- |
+| BV ID, video URL, title | Complete links/title text visible in unsigned result cards. |
+| Creator name / stable ID | Name and `space.bilibili.com/<id>` links visible. Name alone must not be used as identity. |
+| Publication time | Labels include 刚刚、分钟/小时前、昨天、MM-DD and YYYY-MM-DD. Preserve raw label and uncertainty; no invented exact second. |
+| Views / danmaku | Numeric and abbreviated displays present; exact totals unavailable when rounded to 万. Retain raw text and numeric precision; confirm icon mapping before ingestion. |
+| Likes / favorites | Not consistently available on cards. A favorites sort does not supply favorite counts. Mark unavailable rather than zero. |
+| Keyword / position / sampledAt | Collector can record configured query, actual organic-video order and observation timestamp; exclude live/user/game/promotional cards and duplicate links. No production collector yet. |
+| 24h / 3d / 7d content growth | Not established by a single capped search. Latest `鸣潮` first page spanned roughly 20 minutes; counting it as daily total would be wrong. Need comparable historical sampling and explicit truncation/coverage. |
+| Creator growth | Stable visible uploader IDs make within-sample breadth measurable after sufficient history. ACG results were heavily concentrated in one uploader, demonstrating why per-author limits are required. |
+| View distribution / high-performance count | Potentially possible within the observed sample, with rounded-value uncertainty and content-age bias. No claim of platform-wide totals or growth. |
+| Character discovery | IP-level query titles contain candidate character names without a predefined character query. Title occurrence alone does not verify identity or promotion. |
+
+### New stop condition: platform terms
+
+Primary source: [Bilibili user agreement](https://www.bilibili.com/protocal/licence.html), selected version 2025.04.30, effective 2025-05-07. Section 5.6(3) restricts obtaining platform service/content/data through automated programs or scripts without prior explicit written permission. This is directly relevant to the intended recurring local browser collector, not merely a hypothetical API concern. Section 1.5 includes unregistered users. The page supplies no exemption establishing that an unsigned, low-frequency, local or personally operated collector is authorized.
+
+Per task §75.9 (obvious platform compliance risk), further automated sampling and implementation stopped when this provision was read. This report does not determine legal enforceability or claim that ordinary human browsing is prohibited. User approval of engineering work does not itself establish Bilibili's written permission. Manual login would not resolve this terms gate, and has not been requested.
+
+Possible next direction requiring user choice: resolve platform permission for the intended collector, or revise the MVP to analyze user-supplied observations obtained through a permitted process. Manual input is a product-scope alternative requiring confirmation, not a claim that it is automatically exempt from all platform/data-use terms. Do not spend money or contact the platform without explicit authorization.
+
+### Browser input incident
+
+During InPrivate navigation, native `typeText` first omitted URL punctuation; a later native `paste` unexpectedly inserted existing clipboard task-brief text instead of the requested URL and attempted a Baidu search. The browser reported a network error, so transmission completion is unknown. The user was informed immediately after identification. Address-bar `setValue` with inspection successfully navigated to Bilibili; native paste was not used again. No credentials were intentionally read or submitted. Do not retain the accidental search URL or copied full brief in this record.
+
+### C1-C change tracking
+
+- Objective / Task: record the superseding source direction, actual unsigned search feasibility and new terms gate.
+- Changed file: this preflight record only. Added / removed files: None.
+- Layers: documentation only. Frontend / API / service / database / security / infrastructure implementation impact: None.
+- No collector, persistent profile, migration, production observation upload, dependency installation or deployment created. No changes to frozen AI, Hospital, Finance or Auth.
+- Validation: visible unsigned-page checks above; `git diff --check` required before commit. Unit tests / regression / build not run because there is no runtime change. Full source feasibility and original task acceptance remain incomplete.
+- Commit identity: the scoped documentation commit containing this C1-C addendum; resolve with `git log --format='%H %s' -- docs/change-records/creator-v1/preflight.md` (no self-referential hash).
+- Rollback: revert only the C1-C documentation commit; no database or runtime rollback. Previous governance repair and historical records remain.
