@@ -2,6 +2,10 @@
 
 更新时间：2026-08-21
 
+## 治理澄清（2026-09-08）
+
+经用户确认，当前 Cron / API 状态以最终 `ai-intelligence-center-personal-v1.0` Release / Freeze、当前实现与部署配置为依据：每日 Cron 已启用，Owner 只读入口与 Internal Cron refresh 入口已分离，见 `ARCHITECTURE.md`。下文旧阶段的未开始 / 未授权状态保留为 Historical / Superseded，不代表当前调度授权。此次仅同步文档，未改变代码、Contract、数据库、部署配置或历史 Tag，也未重新验证线上运行状态。
+
 ## 本地界面改版（2026-09-08，待视觉验收）
 
 - 用户授权：将现有网站调整为原神游戏 UI 氛围。
@@ -199,7 +203,7 @@ Phase 1 只完成统一认证基础设施。全站页面、API、Server Action�
 - Final Audit Remediation Round 1 已完成并通过人工确认；P1-1 Owner Isolation 与 P1-2 Transaction-owned Snapshot Persistence 已关闭。
 - Final Audit Round 2 结果为 PASS；Task 2.1.3-H Freeze 已完成。
 - Freeze Tag：`ai-intelligence-ingestion-v2.1.3`；Target：`58048cb95706d8d62d05e33357680591f4eeb125`。
-- Task 2.2.3 Source Artifact Persistence、Task 2.2.7 Dashboard API 与 Task 2.2.8 Dashboard UI 已完成并通过人工验收；Phase 2.2 AI Discovery Dashboard 已完成并验收；Cron 与 Legacy Backfill 尚未开始。
+- Historical / Superseded（当时阶段状态）：Task 2.2.3 Source Artifact Persistence、Task 2.2.7 Dashboard API 与 Task 2.2.8 Dashboard UI 已完成并通过人工验收；Phase 2.2 AI Discovery Dashboard 已完成并验收；Cron 与 Legacy Backfill 尚未开始。Cron 状态已被最终 Personal v1.0 Release 的正式启用取代；Legacy Backfill 未因此获得授权。
 
 Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Extension 与 server-side Integration；现有 `github_ai_rankings`、`ai_discovery_snapshots`、Ingestion Engine、B-1～B-6、Classifier、Growth、Ranking Algorithm、Snapshot Contract、Manifest Contract、Owner Isolation、Browser Write Boundary 与 Legacy Compatibility Boundary 保持不变。Foundation Tag、Ingestion Engine Tag 与 Task 2.1.3-H Freeze Tag 均保持不变。
 
@@ -252,7 +256,7 @@ Task 2.1.3-H-1～H-5 仅实施已授权的 Snapshot / Manifest Persistence Exten
 - Scheduler Runtime Implementation 已完成并通过人工验收；Execution Context、Claim lifecycle coordination 与 Owner/Fence/Attempt/Execution Identity validation 已纳入受控边界。
 - Pipeline Execution、Source Artifact Persistence、Task 2.2.6 Category Projection、Task 2.2.7 Dashboard API 与 Task 2.2.8 Dashboard UI 已完成并通过人工验收。
 - Category Projection Taxonomy v1、Classifier v1 与 Projection v1 保持不变；Dashboard API 只读、Owner-only 边界与 Dashboard UI read-only 消费边界已验收。
-- Phase 2.2 AI Discovery Dashboard v1.0 已完成、通过人工验收并正式冻结；Cron、Worker、Queue、Pipeline Coordinator 与自动调度仍未授权。
+- Historical / Superseded（Dashboard v1.0 冻结时）：Phase 2.2 AI Discovery Dashboard v1.0 已完成、通过人工验收并正式冻结；Cron、Worker、Queue、Pipeline Coordinator 与自动调度仍未授权。后续 Personal v1.0 Release 已正式启用每日 Cron；Worker、Queue 与额外 Pipeline Coordinator 仍未授权。
 - Phase 2.2 Architecture 总体状态继续为 `Proposed / Not Authorized for Implementation`；当前没有下一 Gate 获得授权。
 
 ### Phase 2.3：AI Intelligence Contract Extension

@@ -34,6 +34,21 @@
 
 ## AI Discovery Center
 
+### 当前架构：AI Intelligence Center Personal v1.0
+
+当前状态以 `ai-intelligence-center-personal-v1.0` 最终 Release / Freeze、当前实现和 `vercel.json` 为依据。业务领域逻辑位于 `src/features/ai-intelligence-center`，展示层位于 `src/features/ai-discovery-center`。
+
+- Owner / user-facing read path：受保护页面 `/ai-discovery` 展示八分类 Dashboard；浏览器读取 `/api/ai-discovery/dashboard/rankings` 与 `/api/ai-discovery/dashboard/snapshots`，查询已发布榜单及历史 Snapshot，不触发采集。
+- Legacy read path：`/api/ai-discovery/github-trending` 保留为 Owner-only 只读兼容入口，不承担定时刷新。
+- Internal Cron refresh path：`/api/internal/ai-discovery/github-refresh` 经服务端 Cron 鉴权后调用 `runGithubAiPersonalDailyRefresh`，执行既有 Acquisition → Source Artifact → Ingestion → Published Manifest → Ranking Snapshot 链路。
+- 当前部署配置：`vercel.json` 为内部刷新入口配置 `0 0 * * *`。凭据保持 server-only，冻结 Ranking / Snapshot / Manifest / Owner Isolation Contract 不变。
+
+本节于 2026-09-08 经用户确认同步文档；不修改业务、API、数据库或调度配置。Release 验收依据见 `docs/change-records/ai-intelligence-center-personal-v1.0-release.md`；本次未重新验证线上运行状态。
+
+### Historical / Superseded：AI Discovery v1.0 架构
+
+以下保留早期 Widget、单入口与旧快照表的历史描述，不再作为当前 Dashboard 或刷新路径的架构定义。
+
 AI 发现中心沿用“页面壳层 + Widget 注册表 + 服务适配器”结构：
 
 - `components`：Center 页面壳、Widget 网格、榜单和项目卡片。

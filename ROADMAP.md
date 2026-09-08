@@ -2,6 +2,10 @@
 
 更新时间：2026-08-21
 
+## Cron / API 当前状态澄清（2026-09-08）
+
+当前每日 Cron 已在最终 `ai-intelligence-center-personal-v1.0` Release 中启用；`vercel.json` 配置内部刷新入口 `/api/internal/ai-discovery/github-refresh`，与 Owner 只读 API 分离。当前架构见 `ARCHITECTURE.md`，验收历史见 `docs/change-records/ai-intelligence-center-personal-v1.0-release.md`。早期阶段“Cron 尚未开始 / 自动调度未授权”属于 Historical / Superseded，不能解释为当前状态；Worker、Queue、额外 Pipeline Coordinator 及未授权的未来阶段不因此开放。此次仅澄清文档，未改变实现、部署配置或历史 Tag，未重新验证线上运行状态。
+
 ## 当前稳定版本
 
 ### 1. Hospital Center
