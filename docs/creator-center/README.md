@@ -2,6 +2,8 @@
 
 更新：2026-09-09。状态：本地实现与验证，等待人工真实数据验收；未上线、未冻结。实现记录见 [交付变更记录](../change-records/creator-v1/implementation.md)。
 
+后续授权状态：用户已通过本地实现验收，暂不扩功能。当前 [真实数据准备](ACCEPTANCE_PREPARATION.md) 的 Preview 迁移因需登录及确认非生产目标而暂停；已备好 [第一批采样说明](FIRST_BATCH.md) 与空白 JSON 模板。未执行依赖升级或生产操作。
+
 ## 当前授权与验收边界
 
 用户在 Weibo 授权与 Bilibili 自动采集条款审查后，明确选择 **User-provided / Human-triggered Observation**。保留 B站作为真实样本来源，仅实现人工录入及结构化 JSON 文件／文本导入。未实现网页自动采集、浏览器登录、内部 API、Cookie 服务、付费服务、Local Worker 或自动调度。不会执行导入的 HTML 或脚本。

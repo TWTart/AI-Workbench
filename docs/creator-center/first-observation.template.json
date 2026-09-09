@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "creator-observation-v1",
+  "inputSource": "human-bilibili",
+  "provenance": "user-provided",
+  "runKey": "",
+  "observedAt": "",
+  "profile": {
+    "keyword": "鸣潮",
+    "sort": "latest",
+    "limit": 30,
+    "purpose": "discovery"
+  },
+  "coverage": {
+    "start": "",
+    "end": "",
+    "status": "partial",
+    "note": "填写真实采样说明；本文件是空白模板，不是已完成采样"
+  },
+  "ips": [
+    "鸣潮"
+  ],
+  "characters": [],
+  "posts": []
+}

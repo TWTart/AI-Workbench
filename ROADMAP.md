@@ -4,6 +4,8 @@
 
 ## Creator Center v1 当前路线
 
+2026-09-09：人工 Observation MVP 本地实现已获用户验收。当前仅准备第一批真实数据；[采样说明](docs/creator-center/FIRST_BATCH.md) 和空白模板已建立。Preview 迁移受登录／非生产环境确认阻塞，框架漏洞升级需独立确认，详见 [准备状态](docs/creator-center/ACCEPTANCE_PREPARATION.md)。
+
 用户独立授权 Discovery → Planning → Creation Assist 的人工 B站 Observation MVP；不启动历史 Phase 3 通用引擎路线。此前 Weibo 授权源、Bilibili 自动 Collector 均为 Historical / Superseded，本阶段采用人工表单／JSON 输入。
 
 本地已实现角色与候选、Snapshot、24h/3d/7d 趋势、四榜与数据依据 Brief。下一步是在明确的非生产验收环境应用 additive migration、导入用户真实样本并积累可比历史；目前不宣称真实趋势验收完成，不部署或封板。详见 [Creator Center](docs/creator-center/README.md)。
