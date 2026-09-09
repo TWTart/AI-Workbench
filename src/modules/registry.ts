@@ -27,10 +27,10 @@ export const modules: readonly ModuleManifest[] = [
     status: "active",
   },
   {
-    id: "reserved-3",
-    name: "模块预留",
-    description: "为未来的工作台能力预留",
-    href: "#",
-    status: "coming-soon",
+    id: "creator-center",
+    name: "创作中心",
+    description: "从真实人工样本发现角色趋势，形成创作计划",
+    href: "/creator-center",
+    status: "active",
   },
 ];

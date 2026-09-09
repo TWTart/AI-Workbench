@@ -8,6 +8,7 @@ const chapterNames: Record<string, string> = {
   "finance-center": "财富之章",
   "ai-discovery": "探索之章",
   "reserved-3": "未完待续",
+  "creator-center": "创作之章",
 };
 
 export default function Home() {
