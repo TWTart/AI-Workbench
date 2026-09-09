@@ -1,6 +1,17 @@
 # AI 工作台项目状态
 
-更新时间：2026-08-21
+更新时间：2026-09-09
+
+## Creator Center v1 当前开发状态
+
+- 当前工作分支：`feature/creator-center-v1`。AI Release 段落中的分支／Hash 是该模块历史冻结记录，不代表当前 Creator 工作分支。
+- 当前授权：人工提供 B站固定搜索 Observation，支持人工表单与 JSON 导入；先前自动 Collector 方案为 Historical / Superseded。
+- 本地实现：角色／IP／别名、保守 Candidate 发现、不可变 Snapshot、版本化 24h/3d/7d 趋势、四榜、Planning 与证据 Brief。
+- 验收状态：本地代码验证；尚无用户提供的连续真实批次，不能认定真实趋势核心验收已完成。无新增 Release / Freeze Tag。
+- 数据库：新增 additive migration，仅在隔离本地 PostgreSQL 验证；未应用到现有 Supabase、Preview 或 Production。
+- 交付说明及限制：[Creator Center](docs/creator-center/README.md)；提交、测试与回滚：[变更记录](docs/change-records/creator-v1/implementation.md)。
+- 冻结边界：AI Intelligence 业务、Contract、Cron 与 API 不变；Hospital、Finance、Auth 不变。没有生产部署、GitHub push 或 main 合并。
+- 历史 Phase 3 通用引擎仍未授权；本次是用户独立授权的 Creator 领域 MVP，不开启通用引擎路线。
 
 ## 治理澄清（2026-09-08）
 

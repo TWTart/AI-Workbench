@@ -2,7 +2,7 @@
 
 Date: 2026-09-08
 
-Status: Governance repair complete. Weibo source gate below is Historical / Superseded by the user's Bilibili search-sampling direction. Current gate: Bilibili platform-terms restriction identified during real unsigned browser feasibility checks; see the current addendum below. No production deployment.
+Status: Governance repair complete. Historical source gates and collector proposals below are retained, and are Superseded for the current implementation by the user's explicit Human-triggered / User-provided Observation direction. Bilibili automatic collection remains excluded. Current architecture, completed reuse decisions and remaining real-data acceptance are in [Creator Center](../../creator-center/README.md). No production deployment.
 
 ## Change record
 
@@ -91,9 +91,9 @@ Historical / Superseded by the Bilibili direction below:
 
 User must choose an authorized source-validation route. Preferred next step: verify current official Weibo product availability and advanced-search entitlement without assuming payment or asking for secrets in chat; credentials, if later approved, are configured server-only. If unavailable, separately evaluate one alternative platform before changing the source. Complete remaining external discovery and review before formal implementation. No deployment, migration, source fetch, account login, publishing or business code has been performed.
 
-## Current addendum — Bilibili unsigned search feasibility (2026-09-08)
+## Historical addendum — Bilibili unsigned search feasibility (2026-09-08)
 
-### Authorization and scope
+### Authorization and scope (Historical / Superseded by human input)
 
 User selected Bilibili public webpage search, zero API cost, fixed keywords/sorts/windows/sample limits; no unofficial internal API or paid/proxy/cookie service. A minimal Mac local collector is explicitly authorized in principle, with independent persistent profile and user-operated login only if unsigned access proves insufficient. Vercel must not control the Mac browser. This supersedes the previous browser-automation exclusion only for the bounded Bilibili collector. Discovery / Planning / Creation Assist scope and existing module freezes remain unchanged.
 

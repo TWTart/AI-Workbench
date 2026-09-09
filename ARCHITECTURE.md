@@ -21,6 +21,18 @@
 
 新增模块时，在 `src/features` 创建独立目录，并在 `src/modules/registry.ts` 注册其页面元数据；不应修改其他模块内部代码。
 
+## Creator Center v1（2026-09-09，本地人工 Observation MVP）
+
+用户已将第一数据输入明确调整为人工提供的 B站 Observation；自动 Collector 方案为 Historical / Superseded。当前架构为人工录入／JSON → 输入校验与通用 Observation 映射 → 独立 Character / Candidate / Trend 规则 → 不可变输入与 Snapshot → 四榜 / Planning / Creation Assist。
+
+- `src/features/creator-center`：输入、实体、纯趋势算法、导入 service、repository 与 UI；具体契约、算法、限制见 [Creator Center](docs/creator-center/README.md)。
+- `/creator-center` 与 `/api/creator-center` 沿用现有 Owner 保护；读取不采集，写入只接受人工 JSON，不请求 B站或其他外部内容。
+- `creator_observation_artifacts` 与专属 append RPC 为 additive migration；本次只在隔离本地 PostgreSQL 验证，未应用到现有 Supabase 或生产环境。
+- 直接复用壳层、设计 tokens、Supabase clients、鉴权和测试基础设施；未抽取或修改 AI Intelligence 冻结 Ranking / Pipeline / Contract，未更改 Cron。
+- 不启用历史 Phase 3 通用引擎方案，不修改 Hospital、Finance、Auth 业务；没有 Local Worker、浏览器自动化、发布或账号分析。
+
+状态：本地实现，真实历史数据验收待完成，未部署／未冻结。没有用户样本或存储未配置时显示明确空态；不生成示例榜单冒充真实结果。
+
 ## Finance Center
 
 金融中心采用“页面壳层 + Widget 注册表 + 数据服务适配器”的内部结构：

@@ -1,6 +1,14 @@
 # AI Workbench Roadmap
 
-更新时间：2026-08-21
+更新时间：2026-09-09
+
+## Creator Center v1 当前路线
+
+用户独立授权 Discovery → Planning → Creation Assist 的人工 B站 Observation MVP；不启动历史 Phase 3 通用引擎路线。此前 Weibo 授权源、Bilibili 自动 Collector 均为 Historical / Superseded，本阶段采用人工表单／JSON 输入。
+
+本地已实现角色与候选、Snapshot、24h/3d/7d 趋势、四榜与数据依据 Brief。下一步是在明确的非生产验收环境应用 additive migration、导入用户真实样本并积累可比历史；目前不宣称真实趋势验收完成，不部署或封板。详见 [Creator Center](docs/creator-center/README.md)。
+
+后续只记录方向：获准的可替换输入来源、更多实体表达、30d、跨平台验证。Analytics、Competitors、Review、Publishing、MultiPost、浏览器自动化与账号数据继续冻结，不属于当前实现。后文 Art Center 是独立绘画／素材工作流的未来设想，不替代此趋势 MVP。
 
 ## Cron / API 当前状态澄清（2026-09-08）
 
