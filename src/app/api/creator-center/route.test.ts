@@ -1,0 +1,31 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('server-only', () => ({}));
+vi.mock('@/lib/auth/api', () => ({ authorizeOwnerApi: vi.fn() }));
+vi.mock('@/features/creator-center/repository', () => ({ creatorRepository: { read: vi.fn(), append: vi.fn() } }));
+import { authorizeOwnerApi } from '@/lib/auth/api';
+import { creatorRepository } from '@/features/creator-center/repository';
+import { GET, POST } from './route';
+import { emptyTemplate } from '@/features/creator-center/input';
+import { toObservation } from '@/features/creator-center/input';
+import { analyze } from '@/features/creator-center/trend';
+beforeEach(() => { vi.mocked(authorizeOwnerApi).mockResolvedValue({ ok: true, owner: { status: 'owner', userId: 'owner' } }); vi.mocked(creatorRepository.read).mockResolvedValue([]); vi.mocked(creatorRepository.append).mockResolvedValue(true); });
+const request = (body: string, origin = 'https://workbench.test') => new Request('https://workbench.test/api/creator-center', { method: 'POST', headers: { origin, 'Content-Type': 'application/json' }, body });
+describe('Creator API security and error boundary', () => {
+    it('requires owner even for reads', async () => { vi.mocked(authorizeOwnerApi).mockResolvedValue({ ok: false, response: new Response('{}', { status: 401 }) as never }); expect((await GET(new Request('https://workbench.test/api/creator-center'))).status).toBe(401); expect(creatorRepository.read).not.toHaveBeenCalled(); });
+    it('requires owner for writes before parsing or storing data', async () => { vi.mocked(authorizeOwnerApi).mockResolvedValue({ ok: false, response: new Response('{}', { status: 403 }) as never }); expect((await POST(request('{}'))).status).toBe(403); expect(creatorRepository.append).not.toHaveBeenCalled(); });
+    it('requires same origin for writes', async () => { expect((await POST(request('{}', 'https://evil.test'))).status).toBe(403); expect(creatorRepository.append).not.toHaveBeenCalled(); });
+    it('rejects missing origin and form submissions', async () => { expect((await POST(request('{}', ''))).status).toBe(403); const r = new Request('https://workbench.test/api/creator-center', { method: 'POST', headers: { origin: 'https://workbench.test', 'Content-Type': 'text/plain' }, body: '{}' }); expect((await POST(r)).status).toBe(415); });
+    it('bounds actual streamed body size', async () => expect((await POST(request(' '.repeat(256001)))).status).toBe(413));
+    it('rejects malformed JSON without persistence', async () => { expect((await POST(request('{'))).status).toBe(400); expect(creatorRepository.append).not.toHaveBeenCalled(); });
+    it('serves honest empty no-store state', async () => { const r = await GET(new Request('https://workbench.test/api/creator-center')); expect(r.headers.get('cache-control')).toBe('no-store'); expect(await r.json()).toEqual({ snapshot: null, history: [] }); });
+    it('keeps the last successful publication after a failed run and scopes reads to owner', async () => {
+        const batch = emptyTemplate(), observation = toObservation(batch), snapshot = analyze([observation], observation);
+        vi.mocked(creatorRepository.read).mockResolvedValue([{ id: 'failed', digest: 'failed', batch: { ...batch, runKey: 'failed', coverage: { ...batch.coverage, status: 'failed' } }, snapshot: null }, { id: 'success', digest: 'success', batch, snapshot }]);
+        const r = await GET(new Request('https://workbench.test/api/creator-center'));
+        expect((await r.json()).snapshot).toEqual(snapshot); expect(creatorRepository.read).toHaveBeenCalledWith('owner');
+        const failed = await GET(new Request('https://workbench.test/api/creator-center?id=failed')); expect((await failed.json()).snapshot).toBeNull();
+        expect((await GET(new Request('https://workbench.test/api/creator-center?id=other-owner-id'))).status).toBe(404);
+    });
+    it('sanitizes unexpected infrastructure failures', async () => { vi.mocked(creatorRepository.read).mockRejectedValue(new Error('secret token')); const r = await GET(new Request('https://workbench.test/api/creator-center')); expect(r.status).toBe(503); expect(await r.text()).not.toContain('secret'); });
+    it('saves an explicit empty successful sample without fake ranks', async () => { const b = emptyTemplate(); b.runKey = 'actual-empty-test'; const r = await POST(request(JSON.stringify(b))); expect(r.status).toBe(200); const artifact = vi.mocked(creatorRepository.append).mock.calls[0][1]; expect(artifact.snapshot?.windows[0].rankings.heat).toEqual([]); });
+});

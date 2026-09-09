@@ -581,6 +581,12 @@ type GithubAiAnalysisManifestRelationships = [
 export type Database = {
   public: {
     Tables: {
+      creator_observation_artifacts: {
+        Row: { id: string; owner_id: string; revision: number; run_key: string; artifact: Json; created_at: string };
+        Insert: { id: string; owner_id: string; revision: number; run_key: string; artifact: Json; created_at?: string };
+        Update: never;
+        Relationships: [];
+      };
       hospitals: TableDefinition<
         HospitalRow,
         HospitalInsert,
@@ -670,6 +676,10 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      append_creator_observation: {
+        Args: { p_owner: string; p_expected: number; p_artifact: Json };
+        Returns: boolean;
+      };
       replace_github_ai_repository_categories: {
         Args: {
           p_owner_id: string;
