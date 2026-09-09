@@ -4,7 +4,7 @@
 
 ## Creator Center v1 当前开发状态
 
-- 2026-09-09 用户已通过人工 Observation MVP **本地实现验收**，不扩功能、不打 Tag。真实数据验收准备见 [准备状态](docs/creator-center/ACCEPTANCE_PREPARATION.md)：Supabase 管理页需登录且非生产目标尚未确认，未执行迁移；依赖 7 项已评估，Next 跨次版本升级暂停，未改依赖。
+- 2026-09-09 用户已通过人工 Observation MVP **本地实现验收**，不扩功能、不打 Tag。真实数据验收准备见 [准备状态](docs/creator-center/ACCEPTANCE_PREPARATION.md)：Supabase 登录已完成，已找到独立 ai-workbench-preview 项目；该项目暂停且浏览器控制超时，恢复尚未确认，未执行迁移；依赖 7 项已评估，Next 跨次版本升级暂停，未改依赖。
 
 - 当前工作分支：`feature/creator-center-v1`。AI Release 段落中的分支／Hash 是该模块历史冻结记录，不代表当前 Creator 工作分支。
 - 当前授权：人工提供 B站固定搜索 Observation，支持人工表单与 JSON 导入；先前自动 Collector 方案为 Historical / Superseded。

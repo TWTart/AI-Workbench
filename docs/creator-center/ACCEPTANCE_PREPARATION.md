@@ -4,6 +4,16 @@
 
 ## Supabase：未迁移
 
+### 当前状态：登录已完成，Preview 暂停／浏览器连接阻塞
+
+用户已完成登录。管理页显示组织 `TWTart's workbench` 内有独立项目 `ai-workbench-preview`，ref 为 `xaqzeytphjbtzbrdvqbr`，与现有配置 `snmxfdcyepgcnlnjrbri` 不同。Preview 项目显示 `Project "ai-workbench-preview" is paused`，数据库入口禁用。其 `main / PRODUCTION` 标签指该独立项目的默认分支，不能与工作台当前连接的另一项目混淆。
+
+尝试点击现有免费项目的 Resume project 并刷新；没有得到成功确认，最后可读状态仍为 paused。Browser tab 连接多次超时，原生窗口也未提供恢复成功证据，因此不能声称恢复操作已经生效。未进入 SQL Editor、未执行迁移或数据写入、未创建新项目／付费分支、未修改任何凭据。下一步需用户在 Edge 手动确认 Resume project 后项目已恢复，并保持 Mac 唤醒及浏览器可用。
+
+以下登录／目标未确认记录为 Historical / Superseded，保留当时事实。
+
+### 初次准备时的历史状态
+
 本地配置仅发现 `snmxfdcyepgcnlnjrbri.supabase.co`，没有可确认的 Preview／非生产标记、独立环境文件或已连接的 Supabase 管理工具。可见 Edge 打开 Supabase 管理页面后要求登录。未操作登录、未申请付费分支、未创建项目、未更改认证、未执行数据库写入。Vercel Preview 并不能自动证明其数据库与 Production 隔离。
 
 需要用户在已打开的 Supabase 页面完成登录，并明确现有非生产项目／分支的名称或 project ref。确认环境后才可应用 `supabase/migrations/202609090001_creator_observation_artifacts.sql`；不执行把所有历史迁移推向未知环境的批量操作。没有把本地 service role key 当成数据库 DDL 权限。
@@ -16,7 +26,7 @@
 4. 通过事务内校验后 ROLLBACK 测试写入与回滚，或在明确隔离的验收身份下验证完整 API 路径；不把合成测试内容加入用户真实采样历史。重复编号须幂等，冲突须拒绝，失败不产生半个 Snapshot。
 5. 第一批真实样本到来后再执行端到端真实读写验收。
 
-以上 Preview 检查全部 **NOT RUN / BLOCKED**。上一轮隔离本地 PostgreSQL 的 4 项 PASS 只作为已有证据，不能代替 Preview 验证。
+目标项目已识别，其余 Preview 数据库检查仍 **NOT RUN / BLOCKED**。上一轮隔离本地 PostgreSQL 的 4 项 PASS 只作为已有证据，不能代替 Preview 验证。
 
 回滚方案已审阅：保存新增表和数据，先回退 Creator 应用接入，禁止自动 DROP、删除样本或回滚旧表。DDL 中断须检查实际状态与事务结果，不盲目重跑。现有数据库未被修改，因此当前无数据库回滚操作可执行。
 
@@ -42,4 +52,4 @@
 
 [第一批采样说明](FIRST_BATCH.md) 与 [空白 JSON 模板](first-observation.template.json) 已准备。仅把现有页面的历史不足提示明确为“历史样本不足”，没有改算法或新增采集功能。数据源仍是用户人工提供的真实 B站搜索样本。
 
-下一步需完成 Supabase 登录／非生产环境识别；框架升级维持暂停。不会推送、合并、打 Tag 或部署 Production。
+下一步需恢复已识别的 Preview 项目并恢复浏览器控制连接；框架升级维持暂停。不会推送、合并、打 Tag 或部署 Production。

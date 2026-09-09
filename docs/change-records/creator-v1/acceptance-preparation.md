@@ -52,3 +52,9 @@ Frontend：仅两处不足历史提示，未更改数据计算。API / Service /
 首批建议固定一个 IP、最新发布、前 30 条、单个已结束 24h 窗口。确切发布时间不明时保持 null；若没有可归入窗口的数据则 Heat 验收也不足。候选不要求第一批自动晋升；增长相关榜单显示历史样本不足。完整字段与格式见 FIRST_BATCH。
 
 回滚本轮页面提示可 revert `63c041d2c2f8a0efc8f50bd257d29125311f8fb9`；文档按其提交另行 revert，保留审计历史。没有远程数据库变更，因此无需执行数据库回滚；后续迁移若执行，采用准备文档中保留数据的回滚方案。未推送、合并、打 Tag 或部署 Production。
+
+## C6-E 后续环境核实（同日，恢复工作后）
+
+登录阻塞已解除，独立 Preview 项目已识别为 `xaqzeytphjbtzbrdvqbr`。项目暂停，恢复操作未得到成功确认，控制连接持续超时；没有 DDL／数据写入。原 C6-A 阻塞原因记录保留为历史，当前以 ACCEPTANCE_PREPARATION 为准。
+
+修改文件：PROJECT_STATUS.md、ROADMAP.md、docs/creator-center/README.md、docs/creator-center/FIRST_BATCH.md、docs/creator-center/ACCEPTANCE_PREPARATION.md、本记录。新增／删除：None。影响层：Documentation only；API、Service、Database schema、Auth、依赖和部署配置均 None。基础设施操作：尝试恢复已有免费 Preview 项目，结果未确认，未升级套餐。验证：可见组织项目列表、项目 paused 状态；数据库检查 NOT RUN；纯文档未重跑代码测试，提交前 git diff --check。回滚：单独 revert 包含本小节的文档提交，不变更历史 Tag；本记录不代表项目恢复成功或迁移完成。

@@ -2,7 +2,7 @@
 
 更新：2026-09-09。状态：本地实现与验证，等待人工真实数据验收；未上线、未冻结。实现记录见 [交付变更记录](../change-records/creator-v1/implementation.md)。
 
-后续授权状态：用户已通过本地实现验收，暂不扩功能。当前 [真实数据准备](ACCEPTANCE_PREPARATION.md) 的 Preview 迁移因需登录及确认非生产目标而暂停；已备好 [第一批采样说明](FIRST_BATCH.md) 与空白 JSON 模板。未执行依赖升级或生产操作。
+后续授权状态：用户已通过本地实现验收，暂不扩功能。当前 [真实数据准备](ACCEPTANCE_PREPARATION.md) 的 Preview 目标已识别，迁移因项目暂停及浏览器控制超时而阻塞；已备好 [第一批采样说明](FIRST_BATCH.md) 与空白 JSON 模板。未执行依赖升级或生产操作。
 
 ## 当前授权与验收边界
 
