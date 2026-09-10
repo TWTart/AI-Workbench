@@ -80,11 +80,11 @@ JSON 顶层必需字段：`schemaVersion: creator-observation-v1`、`inputSource
 
 新增 additive migration：`supabase/migrations/202609090001_creator_observation_artifacts.sql`。新增一张 `creator_observation_artifacts` 表与 `append_creator_observation` RPC，**没有修改既有业务表**。每个不可变 artifact 原子保存输入、摘要、完整实体目录、候选、各时间窗指标／证据／趋势值、算法配置、Source Run、采样时间和规则键。历史保留原始导入，因此可解释和重放；新版本不覆盖旧结果。补录较早历史也不会改写已经保存的后期 Snapshot；需要后续新采样形成新的分析，这是当前不可变交付的明确限制。
 
-Owner 外键与 Owner 内唯一 ID、revision、runKey；RLS 启用，anon/authenticated 无直接读写／RPC 权限，service_role 只获所需 SELECT/INSERT/EXECUTE，不授 UPDATE/DELETE。服务端按 Owner 传参，RPC 使用 Owner advisory transaction lock + expected revision，失败全回滚。相同 runKey 内容冲突返回 409；并发最多重试 3 次。failed 输入保留 Run 但不发布 Snapshot；读取默认保留最后可用结果。partial 结果明确标记且不支持增长。
+Owner 外键与 Owner 内唯一 ID、revision、runKey；RLS 启用，anon/authenticated 无直接读写／RPC 权限，service_role 表权限仅 SELECT，追加经现有 RPC EXECUTE，不授直接 INSERT/UPDATE/DELETE；202609100001_creator_runtime_least_privilege.sql 收紧创建时继承的默认权限。服务端按 Owner 传参，RPC 使用 Owner advisory transaction lock + expected revision，失败全回滚。相同 runKey 内容冲突返回 409；并发最多重试 3 次。failed 输入保留 Run 但不发布 Snapshot；读取默认保留最后可用结果。partial 结果明确标记且不支持增长。
 
 当前上限每 Owner 1000 批、每 artifact 2 MB，不自动删除历史。此上限是 MVP 容量边界，尚未做大规模载荷压测；接近上限前需要归档／索引查询设计。当前读取并处理历史是有界的全量操作，不能宣称无限扩容。
 
-**运行状态**：本次迁移仅在临时本地 PostgreSQL 应用和测试，测试实例已关闭。未应用到现有 Supabase、Preview 或 Production；未新增线上数据。人工验收时先在明确的非生产环境按仓库迁移流程应用此文件，再用该环境的 Owner 登录导入真实样本；不要盲目对当前 `.env.local` 指向的环境执行迁移。没有破坏性回滚 SQL：若停止使用，回退应用提交并保留新增表和历史数据。
+**运行状态**：两项 Creator migration 已仅应用到独立 Preview 并通过最小权限验证；Preview 测试事务已回滚、残留为 0，未应用到 Production。真实导入前先确认应用指向独立 Preview，再用该环境的 Owner 登录；不要盲目对当前 `.env.local` 指向的环境执行迁移。没有破坏性回滚 SQL：若停止使用，回退应用提交并保留新增表和历史数据。
 
 环境变量没有新增平台凭据。复用现有 `NEXT_PUBLIC_SUPABASE_URL`、既有认证所用 public key 与 **server-only** `SUPABASE_SERVICE_ROLE_KEY`，其值不在此文档或客户端输出。Creator 不需要 Weibo/X/Bilibili Key、OAuth、Cookie、密码或模型 Key。浏览器只通过 Owner API 读写。读取 15 秒、客户端读取 20 秒、保存响应 60 秒超时；保存响应不确定时复用原编号安全重试，不无限重试。
 
@@ -122,4 +122,4 @@ PostgreSQL 验证需本机 PostgreSQL 工具链：`CREATOR_PG_TEST=1 npx vitest 
 
 当前联网 npm audit 报告既有依赖链 7 项（2 moderate、4 high、1 critical），涉及现有 Next／Vitest 等链条；Zod 未被列为新增漏洞。未擅自升级被冻结模块的依赖体系。上线前需独立处理此安全维护问题，不可宣称当前依赖审计全绿。
 
-下一步：在人工验收用的隔离数据库应用 additive migration，导入用户实际采样，先确认识别／证据／Snapshot，再积累可比历史验证增长、推荐和 Brief 的实际价值。只有这些真实数据验收完成后，才讨论 Release / Freeze；本次不部署 Production。
+下一步：确认隔离 Preview 应用配置与 Owner 登录后，经用户确认导入实际采样，先确认识别／证据／Snapshot，再积累可比历史验证增长、推荐和 Brief 的实际价值。只有这些真实数据验收完成后，才讨论 Release / Freeze；本次不部署 Production。

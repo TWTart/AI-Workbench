@@ -1,0 +1,26 @@
+[
+  {
+    "can_delete": false,
+    "can_insert": false,
+    "can_read": false,
+    "can_rpc": false,
+    "can_update": false,
+    "rolname": "anon"
+  },
+  {
+    "can_delete": false,
+    "can_insert": false,
+    "can_read": false,
+    "can_rpc": false,
+    "can_update": false,
+    "rolname": "authenticated"
+  },
+  {
+    "can_delete": true,
+    "can_insert": true,
+    "can_read": true,
+    "can_rpc": true,
+    "can_update": true,
+    "rolname": "service_role"
+  }
+]

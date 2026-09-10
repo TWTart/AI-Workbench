@@ -1,0 +1,14 @@
+[
+  {
+    "index_count": 3,
+    "indexes": [
+      "CREATE UNIQUE INDEX creator_observation_artifacts_owner_id_revision_key ON public.creator_observation_artifacts USING btree (owner_id, revision)",
+      "CREATE UNIQUE INDEX creator_observation_artifacts_owner_id_run_key_key ON public.creator_observation_artifacts USING btree (owner_id, run_key)",
+      "CREATE UNIQUE INDEX creator_observation_artifacts_pkey ON public.creator_observation_artifacts USING btree (owner_id, id)"
+    ],
+    "rls_enabled": true,
+    "rows_remaining": 0,
+    "rpc": "append_creator_observation(uuid,integer,jsonb)",
+    "table_acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+  }
+]

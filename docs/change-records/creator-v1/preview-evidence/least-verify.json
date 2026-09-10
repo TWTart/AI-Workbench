@@ -1,0 +1,68 @@
+[
+  {
+    "del": false,
+    "exec": false,
+    "function_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "function_owner": "postgres",
+    "ins": false,
+    "maintain": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "prosecdef": true,
+    "refs": false,
+    "rls": true,
+    "rolbypassrls": false,
+    "rolname": "authenticated",
+    "sel": false,
+    "table_acl": "{postgres=arwdDxtm/postgres,service_role=r/postgres}",
+    "table_owner": "postgres",
+    "trig": false,
+    "trunc": false,
+    "upd": false
+  },
+  {
+    "del": false,
+    "exec": false,
+    "function_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "function_owner": "postgres",
+    "ins": false,
+    "maintain": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "prosecdef": true,
+    "refs": false,
+    "rls": true,
+    "rolbypassrls": false,
+    "rolname": "anon",
+    "sel": false,
+    "table_acl": "{postgres=arwdDxtm/postgres,service_role=r/postgres}",
+    "table_owner": "postgres",
+    "trig": false,
+    "trunc": false,
+    "upd": false
+  },
+  {
+    "del": false,
+    "exec": true,
+    "function_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "function_owner": "postgres",
+    "ins": false,
+    "maintain": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "prosecdef": true,
+    "refs": false,
+    "rls": true,
+    "rolbypassrls": true,
+    "rolname": "service_role",
+    "sel": true,
+    "table_acl": "{postgres=arwdDxtm/postgres,service_role=r/postgres}",
+    "table_owner": "postgres",
+    "trig": false,
+    "trunc": false,
+    "upd": false
+  }
+]

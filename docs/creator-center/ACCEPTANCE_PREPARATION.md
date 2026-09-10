@@ -2,6 +2,24 @@
 
 日期：2026-09-09。本地 MVP 已获用户验收；这不等于真实数据验收、发布或冻结。
 
+## 最新：Preview 权限修复与数据库验收通过（2026-09-10）
+
+202609100001 权限迁移已仅应用到独立 Preview。service_role 表权限为 SELECT，追加只经现有 RPC；直接 INSERT/UPDATE/DELETE/TRUNCATE 被拒绝。匿名和 authenticated 无表／RPC 权限。Preview 事务测试与本地全回归通过，测试数据残留 0，原 16 表 schema 未变化。详见 [最小权限验收](../change-records/creator-v1/least-privilege-acceptance.md)。数据库端已具备真实数据验收条件；网站导入前仍须核对独立 Preview 应用配置与 Owner 登录，当前本地 env 仍指向原项目。未导入真实 Observation，未操作 Production。
+
+以下失败记录保留为 Historical / Superseded。
+
+## Preview migration 已应用，权限验收曾阻塞（2026-09-10）
+
+经用户单独授权，只对 xaqzeytphjbtzbrdvqbr 执行 Creator 事务迁移，表／3 索引／RPC 已存在，RLS 已启用；原 16 表及 public/auth schema 指纹不变。Preview service_role 默认权限未被原迁移收窄，UPDATE/DELETE 仍可用，验收未通过；测试事务已中止，残留 Creator 行数为 0。未执行权限补丁、未修改 Production。详见 [迁移验收记录](../change-records/creator-v1/preview-migration-acceptance.md)。真实数据导入暂停。
+
+以下连接准备与未迁移状态属于 Historical / Superseded。
+
+## 当前状态更新：2026-09-10
+
+Supabase CLI 2.117.0 已安装并完成授权，显式 Preview ref 的只读查询成功。Preview 为 ACTIVE_HEALTHY，已含 16 张 public 基础表（全部 RLS enabled）、一个 Auth 用户；Creator 表／函数尚不存在。无额外分支，无本地默认 link，无 CLI migration history 表，因此禁止直接批量 db push。完整证据及限制见 [CLI 准备记录](../change-records/creator-v1/cli-preparation.md)。用户本轮只授权连接准备与只读检查，迁移需下一次确认；未执行迁移或 Production SQL。
+
+以下暂停／浏览器连接故障状态属于 Historical / Superseded，保留原始观察。
+
 ## Supabase：未迁移
 
 ### 当前状态：登录已完成，Preview 暂停／浏览器连接阻塞

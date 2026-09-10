@@ -4,6 +4,8 @@
 
 ## Creator Center v1 当前开发状态
 
+2026-09-10 最新：Preview 定向权限修复完成，数据库验收与全回归通过；service_role 仅 SELECT + RPC EXECUTE，测试数据残留 0，原 16 表 schema 未变。网站真实导入前仍需核对独立 Preview 应用配置与 Owner 登录；未导入真实数据、未操作 Production。见 [最小权限验收](docs/change-records/creator-v1/least-privilege-acceptance.md)。此前权限阻塞与准备状态保留为 Historical / Superseded。
+
 - 2026-09-09 用户已通过人工 Observation MVP **本地实现验收**，不扩功能、不打 Tag。真实数据验收准备见 [准备状态](docs/creator-center/ACCEPTANCE_PREPARATION.md)：Supabase 登录已完成，已找到独立 ai-workbench-preview 项目；该项目暂停且浏览器控制超时，恢复尚未确认，未执行迁移；依赖 7 项已评估，Next 跨次版本升级暂停，未改依赖。
 
 - 当前工作分支：`feature/creator-center-v1`。AI Release 段落中的分支／Hash 是该模块历史冻结记录，不代表当前 Creator 工作分支。

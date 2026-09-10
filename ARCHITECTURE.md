@@ -27,7 +27,7 @@
 
 - `src/features/creator-center`：输入、实体、纯趋势算法、导入 service、repository 与 UI；具体契约、算法、限制见 [Creator Center](docs/creator-center/README.md)。
 - `/creator-center` 与 `/api/creator-center` 沿用现有 Owner 保护；读取不采集，写入只接受人工 JSON，不请求 B站或其他外部内容。
-- `creator_observation_artifacts` 与专属 append RPC 为 additive migration；本次只在隔离本地 PostgreSQL 验证，未应用到现有 Supabase 或生产环境。
+- `creator_observation_artifacts` 与专属 append RPC 为 additive migration；已于 2026-09-10 单独应用到独立 Preview；service_role 默认权限问题已由 202609100001 定向迁移修复并验收（表 SELECT + RPC EXECUTE），未应用到 Production。
 - 直接复用壳层、设计 tokens、Supabase clients、鉴权和测试基础设施；未抽取或修改 AI Intelligence 冻结 Ranking / Pipeline / Contract，未更改 Cron。
 - 不启用历史 Phase 3 通用引擎方案，不修改 Hospital、Finance、Auth 业务；没有 Local Worker、浏览器自动化、发布或账号分析。
 

@@ -4,6 +4,8 @@
 
 ## Creator Center v1 当前路线
 
+2026-09-10 最新：Preview 定向权限修复完成，数据库验收与全回归通过；service_role 仅 SELECT + RPC EXECUTE，测试数据残留 0，原 16 表 schema 未变。网站真实导入前仍需核对独立 Preview 应用配置与 Owner 登录；未导入真实数据、未操作 Production。见 [最小权限验收](docs/change-records/creator-v1/least-privilege-acceptance.md)。此前权限阻塞与准备状态保留为 Historical / Superseded。
+
 2026-09-09：人工 Observation MVP 本地实现已获用户验收。当前仅准备第一批真实数据；[采样说明](docs/creator-center/FIRST_BATCH.md) 和空白模板已建立。已找到独立 Preview 项目，但项目暂停且浏览器控制超时，迁移尚未执行，框架漏洞升级需独立确认，详见 [准备状态](docs/creator-center/ACCEPTANCE_PREPARATION.md)。
 
 用户独立授权 Discovery → Planning → Creation Assist 的人工 B站 Observation MVP；不启动历史 Phase 3 通用引擎路线。此前 Weibo 授权源、Bilibili 自动 Collector 均为 Historical / Superseded，本阶段采用人工表单／JSON 输入。

@@ -1,0 +1,5 @@
+[
+  {
+    "result": "PASS: unauthorized roles denied; service append/read; stale revision; duplicate; invalid input; immutability; atomic failure"
+  }
+]
