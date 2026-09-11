@@ -2,7 +2,7 @@ import { CreatorError, entityKey, normalize, type CharacterDefinition, compareTe
 export type Evidence = {
     contentId: string;
     title: string;
-    url: string;
+    url: string | null;
     authorId: string | null;
     observedAt: string;
 };
@@ -66,7 +66,7 @@ export function resolveEntities(batches: ObservationBatch[]) {
         const authors = new Set(evidence.map(e => e.authorId).filter(Boolean)).size;
         const promoted = evidence.length >= 5 && authors >= 3 && f.days.size >= 3;
         if (promoted && !chars.has(id))
-            chars.set(id, { id, name: f.name, ip: f.ip, aliases: [], evidence: '明确角色称谓，至少 5 个独立视频 / 3 位作者 / 3 个采样日', origin: 'rule-promoted' });
+            chars.set(id, { id, name: f.name, ip: f.ip, aliases: [], evidence: '明确角色称谓，至少 5 个独立内容 / 3 位作者 / 3 个采样日', origin: 'rule-promoted' });
         return { id, name: f.name, ip: f.ip, firstSeen: evidence[0].observedAt, count: evidence.length, authors, days: f.days.size, confidence: Math.min(.85, .15 * authors + .1 * f.days.size), evidence: evidence.slice(0, 10), promoted: chars.has(id) };
     }).sort((a, b) => b.count - a.count || compareText(a.id, b.id));
     const characters = [...chars.values()].sort((a, b) => compareText(a.id, b.id));

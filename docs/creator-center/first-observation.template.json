@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "creator-observation-v1",
-  "inputSource": "human-bilibili",
+  "schemaVersion": "creator-observation-v2",
+  "inputSource": "manual-observation",
   "provenance": "user-provided",
   "runKey": "",
   "observedAt": "",
@@ -20,5 +20,6 @@
     "鸣潮"
   ],
   "characters": [],
-  "posts": []
+  "posts": [],
+  "sourcePlatform": ""
 }

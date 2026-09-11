@@ -27,5 +27,5 @@ describe('Creator API security and error boundary', () => {
         expect((await GET(new Request('https://workbench.test/api/creator-center?id=other-owner-id'))).status).toBe(404);
     });
     it('sanitizes unexpected infrastructure failures', async () => { vi.mocked(creatorRepository.read).mockRejectedValue(new Error('secret token')); const r = await GET(new Request('https://workbench.test/api/creator-center')); expect(r.status).toBe(503); expect(await r.text()).not.toContain('secret'); });
-    it('saves an explicit empty successful sample without fake ranks', async () => { const b = emptyTemplate(); b.runKey = 'actual-empty-test'; const r = await POST(request(JSON.stringify(b))); expect(r.status).toBe(200); const artifact = vi.mocked(creatorRepository.append).mock.calls[0][1]; expect(artifact.snapshot?.windows[0].rankings.heat).toEqual([]); });
+    it('saves an explicit empty successful sample without fake ranks', async () => { const b = emptyTemplate(); b.sourcePlatform = 'fixture-platform'; b.runKey = 'actual-empty-test'; const r = await POST(request(JSON.stringify(b))); expect(r.status).toBe(200); const artifact = vi.mocked(creatorRepository.append).mock.calls[0][1]; expect(artifact.snapshot?.windows[0].rankings.heat).toEqual([]); });
 });

@@ -4,6 +4,14 @@
 
 ## Creator Center v1 当前路线
 
+用户已验收平台无关化清理，授权独立 Annotated Tag 检查点 `creator-platform-neutral-foundation-v1.0` 与 feature 分支推送。此检查点不代表产品整体完成或真实数据验收；小红书 Adapter 仍等待下一次确认。见 [检查点记录](docs/change-records/creator-v1/source-neutral-cleanup.md)。
+
+2026-09-11 当前方向：B站退出 v1 数据源，进行本地平台无关化清理；保留 Creator 通用链路，不改数据库及其他 Center。小红书为下一数据源方向，但本轮不实现采集器。清理版本尚未部署，原 Preview 验收状态保持；真实外部数据尚未写入。见 [当前契约](docs/creator-center/README.md)。
+
+最新治理同步（2026-09-11）：Preview 已部署且 READY；Owner 登录、Creator 页面及空历史读取已验证。RPC 数据库追加／读取／最小权限测试已通过；网站真实外部平台数据写入尚未完成，不能认定 Creator Center 已完成。Production 未修改。依据：[Preview 应用验收记录](docs/change-records/creator-v1/preview-app-preparation.md)。
+
+以下 2026-09-09 / 2026-09-10 准备状态为 Historical / Superseded，保留阶段事实；以本段及后续验收记录为当前状态。
+
 2026-09-10 最新：Preview 定向权限修复完成，数据库验收与全回归通过；service_role 仅 SELECT + RPC EXECUTE，测试数据残留 0，原 16 表 schema 未变。网站真实导入前仍需核对独立 Preview 应用配置与 Owner 登录；未导入真实数据、未操作 Production。见 [最小权限验收](docs/change-records/creator-v1/least-privilege-acceptance.md)。此前权限阻塞与准备状态保留为 Historical / Superseded。
 
 2026-09-09：人工 Observation MVP 本地实现已获用户验收。当前仅准备第一批真实数据；[采样说明](docs/creator-center/FIRST_BATCH.md) 和空白模板已建立。已找到独立 Preview 项目，但项目暂停且浏览器控制超时，迁移尚未执行，框架漏洞升级需独立确认，详见 [准备状态](docs/creator-center/ACCEPTANCE_PREPARATION.md)。

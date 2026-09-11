@@ -21,7 +21,17 @@
 
 新增模块时，在 `src/features` 创建独立目录，并在 `src/modules/registry.ts` 注册其页面元数据；不应修改其他模块内部代码。
 
-## Creator Center v1（2026-09-09，本地人工 Observation MVP）
+## Creator Center v1 — 平台无关输入（2026-09-11）
+
+当前本地架构：获准输入 → 通用 Source/Normalization → Character/IP/Alias/Candidate → Snapshot/Trend → Ranking/Planning/Brief。B站专属映射已移除，小红书 Adapter 待下一轮确认后开发；未创建 Collector/扩展/Helper。
+
+输入契约 creator-observation-v2，平台与内容/作者 ID 分离，来源 URL 可空，指标各自保留未知状态。既有 24h/3d/7d 算法边界不扩展。Owner API、通用 JSON artifact 表与 append RPC 不变，无迁移。详见 [Creator 单一说明](docs/creator-center/README.md)。
+
+既有 Preview 已 READY，Owner 页面和空历史读取验证成功，RPC 数据库测试通过，真实平台数据写入尚未完成；不是产品完成。本轮本地清理未部署，Production 未修改。
+
+### Historical / Superseded：先前人工输入架构
+
+### Creator Center v1（2026-09-09，本地人工 Observation MVP）
 
 用户已将第一数据输入明确调整为人工提供的 B站 Observation；自动 Collector 方案为 Historical / Superseded。当前架构为人工录入／JSON → 输入校验与通用 Observation 映射 → 独立 Character / Candidate / Trend 规则 → 不可变输入与 Snapshot → 四榜 / Planning / Creation Assist。
 
@@ -31,7 +41,9 @@
 - 直接复用壳层、设计 tokens、Supabase clients、鉴权和测试基础设施；未抽取或修改 AI Intelligence 冻结 Ranking / Pipeline / Contract，未更改 Cron。
 - 不启用历史 Phase 3 通用引擎方案，不修改 Hospital、Finance、Auth 业务；没有 Local Worker、浏览器自动化、发布或账号分析。
 
-状态：本地实现，真实历史数据验收待完成，未部署／未冻结。没有用户样本或存储未配置时显示明确空态；不生成示例榜单冒充真实结果。
+当前状态：Preview 已部署且 READY；Owner 登录、Creator 页面及空历史读取已验证。RPC 数据库追加／读取／最小权限测试已通过；网站真实外部平台数据写入尚未完成，不能认定 Creator Center 已完成。Production 未修改。依据：[Preview 应用验收记录](docs/change-records/creator-v1/preview-app-preparation.md)。 未冻结。
+
+Historical / Superseded（2026-09-09）：当时为本地实现、未部署，真实历史数据验收待完成。没有用户样本或存储未配置时显示明确空态；不生成示例榜单冒充真实结果。
 
 ## Finance Center
 

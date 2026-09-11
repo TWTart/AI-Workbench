@@ -1,6 +1,6 @@
 import { normalize, profileKey, compareText, type Observation as ObservationBatch, type NormalizedPost as Post } from './input';
 import { evidenceOf, matchCharacters, resolveEntities, type Character, type Evidence } from './entities';
-export const ALGORITHM = { version: 'trend-v1', entityVersion: 'character-rules-v1', minPosts: 5, minAuthors: 3, authorCap: 3, viewCap: 100000, sampleCoverageCeiling: .7 } as const;
+export const ALGORITHM = { version: 'trend-v2', entityVersion: 'character-rules-v1', minPosts: 5, minAuthors: 3, authorCap: 3, viewCap: 100000, sampleCoverageCeiling: .7 } as const;
 export type Metrics = {
     posts: number;
     authors: number;
@@ -33,24 +33,24 @@ function measure(posts: Post[]): Metrics {
     for (const p of posts)
         if (p.authorId)
             counts.set(p.authorId, (counts.get(p.authorId) ?? 0) + 1);
-    const views = posts.flatMap(p => p.views.value === null ? [] : [p.views.value]).sort((a, b) => a - b);
+    const views = posts.flatMap(p => p.metrics.views.value === null ? [] : [p.metrics.views.value]).sort((a, b) => a - b);
     const sum = views.reduce((a, b) => a + b, 0);
     const authorConcentration = posts.length ? Math.max(0, ...counts.values()) / posts.length : 0;
     const viewConcentration = sum ? Math.max(...views) / sum : 0;
-    return { posts: posts.length, authors: counts.size, effectivePosts: [...counts.values()].reduce((sum, n) => sum + Math.min(n, ALGORITHM.authorCap), 0), medianViews: views.length ? (views[Math.floor((views.length - 1) / 2)] + views[Math.floor(views.length / 2)]) / 2 : null, highPerformers: views.length ? views.filter(v => v >= 10000).length : null, completeness: posts.length ? posts.filter(p => p.authorId && p.views.value !== null).length / posts.length : 0, concentration: Math.max(authorConcentration, viewConcentration), missingDates: posts.filter(p => !p.publishedAt).length };
+    return { posts: posts.length, authors: counts.size, effectivePosts: [...counts.values()].reduce((sum, n) => sum + Math.min(n, ALGORITHM.authorCap), 0), medianViews: views.length ? (views[Math.floor((views.length - 1) / 2)] + views[Math.floor(views.length / 2)]) / 2 : null, highPerformers: views.length ? views.filter(v => v >= 10000).length : null, completeness: posts.length ? posts.filter(p => p.authorId && p.metrics.views.value !== null).length / posts.length : 0, concentration: Math.max(authorConcentration, viewConcentration), missingDates: posts.filter(p => !p.publishedAt).length };
 }
 function briefFor(c: Character, evidence: Evidence[]) {
     const themes = [['新皮肤', /皮肤|新衣|服装/], ['剧情／PV', /剧情|PV|预告|动画/], ['战斗／动作', /战斗|动作|技能|实机/], ['双人互动', /双人|互动|CP|同框/]] as const;
     const distribution = themes.map(([name, re]) => ({ name, count: evidence.filter(e => re.test(e.title)).length, evidence: evidence.filter(e => re.test(e.title)).map(e => e.contentId) })).filter(t => t.count > 0);
     const lead = [...distribution].sort((a, b) => b.count - a.count)[0]?.name;
-    return { summary: lead ? `样本标题中出现${lead}相关内容；尚未验证视频画面或官方原因。` : '标题证据不足，暂不能确认上涨原因。', themes: distribution, denominator: evidence.length,
+    return { summary: lead ? `样本标题中出现${lead}相关内容；尚未验证内容画面或官方原因。` : '标题证据不足，暂不能确认上涨原因。', themes: distribution, denominator: evidence.length,
         composition: lead === '战斗／动作' ? '创作建议：对角线动作构图，突出角色轮廓与运动方向。' : '创作建议：半身主角构图，保留能识别角色的服饰与轮廓。',
         scene: '创作建议：使用 IP 相关场景；先核对官方设定，避免把爆料当作事实。',
         title: `标题方向：${c.name}｜${lead ?? '角色印象'}创作练习`,
         copy: '文案方向：解释选用的角色元素与构图取舍，并注明参考来源。',
-        platformAngles: ['B站：从草图到完成的创作过程', '图文平台：构图与角色细节拆解（仅策划）'],
+        platformAngles: ['内容形式：从草图到完成的创作过程', '图文平台：构图与角色细节拆解（仅策划）'],
         checklist: ['核对角色与服饰设定', '打开证据链接检查语境', '选定一个主题并完成构图草图'],
-        limitation: '关键词可重叠；分母为此窗口可识别角色的视频标题。构图、动作与场景是建议，不是从画面测得的事实。' };
+        limitation: '关键词可重叠；分母为此窗口可识别角色的内容标题。构图、动作与场景是建议，不是从画面测得的事实。' };
 }
 export function analyze(all: ObservationBatch[], source: ObservationBatch) {
     const key = profileKey(source), end = Date.parse(source.coverage.end), asOf = Date.parse(source.observedAt);
@@ -108,13 +108,13 @@ export function analyze(all: ObservationBatch[], source: ObservationBatch) {
             const draw = velocity !== null && heat !== null ? round(clamp((.35 * heat + .35 * Math.min(100, Math.max(0, velocity)) + .3 * (potential ?? 0)) * (confidence / 100) * (broad ? 1 : 0.7) - (crowded ? 10 : 0))) : null;
             const stage = !historyReady ? 'Warming up' : velocity === null ? 'Insufficient evidence' : velocity < -20 ? 'Cooling' : crowded ? 'Saturated' : broad ? 'Rising' : heat !== null && heat >= 65 ? 'Hot' : 'Emerging';
             const evidence = hits.map(v => evidenceOf(v.post, v.batch));
-            const reasons = [metrics.medianViews === null ? '播放量未知：热度仅使用内容与作者分量重新归一；不可与完整指标热度直接等同。' : '热度使用作者限额内容、作者数与截尾播放量中位数。', `${days} 日固定样本：${metrics.posts} 个视频、${metrics.authors} 位已知作者；每作者最多计 ${ALGORITHM.authorCap} 个内容贡献。`, historyReady ? '相邻等长窗口的采样记录齐备（非全站覆盖）。' : '历史不连续或采样未完成，增长指标不发布。', velocity === null ? '增长证据不足；不生成最值得画分数。' : `有效内容增长 ${velocity}%，独立作者增长 ${authorGrowth}%。`, metrics.concentration >= .65 ? '单作者／单视频贡献集中，可信度与推荐下调。' : broad ? '内容与作者同时增加，支持样本内广泛升温。' : '尚无广泛作者增长证据。'];
+            const reasons = [metrics.medianViews === null ? '播放量未知：热度仅使用内容与作者分量重新归一；不可与完整指标热度直接等同。' : '热度使用作者限额内容、作者数与截尾播放量中位数。', `${days} 日固定样本：${metrics.posts} 个内容、${metrics.authors} 位已知作者；每作者最多计 ${ALGORITHM.authorCap} 个内容贡献。`, historyReady ? '相邻等长窗口的采样记录齐备（非全站覆盖）。' : '历史不连续或采样未完成，增长指标不发布。', velocity === null ? '增长证据不足；不生成最值得画分数。' : `有效内容增长 ${velocity}%，独立作者增长 ${authorGrowth}%。`, metrics.concentration >= .65 ? '单作者／单内容贡献集中，可信度与推荐下调。' : broad ? '内容与作者同时增加，支持样本内广泛升温。' : '尚无广泛作者增长证据。'];
             return { character: c, metrics, heat, velocity, authorGrowth, potential, confidence, draw, stage, reasons, evidence: evidence.slice(0, 20), brief: briefFor(c, evidence) };
         }).filter(r => r.metrics.posts > 0);
         const ranked = (field: 'heat' | 'velocity' | 'potential' | 'draw') => rows.filter(r => r[field] !== null).sort((a, b) => (b[field] ?? 0) - (a[field] ?? 0) || compareText(a.character.id, b.character.id)).slice(0, 10).map(r => r.character.id);
         return { days, historyReady, missingDatePosts: current.reduce((n, b) => n + b.posts.filter(p => !p.publishedAt).length, 0), rows, rankings: { heat: ranked('heat'), velocity: ranked('velocity'), potential: ranked('potential'), draw: ranked('draw') } };
     });
-    return { algorithm: ALGORITHM, sourceRun: source.runKey, profile: source.profile, profileKey: key, observedAt: source.observedAt, windowEnd: source.coverage.end, provenance: 'user-provided' as const, entityCatalog: characters, scope: 'B站人工固定搜索样本内趋势；不是全站或全网排名', candidates, windows };
+    return { algorithm: ALGORITHM, sourceRun: source.runKey, profile: source.profile, profileKey: key, observedAt: source.observedAt, windowEnd: source.coverage.end, provenance: source.provenance, sourcePlatform: source.sourcePlatform, inputSource: source.inputSource, entityCatalog: characters, scope: `${source.sourcePlatform} 固定搜索样本内趋势；不是全站或全网排名`, candidates, windows };
 }
 export type Snapshot = ReturnType<typeof analyze>;
 export const searchRows = (rows: TrendRow[], query: string) => rows.filter(r => normalize(r.character.name + r.character.ip + r.character.aliases.join(' ')).includes(normalize(query)));
