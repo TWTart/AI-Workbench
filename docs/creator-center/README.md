@@ -1,6 +1,6 @@
 # Creator Center — 平台无关 Observation
 
-2026-09-11：B站不再作为 v1 数据源；专属输入实现已移除。小红书是下一阶段拟接入来源，本轮没有开发 Source Adapter、采集器、扩展或 Local Helper。
+2026-09-11：B站不再作为 v1 数据源；专属输入实现已移除。小红书方案也已于 2026-09-12 abandoned / discontinued；相关未验收增量已撤销。当前无正式外部平台 Source Adapter，等待用户重新选择数据源。
 
 ## 当前状态与边界
 
@@ -26,7 +26,7 @@
 
 本次保留既有完整 24 小时发布窗口契约。这是算法的历史可比性要求，不是特定平台功能。`profile.sort` 记录实际排序，不假定平台支持某种排序。
 
-无法确认发布时间的内容保留，但不计入窗口统计。不能将任意最近可见内容伪装成 24h Observation。未来小红书若只能取得不确定时间范围，需要单独设计非严格窗口状态；本轮不扩算法。
+无法确认发布时间的内容保留，但不计入窗口统计。不能将任意最近可见内容伪装成 24h Observation。不完整时间范围的数据接入需要未来独立授权；本轮临时 discovery_sample 已撤销，不扩算法。
 
 算法输出版本 `trend-v2`：输入及证据身份改变、输出新增来源信息，因此新建版本；数值公式和阈值沿用 v1，不重算或改写旧 Snapshot。作者最多计 3 个贡献，播放量中位数及 100000 上限保留；缺播放量时仅按既有规则重归一内容和作者分量。其他互动指标目前只保存，不替代播放量参与评分。
 
@@ -46,4 +46,4 @@ Owner Auth、Supabase clients、API 同源和大小限制、Design System 直接
 
 本轮审计和测试见 [清理记录](../change-records/creator-v1/source-neutral-cleanup.md)。旧平台方案仅保留为 [Historical / Superseded](../change-records/creator-v1/retired-bilibili-input.md)，不作为当前使用说明。既有依赖漏洞的升级仍需独立处理，未借清理升级依赖。
 
-下一步等待用户确认后开展小红书 Source Adapter 技术审计；先确认登录会话、访问边界、安全触发方式与时间范围，不能认为已有“更新今日趋势”能力。
+下一步仅等待用户重新选择数据源；不继续小红书调查或任何 Adapter 开发。停用与恢复范围见 [清理记录](../change-records/creator-v1/xiaohongshu-discontinued.md)。

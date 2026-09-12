@@ -1,5 +1,7 @@
 # Creator source-neutral cleanup — 2026-09-11
 
+后续状态（2026-09-12）：本记录中的小红书后续计划已 abandoned / discontinued，不再 pending；基线 Tag 保持不变，见 [停用记录](xiaohongshu-discontinued.md)。
+
 ## Scope / result
 
 User authorized governance sync first, removal of active Bilibili-specific implementation second, platform-neutral cleanup and regression only. No Xiaohongshu adapter, collector, extension, local helper, deployment, Git push/merge/tag, or Production operation.

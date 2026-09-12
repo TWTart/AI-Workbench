@@ -23,6 +23,12 @@
 
 ## Creator Center v1 — 平台无关输入（2026-09-11）
 
+2026-09-12 当前状态：Bilibili Source — abandoned / removed；Xiaohongshu Source Adapter — abandoned / discontinued / removed。浏览器辅助采集的本地控制不稳定，继续投入不符合当前优先级。Creator 平台无关基础能力保留，当前暂无正式外部平台 Source Adapter，等待用户重新选择数据源；不继续排查或开发任何平台。代码恢复至 `creator-platform-neutral-foundation-v1.0`，Tag 不变。见 [清理记录](docs/change-records/creator-v1/xiaohongshu-discontinued.md)。
+
+### Historical / Superseded — 以下小红书计划与 Phase 1.2 状态已终止，不是 active / blocked / pending 任务
+
+2026-09-12 Phase 1.2 本地增量：新增独立 Discovery 输入与搜索会话一致性校验，复用实体、Brief 和既有 JSONB/RPC；Discovery 不进入正式 Trend Engine。无 schema 变更。真实 A → B → A 被浏览器内容状态不同步阻塞，未写入或部署 Preview。详情见 [Phase 1.2 记录](docs/change-records/creator-v1/phase-1-2.md)。下段是平台无关检查点的历史状态，保留。
+
 当前本地架构：获准输入 → 通用 Source/Normalization → Character/IP/Alias/Candidate → Snapshot/Trend → Ranking/Planning/Brief。B站专属映射已移除，小红书 Adapter 待下一轮确认后开发；未创建 Collector/扩展/Helper。
 
 输入契约 creator-observation-v2，平台与内容/作者 ID 分离，来源 URL 可空，指标各自保留未知状态。既有 24h/3d/7d 算法边界不扩展。Owner API、通用 JSON artifact 表与 append RPC 不变，无迁移。详见 [Creator 单一说明](docs/creator-center/README.md)。

@@ -4,6 +4,12 @@
 
 ## Creator Center v1 当前路线
 
+2026-09-12 当前状态：Bilibili Source — abandoned / removed；Xiaohongshu Source Adapter — abandoned / discontinued / removed。浏览器辅助采集的本地控制不稳定，继续投入不符合当前优先级。Creator 平台无关基础能力保留，当前暂无正式外部平台 Source Adapter，等待用户重新选择数据源；不继续排查或开发任何平台。代码恢复至 `creator-platform-neutral-foundation-v1.0`，Tag 不变。见 [清理记录](docs/change-records/creator-v1/xiaohongshu-discontinued.md)。
+
+### Historical / Superseded — 以下小红书计划与 Phase 1.2 状态已终止，不是 active / blocked / pending 任务
+
+2026-09-12 当前 Gate：Phase 1.2 搜索会话同步 + Discovery 样本隔离。本地开发已开展；下一步是恢复页面内容同步并通过无滚动真实 A → B → A，之后才允许本轮真实 Preview 导入。正式更新按钮、调度、多账号和 Production 仍未授权。见 [Phase 1.2](docs/change-records/creator-v1/phase-1-2.md)。下文检查点时期“等待下一次确认”已由本轮授权取代，保留历史记录。
+
 用户已验收平台无关化清理，授权独立 Annotated Tag 检查点 `creator-platform-neutral-foundation-v1.0` 与 feature 分支推送。此检查点不代表产品整体完成或真实数据验收；小红书 Adapter 仍等待下一次确认。见 [检查点记录](docs/change-records/creator-v1/source-neutral-cleanup.md)。
 
 2026-09-11 当前方向：B站退出 v1 数据源，进行本地平台无关化清理；保留 Creator 通用链路，不改数据库及其他 Center。小红书为下一数据源方向，但本轮不实现采集器。清理版本尚未部署，原 Preview 验收状态保持；真实外部数据尚未写入。见 [当前契约](docs/creator-center/README.md)。
